@@ -176,9 +176,11 @@ export default function Navbar() {
                           href={item.href}
                           className="flex items-center h-11 px-3 rounded-lg text-[13px] font-medium text-[#4B5563] hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
                           onClick={() => {
-                            closeDropdown();
+                            // Close only the mobile menu + its dropdown.
                             setIsMobileMenuOpen(false);
                             closeMobileMoreDropdown();
+                            // Do not close the desktop dropdown handler here.
+                            closeDropdown();
                           }}
                         >
                           {item.label}
@@ -232,7 +234,7 @@ export default function Navbar() {
       {/* Mobile panel */}
       <div
         className={
-          "lg:hidden border-b border-[#E5E7EB] bg-white transition-all duration-300 ease-out " +
+          "lg:hidden border-b border-[#E5E7EB] bg-white transition-all duration-300 ease-out overflow-hidden " +
           (isMobileMenuOpen ? "max-h-[800px]" : "max-h-0")
         }
       >

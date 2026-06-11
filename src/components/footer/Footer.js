@@ -5,9 +5,11 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#FFFFFF]">
       <div className="mx-auto max-w-[1230px] px-2 md:px-4 pt-16 pb-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-5 md:gap-x-4 md:gap-y-4">
+        <div className="flex flex-col gap-8 md:flex-row md:gap-x-2 md:gap-y-4 lg:gap-x-14">
+
           {/* Column 1: Brand */}
-          <div className="md:col-span-2">
+          <div className="md:flex-[2]">
+
             <div className="flex items-center gap-3">
               <img
                 src="/logos/fluxcampuslogo.png"
@@ -96,8 +98,8 @@ export default function Footer() {
 
         <div className="mt-14 border-t border-[#E5E7EB]" aria-hidden="true" />
 
-        <div className="mt-8 flex items-start justify-between gap-6">
-          <div className="text-[#6B7280] text-[13px] leading-6">
+        <div className="mt-8 flex items-start justify-between gap-2">
+          <div className="text-[#6B7280] text-[13px] leading-6 ">
             © 2026 Flux Campus — a product of Flux Creative Technologies.
           </div>
 
@@ -119,7 +121,7 @@ function FooterNavTitle({ children }) {
 }
 
 function FooterNavLinks({ children }) {
-  return <div className="mt-4 flex flex-col gap-2">{children}</div>;
+  return <div className="mt-4 flex flex-col gap-4">{children}</div>;
 }
 
 function FooterNavLink({ href, children }) {

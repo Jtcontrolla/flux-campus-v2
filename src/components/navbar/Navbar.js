@@ -1,334 +1,252 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { MORE_LINKS, NAV_LINKS } from "@/lib/constants";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Courses", href: "/courses" },
-  { label: "Contact", href: "/contact" },
+const moreLinks = MORE_LINKS.map((link) => {
+  const labels = {
+    "Job Opportunity": "Job Opportunities",
+    "Become Instructor": "Become an Instructor"
+  };
+
+  return {
+    ...link,
+    name: labels[link.name] || link.name
+  };
+});
+
+const desktopLinks = [
+  ...NAV_LINKS.slice(0, 3),
+  { name: "More", href: "#more", isDropdown: true },
+  NAV_LINKS[3]
 ];
 
-const moreItems = [
-  { label: "Live Sessions", href: "/live-sessions" },
-  { label: "Certification", href: "/certification" },
-  { label: "Job Opportunities", href: "/job-opportunity" },
-  { label: "Flux Jobs", href: "/flux-jobs" },
-  { label: "Community", href: "/community" },
-  { label: "Student Projects", href: "/student-projects" },
-  { label: "Blog", href: "/blog" },
-  { label: "WhatsApp Enrollment", href: "/whatsapp-enrollment" },
-  { label: "Become an Instructor", href: "/become-instructor" },
-];
+const focusClasses =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
 
 export default function Navbar() {
-  const dropdownId = useId();
-  const mobileDropdownId = useId();
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
-
-  const dropdownBtnRef = useRef(null);
-  const dropdownPanelRef = useRef(null);
-
-  const closeDropdown = () => setIsDropdownOpen(false);
-  const closeMobileMoreDropdown = () => setIsMobileMoreOpen(false);
-
-
+  const moreRef = useRef(null);
 
   useEffect(() => {
-
-    if (!isDropdownOpen) return;
-
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closeDropdown();
-        dropdownBtnRef.current?.focus();
+    function handlePointerDown(event) {
+      if (moreRef.current && !moreRef.current.contains(event.target)) {
+        setIsMoreOpen(false);
       }
-    };
+    }
 
-    const onPointerDown = (e) => {
-      const btn = dropdownBtnRef.current;
-      const panel = dropdownPanelRef.current;
-      const target = e.target;
-      if (!panel || !btn) return;
-      if (panel.contains(target) || btn.contains(target)) return;
-      closeDropdown();
-    };
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setIsMoreOpen(false);
+        setIsMobileOpen(false);
+        setIsMobileMoreOpen(false);
+      }
+    }
 
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isDropdownOpen]);
-
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
-
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isMobileMenuOpen]);
-
-  const brand = useMemo(() => {
-    return (
-      <div className="flex items-center gap-2.5">
-        <img
-          src="/logos/fluxcampuslogo.png"
-          alt="FluxCampus"
-          className="h-8 w-auto"
-        />
-        <div className="text-[18px] leading-none font-bold tracking-tight">
-          <span className="text-[#111111]">Flux</span>
-          <span
-            className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent"
-            aria-label="Campus"
-          >
-            Campus
-          </span>
-        </div>
-      </div>
-    );
   }, []);
 
-  // Inline links to satisfy Next.js "static-components" linting.
-
-
-
-
+  const closeMenus = () => {
+    setIsMoreOpen(false);
+    setIsMobileOpen(false);
+    setIsMobileMoreOpen(false);
+  };
 
   return (
-    <header className="w-full bg-[#FFFFFF] border-b border-[#E5E7EB] h-[72px]">
-      <div className="mx-auto max-w-[1230px] h-full px-6 md:px-6 sm:px-4">
-        <div className="h-full flex items-center justify-between gap-4">
-          {/* Left / Brand */}
-          <Link href="/" className="flex items-center">{brand}</Link>
+    <header className="sticky top-0 z-50 w-full border-b border-[#E5E7EB] bg-white">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between px-4 md:px-6"
+      >
+        <Link
+          href="/"
+          aria-label="Flux Campus home"
+          className={`flex shrink-0 items-center gap-2 ${focusClasses}`}
+          onClick={closeMenus}
+        >
+          <Image
+            src="/logos/fluxcampuslogo.png"
+            alt=""
+            width={575}
+            height={440}
+            priority
+            className="h-[22px] w-auto lg:h-[22px] lg:w-auto object-contain"
+          />
+          <span className="text-[18px] lg:text-[20px] font-bold leading-none tracking-normal sm:text-[28px]">
+            <span className="text-[#111111]">Flux</span>
+            <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
+              Campus
+            </span>
+          </span>
+        </Link>
 
-          {/* Center / Desktop nav */}
-          <nav className="hidden lg:flex items-center">
-            <div className="flex items-center gap-[40px]">
-              <div className="flex items-center gap-[40px]">
-                {navItems.slice(0, 3).map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={
-                      "text-[14px] font-medium text-[#4B5563] transition-colors hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2 "
-                    }
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+        <div className="hidden items-center gap-8 lg:flex xl:gap-10">
+          {desktopLinks.map((link) =>
+            link.isDropdown ? (
+              <div key={link.name} ref={moreRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={isMoreOpen}
+                  aria-controls="more-menu"
+                  className={`flex h-10 items-center gap-1.5 text-base lg:text-[14px] font-medium text-[#4B5563] transition-colors duration-200 hover:text-[#111111] ${focusClasses}`}
+                  onClick={() => setIsMoreOpen((current) => !current)}
+                >
+                  <span>{link.name}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={14}
+                    strokeWidth={2}
+                    className={`transition-transform duration-300 ${isMoreOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
 
-                {/* More dropdown */}
-
-                <div className="relative">
-                  <button
-                    ref={dropdownBtnRef}
-                    type="button"
-                    aria-label="More"
-                    aria-haspopup="menu"
-                    aria-expanded={isDropdownOpen}
-                    aria-controls={dropdownId}
-                    onClick={() => setIsDropdownOpen((v) => !v)}
-                    className={
-                      "flex items-center gap-1 text-[13px] font-medium text-[#4B5563] hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
-                    }
-                  >
-                    <span>More</span>
-                    <ChevronDown
-                      size={13}
-                      className={
-                        "transition-transform duration-300 " +
-                        (isDropdownOpen ? "rotate-180" : "rotate-0")
-                      }
-                    />
-                  </button>
-
-                  <div
-                    id={dropdownId}
-                    ref={dropdownPanelRef}
-                    role="menu"
-                    aria-label="More menu"
-                    className={
-                      "absolute left-0 top-[calc(100%+12px)] w-[260px] rounded-xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.08)] p-3 origin-top-left transition-all duration-200 ease-out " +
-                      (isDropdownOpen
-                        ? "opacity-100 scale-100 pointer-events-auto"
-                        : "opacity-0 scale-95 pointer-events-none")
-                    }
-                  >
-                    <div className="flex flex-col gap-1">
-                      {moreItems.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="flex items-center h-11 px-3 rounded-lg text-[13px] font-medium text-[#4B5563] hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
-                          onClick={() => {
-                            // Close only the mobile menu + its dropdown.
-                            setIsMobileMenuOpen(false);
-                            closeMobileMoreDropdown();
-                            // Do not close the desktop dropdown handler here.
-                            closeDropdown();
-                          }}
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-
-                    </div>
+                <div
+                  id="more-menu"
+                  className={`absolute left-1/2 top-[48px] w-[260px] -translate-x-1/2 rounded-xl bg-white p-3 shadow-[0_16px_40px_rgba(17,17,17,0.12)] ring-1 ring-black/5 transition-all duration-200 ease-out ${
+                    isMoreOpen
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible -translate-y-2 opacity-0"
+                  }`}
+                >
+                  <div className="flex flex-col">
+                    {moreLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className={`flex h-11 items-center rounded-lg px-3 text-[14px] font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#111111] ${focusClasses}`}
+                        onClick={closeMenus}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
                   </div>
                 </div>
-
-
-                <Link
-                  href="/contact"
-                  className={
-                    "text-[14px] font-medium text-[#4B5563] transition-colors hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
-                  }
-                >
-                  Contact
-                </Link>
               </div>
-            </div>
-
-          </nav>
-
-          {/* Right / CTA desktop */}
-          <div className="hidden lg:flex items-center">
-            <Link
-              href="/become-instructor"
-              className={
-                "inline-flex items-center text-[14px] justify-center h-10 px-6 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white font-semibold transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC4899]/40 focus-visible:ring-offset-2"
-              }
-            >
-              Enroll Now
-            </Link>
-          </div>
-
-          {/* Mobile: hamburger */}
-          <div className="lg:hidden flex items-center gap-3">
-            <button
-              type="button"
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setIsMobileMenuOpen((v) => !v)}
-              className="inline-flex items-center justify-center h-10 w-10 rounded-full hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
-            >
-              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+            ) : (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`flex h-10 items-center text-base font-medium text-[#4B5563] transition-colors duration-200 hover:text-[#111111] ${focusClasses}`}
+                onClick={closeMenus}
+              >
+                {link.name}
+              </Link>
+            )
+          )}
         </div>
-      </div>
 
-      {/* Mobile panel */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link
+            href="/enroll"
+            className={`hidden h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 lg:text-[14px] text-[15px] font-semibold text-white shadow-sm transition duration-300 hover:scale-105 sm:flex ${focusClasses}`}
+            onClick={closeMenus}
+          >
+            Enroll Now
+          </Link>
+
+          <button
+            type="button"
+            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileOpen}
+            aria-controls="mobile-menu"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors duration-200 hover:bg-[#F5F5F5] lg:hidden ${focusClasses}`}
+            onClick={() => {
+              setIsMobileOpen((current) => {
+                if (current) {
+                  setIsMobileMoreOpen(false);
+                }
+
+                return !current;
+              });
+            }}
+          >
+            {isMobileOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+          </button>
+        </div>
+      </nav>
+
       <div
-        className={
-          "lg:hidden border-b border-[#E5E7EB] bg-white transition-all duration-300 ease-out overflow-hidden " +
-          (isMobileMenuOpen ? "max-h-[800px]" : "max-h-0")
-        }
+        id="mobile-menu"
+        className={`overflow-hidden border-t border-[#E5E7EB] bg-white transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+          isMobileOpen ? "max-h-[760px] opacity-100" : "max-h-0 opacity-0"
+        }`}
       >
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-4">
-          <div className="py-4 flex flex-col gap-3">
-            <div className="flex flex-col gap-1 relative">
-              {navItems.map((item) => (
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col px-4 py-3">
+          {NAV_LINKS.slice(0, 3).map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              className={`flex h-11 items-center rounded-lg px-3 text-base font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#111111] ${focusClasses}`}
+              onClick={closeMenus}
+            >
+              {link.name}
+            </Link>
+          ))}
+
+          <button
+            type="button"
+            aria-expanded={isMobileMoreOpen}
+            aria-controls="mobile-more-menu"
+            className={`flex h-11 items-center justify-between rounded-lg px-3 text-base font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#111111] ${focusClasses}`}
+            onClick={() => setIsMobileMoreOpen((current) => !current)}
+          >
+            <span>More</span>
+            <ChevronDown
+              aria-hidden="true"
+              size={18}
+              strokeWidth={2}
+              className={`transition-transform duration-300 ${isMobileMoreOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          <div
+            id="mobile-more-menu"
+            className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
+              isMobileMoreOpen ? "max-h-[440px] opacity-100" : "max-h-0 opacity-0"
+            }`}
+          >
+            <div className="flex flex-col py-1 pl-3">
+              {moreLinks.map((link) => (
                 <Link
-                  key={item.href}
-                  href={item.href}
-                  className={
-                    "flex items-center h-11 px-3 rounded-lg text-[13px] font-medium text-[#4B5563] hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
-                  }
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    closeMobileMoreDropdown();
-                  }}
+                  key={link.name}
+                  href={link.href}
+                  className={`flex h-11 items-center rounded-lg px-3 text-[16px] font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#111111] ${focusClasses}`}
+                  onClick={closeMenus}
                 >
-                  {item.label}
+                  {link.name}
                 </Link>
               ))}
-
-              {/* More dropdown (mobile) */}
-              <div className="pt-2">
-                <div className="relative">
-                  <button
-                    type="button"
-                    aria-label="More"
-                    aria-haspopup="menu"
-                    aria-expanded={isMobileMoreOpen}
-                    aria-controls={mobileDropdownId}
-                    onClick={() => setIsMobileMoreOpen((v) => !v)}
-                    className="w-full flex items-center justify-between px-3 h-11 rounded-lg hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
-                  >
-                    <span className="text-[13px] font-medium text-[#4B5563]">More</span>
-                    <ChevronDown
-                      size={13}
-                      className={
-                        "transition-transform duration-300 " +
-                        (isMobileMoreOpen ? "rotate-180" : "rotate-0")
-                      }
-                    />
-                  </button>
-
-                  <div
-                    id={mobileDropdownId}
-                    role="menu"
-                    className={
-                      "absolute left-0 top-[calc(100%+8px)] w-full rounded-xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.08)] p-2 origin-top-left transition-all duration-200 ease-out z-50 " +
-                      (isMobileMoreOpen
-                        ? "opacity-100 scale-100 pointer-events-auto"
-                        : "opacity-0 scale-95 pointer-events-none")
-                    }
-                  >
-                    <div className="flex flex-col gap-1">
-                      {moreItems.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="flex items-center h-11 px-3 rounded-lg text-[13px] font-medium text-[#4B5563] hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/20 focus-visible:ring-offset-2"
-                          onClick={() => {
-                            closeDropdown();
-                            setIsMobileMenuOpen(false);
-                            closeMobileMoreDropdown();
-                          }}
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-
-                    </div>
-
-                  </div>
-                </div>
-              </div>
             </div>
-
-            {/* CTA at the bottom of the mobile menu */}
-            <Link
-              href="/become-instructor"
-              className={
-                "inline-flex items-center justify-center h-10 px-6 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white font-semibold transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC4899]/40 focus-visible:ring-offset-2"
-              }
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                closeMobileMoreDropdown();
-              }}
-            >
-              Enroll Now
-            </Link>
           </div>
+
+          <Link
+            href={NAV_LINKS[3].href}
+            className={`flex h-11 items-center rounded-lg px-3 text-base font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#111111] ${focusClasses}`}
+            onClick={closeMenus}
+          >
+            {NAV_LINKS[3].name}
+          </Link>
+
+          <Link
+            href="/enroll"
+            className={`mt-3 flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 text-[15px] font-semibold text-white shadow-sm transition duration-300 hover:scale-[1.02] ${focusClasses}`}
+            onClick={closeMenus}
+          >
+            Enroll Now
+          </Link>
         </div>
       </div>
-
     </header>
   );
 }

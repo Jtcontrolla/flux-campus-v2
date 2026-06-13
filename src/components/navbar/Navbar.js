@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { MORE_LINKS, NAV_LINKS } from "@/lib/constants";
 
 const moreLinks = MORE_LINKS.map((link) => {
@@ -26,6 +26,28 @@ const desktopLinks = [
 
 const focusClasses =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
+
+function AnimatedHamburger({ isOpen }) {
+  return (
+    <span aria-hidden="true" className="relative flex h-5 w-5 items-center justify-center">
+      <span
+        className={`absolute block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
+          isOpen ? "rotate-45" : "-translate-y-[6px]"
+        }`}
+      />
+      <span
+        className={`absolute block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
+          isOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+        }`}
+      />
+      <span
+        className={`absolute block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
+          isOpen ? "-rotate-45" : "translate-y-[6px]"
+        }`}
+      />
+    </span>
+  );
+}
 
 export default function Navbar() {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
@@ -171,7 +193,7 @@ export default function Navbar() {
               });
             }}
           >
-            {isMobileOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+            <AnimatedHamburger isOpen={isMobileOpen} />
           </button>
         </div>
       </nav>

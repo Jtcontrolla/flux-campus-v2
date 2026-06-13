@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const focusClasses =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
@@ -14,14 +14,8 @@ export function ExpandingSearchDock({
   placeholder = "Search..."
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [query, setQuery] = useState(value);
-
-  useEffect(() => {
-    setQuery(value);
-  }, [value]);
 
   const updateQuery = (nextValue) => {
-    setQuery(nextValue);
     onChange?.(nextValue);
   };
 
@@ -36,7 +30,7 @@ export function ExpandingSearchDock({
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    onSearch?.(query);
+    onSearch?.(value);
   };
 
   const inputClasses =
@@ -87,7 +81,7 @@ export function ExpandingSearchDock({
                 </div>
                 <input
                   type="search"
-                  value={query}
+                  value={value}
                   onChange={(event) => updateQuery(event.target.value)}
                   placeholder={placeholder}
                   autoFocus
@@ -119,12 +113,12 @@ export function ExpandingSearchDock({
           </div>
           <input
             type="search"
-            value={query}
+            value={value}
             onChange={(event) => updateQuery(event.target.value)}
             placeholder={placeholder}
             className={`${inputClasses} md:pr-5`}
           />
-          {query ? (
+          {value ? (
             <button
               type="button"
               onClick={() => updateQuery("")}

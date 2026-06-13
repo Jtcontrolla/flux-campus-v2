@@ -9,19 +9,19 @@ import { MORE_LINKS, NAV_LINKS } from "@/lib/constants";
 const moreLinks = MORE_LINKS.map((link) => {
   const labels = {
     "Job Opportunity": "Job Opportunities",
-    "Become Instructor": "Become an Instructor"
+    "Become Instructor": "Become an Instructor",
   };
 
   return {
     ...link,
-    name: labels[link.name] || link.name
+    name: labels[link.name] || link.name,
   };
 });
 
 const desktopLinks = [
   ...NAV_LINKS.slice(0, 3),
   { name: "More", href: "#more", isDropdown: true },
-  NAV_LINKS[3]
+  NAV_LINKS[3],
 ];
 
 const focusClasses =
@@ -29,7 +29,10 @@ const focusClasses =
 
 function AnimatedHamburger({ isOpen }) {
   return (
-    <span aria-hidden="true" className="relative flex h-5 w-5 items-center justify-center">
+    <span
+      aria-hidden="true"
+      className="relative flex h-5 w-5 items-center justify-center"
+    >
       <span
         className={`absolute block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
           isOpen ? "rotate-45" : "-translate-y-[6px]"
@@ -164,7 +167,7 @@ export default function Navbar() {
               >
                 {link.name}
               </Link>
-            )
+            ),
           )}
         </div>
 
@@ -179,7 +182,9 @@ export default function Navbar() {
 
           <button
             type="button"
-            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              isMobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={isMobileOpen}
             aria-controls="mobile-menu"
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors duration-200 hover:bg-[#F5F5F5] lg:hidden ${focusClasses}`}
@@ -235,7 +240,9 @@ export default function Navbar() {
           <div
             id="mobile-more-menu"
             className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
-              isMobileMoreOpen ? "max-h-[440px] opacity-100" : "max-h-0 opacity-0"
+              isMobileMoreOpen
+                ? "max-h-[440px] opacity-100"
+                : "max-h-0 opacity-0"
             }`}
           >
             <div className="flex flex-col py-1 pl-3">
@@ -272,4 +279,3 @@ export default function Navbar() {
     </header>
   );
 }
-

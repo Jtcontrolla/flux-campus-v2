@@ -8,6 +8,10 @@ import { ArrowRight } from "lucide-react";
 import { ExpandingSearchDock } from "@/components/ui/expanding-search-dock";
 
 const CATEGORIES = ["All", "AI", "Design", "Development", "Marketing", "Security", "Business"];
+const MOBILE_CATEGORY_ROWS = [
+  ["All", "AI", "Design", "Development"],
+  ["Marketing", "Security", "Business"]
+];
 const LEVELS = ["All", "Beginner", "Intermediate", "Advanced"];
 
 const CATEGORY_STYLES = {
@@ -149,6 +153,29 @@ export default function CoursesPage() {
     [search, activeCategory, activeLevel]
   );
 
+  const renderCategoryButton = (category, mobile = false) => {
+    const isActive = activeCategory === category;
+
+    return (
+      <button
+        key={category}
+        type="button"
+        onClick={() => setActiveCategory(category)}
+        className={`rounded-full font-medium transition-all duration-200 ${focusClasses} ${
+          mobile
+            ? "min-w-0 flex-1 basis-0 px-1 py-2.5 text-center text-[10px] leading-tight sm:text-[11px]"
+            : "shrink-0 px-5 py-2.5 text-sm"
+        } ${
+          isActive
+            ? "bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white shadow-sm"
+            : "border border-[#E5E7EB] bg-white text-[#374151] hover:border-[#D1D5DB] hover:text-[#111111]"
+        }`}
+      >
+        {category}
+      </button>
+    );
+  };
+
   return (
     <main className="bg-white">
       <div className="mx-auto w-full max-w-[1280px] px-4 pb-20 pt-14 md:px-6 md:pb-24 md:pt-16 lg:pt-20">
@@ -178,25 +205,18 @@ export default function CoursesPage() {
             placeholder="Search courses..."
           />
 
-          <div className="mt-6 grid grid-cols-4 gap-2 md:flex md:flex-wrap md:justify-start md:gap-2">
-            {CATEGORIES.map((category) => {
-              const isActive = activeCategory === category;
+          {/* Mobile: two balanced rows spanning full width */}
+          <div className="mt-6 flex flex-col gap-1.5 md:hidden">
+            {MOBILE_CATEGORY_ROWS.map((row) => (
+              <div key={row.join("-")} className="flex w-full gap-1.5">
+                {row.map((category) => renderCategoryButton(category, true))}
+              </div>
+            ))}
+          </div>
 
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`w-full rounded-full px-2 py-2 text-center text-xs font-medium transition-all duration-200 md:w-auto md:shrink-0 md:px-5 md:py-2.5 md:text-sm ${focusClasses} ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white shadow-sm"
-                      : "border border-[#E5E7EB] bg-white text-[#374151] hover:border-[#D1D5DB] hover:text-[#111111]"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
+          {/* Desktop: wrapped pills */}
+          <div className="mt-6 hidden flex-wrap justify-start gap-2 md:flex">
+            {CATEGORIES.map((category) => renderCategoryButton(category))}
           </div>
 
           <div className="mt-3 flex flex-nowrap justify-between md:justify-start lg:justify-start gap-1.5 sm:gap-2 md:flex-wrap">

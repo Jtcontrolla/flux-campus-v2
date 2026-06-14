@@ -8,7 +8,7 @@ export function JobCard({ title, company, type, location }) {
         <div className="bg-white w-full p-8 rounded-[22px] border border-[#E6E7EF] flex flex-col justify-between items-start transition-all duration-200 hover:shadow-sm">
             <div className="w-full text-left">
                 {/* Job Type */}
-                <span className={`text-xs font-semibold px-3 py-1.5 rounded-full inline-block mb-5 bg-gradient-to-br from-[#00A3FA]/12 via-[#833AF0]/12 to-[#EF1EC1]/12 text-[#0E111B]`}>
+                <span className={`text-xs font-semibold px-3 py-1.5 rounded-full inline-block mb-5 bg-linear-to-r from-[#00A3FA]/12 via-[#833AF0]/12 to-[#EF1EC1]/12 text-[#0E111B]`}>
                     {type}
                 </span>
 

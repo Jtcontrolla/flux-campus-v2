@@ -20,7 +20,7 @@ export function FilterPills({ activeFilter, onFilterChange }) {
                         key={category}
                         onClick={() => onFilterChange(category)}
                         className={`px-5 py-2 text-xs md:text-sm font-semibold rounded-full transition-all duration-200 border ${isActive
-                            ? `bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white font-semibold text-[12px] shadow-sm transition duration-300 hover:scale-105 sm:flex border-0 ${focusClasses}`
+                            ? `bg-linear-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white font-semibold text-[12px] shadow-sm transition duration-300 hover:scale-105 sm:flex border-0 ${focusClasses}`
                             : 'bg-white text-[#0E111B] font-semibold text-[12px] border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-sm transition duration-300 hover:scale-105 sm:flex border-0'
                             }`}
                     >

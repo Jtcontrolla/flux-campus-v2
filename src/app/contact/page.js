@@ -67,7 +67,7 @@ export default function page() {
                 ></textarea>
               </div>
 
-              <button className="w-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white py-4 rounded-full font-semibold shadow-sm transition duration-300 hover:scale-[1.05] gap-2 cursor-pointer">
+              <button className="w-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white py-4 rounded-full font-semibold shadow-sm transition duration-300 hover:scale-[1.05] cursor-pointer">
                 Send Message
               </button>
             </div>
@@ -126,7 +126,7 @@ export default function page() {
                 ></textarea>
               </div>
 
-              <button className="w-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white py-4 rounded-full font-semibold shadow-sm transition duration-300 hover:scale-[1.05] gap-2 cursor-pointer">
+              <button className="w-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white py-4 rounded-full font-semibold shadow-sm transition duration-300 hover:scale-[1.05] cursor-pointer">
                 Book Session
               </button>
             </div>
@@ -147,7 +147,7 @@ export default function page() {
             Get instant answers from our admin team.
           </p>
 
-          <button className="mt-8 bg-white px-8 py-3 rounded-full font-medium shadow-sm transition duration-300 hover:scale-[1.05] gap-2 cursor-pointer">
+          <button className="mt-8 bg-white px-8 py-3 rounded-full font-medium shadow-sm transition duration-300 hover:scale-[1.05]  cursor-pointer">
             Open WhatsApp
           </button>
         </div>

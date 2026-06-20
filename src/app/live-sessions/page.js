@@ -8,7 +8,7 @@ import { Clock, User } from "lucide-react";
 import Image from "next/image";
 
 // ASSET IMPORTS
-import aiToolsImg from "../../../public/images/ai-design.jpg";
+import aiToolsImg from "../../../public/images/ai-tools.jpg";
 import aiDesignImg from "../../../public/images/ai-design.jpg";
 import nextjsImg from "../../../public/images/nextjs-shipping.jpg";
 import cyberImg from "../../../public/images/cybersecurity.jpg";

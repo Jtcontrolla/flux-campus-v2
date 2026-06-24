@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { MessageCircle, Users } from "lucide-react";
 
 const communities = [
@@ -7,43 +10,69 @@ const communities = [
     title: "Designers",
     description: "UI, UX and product designers shipping work.",
     members: "500+ members",
-    icon: "/communityicons/designer.png",
+    image: "/communityimages/designer.png",
   },
   {
     title: "Developers",
     description: "Frontend, backend, mobile and no-code builders.",
     members: "500+ members",
-    icon: "/communityicons/developer.png",
+    image: "/communityimages/developers.png",
   },
   {
     title: "AI Learners",
     description: "Prompting, agents, automation, ML.",
     members: "500+ members",
-    icon: "/communityicons/ai_learners.png",
+    image: "/communityimages/ai_learner.jpg",
   },
   {
     title: "Marketers",
     description: "Growth, SEO, paid, content & lifecycle.",
     members: "500+ members",
-    icon: "/communityicons/marketer.png",
+    image: "/communityimages/marketers.png",
   },
   {
     title: "Founders",
     description: "Operators building real businesses.",
     members: "500+ members",
-    icon: "/communityicons/founder.png",
+    image: "/communityimages/founders.png",
   },
   {
     title: "Cybersecurity",
     description: "Blue/red team, SOC analysts, learners.",
     members: "500+ members",
-    icon: "/communityicons/cybersecurity.png",
+    image: "/communityimages/cybersecurity.png",
+  },
+  {
+    title: "Content & Social Media Management",
+    description:
+      "Content creation, social media strategy, brand growth and engagement.",
+    members: "500+ members",
+    image: "/communityimages/content.png",
+  },
+  {
+    title: "Data Analytics",
+    description:
+      "Learn data analysis, visualization and business intelligence.",
+    members: "500+ members",
+    image: "/communityimages/data.png",
+  },
+  {
+    title: "Product Managers",
+    description: "Build products, manage teams and drive growth.",
+    members: "500+ members",
+    image: "/communityimages/product.png",
   },
 ];
 
 export default function Page() {
   return (
-    <main className="max-w-7xl mx-auto px-6 py-20">
+    <motion.main
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="max-w-7xl mx-auto px-6 py-20"
+    >
       <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent font-semibold uppercase">
         Community
       </span>
@@ -61,16 +90,23 @@ export default function Page() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
         {communities.map((community) => (
-          <div
+          <motion.div
             key={community.title}
-            className="rounded-3xl border border-gray-200 bg-white p-4 transition duration-300 hover:scale-[1.02] "
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="rounded-3xl border border-gray-200 bg-white p-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-[#8B5CF6]"
           >
-            <Image
-              src={community.icon}
-              alt={community.title}
-              width={40}
-              height={40}
-            />
+            <div className="overflow-hidden rounded-2xl">
+              <Image
+                src={community.image}
+                alt={community.title}
+                width={500}
+                height={300}
+                className="h-52 w-full object-cover transition-transform duration-500 hover:scale-110"
+              />
+            </div>
 
             <h3 className="text-black text-2xl font-bold mt-6">
               {community.title}
@@ -87,9 +123,9 @@ export default function Page() {
               <MessageCircle size={16} />
               <span>Join</span>
             </button>
-          </div>
+          </motion.div>
         ))}
       </div>
-    </main>
+    </motion.main>
   );
 }

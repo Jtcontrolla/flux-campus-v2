@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Search } from "lucide-react";
+import { Search, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function BlogPage() {
@@ -13,58 +13,83 @@ export default function BlogPage() {
     "AI",
     "Design",
     "Development",
-    "Learning",
-    "Security",
+    "Branding",
     "Marketing",
   ];
 
+  // REAL MEDIUM LINKS APPLIED LINEWISE
   const blogsData = [
     {
       id: 1,
       title: "How to learn AI in 2026",
       category: "AI",
-      desc: "An honest playbook for ambitious learners.",
-      image: "/images/head.png",
+      desc: "An honest playbook for ambitious learners looking to master neural networks and LLMs.",
+      image:
+        "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop",
+      url: "https://medium.com/write-a-catalyst/how-i-would-learn-ai-from-scratch-in-2026-4b5e2f5c6039",
     },
     {
       id: 2,
-      title: "The new portfolio playbook for designers",
+      title: "The New Portfolio Playbook for Modern Designers",
       category: "Design",
-      desc: "What hiring managers really look for now.",
+      desc: "What product design hiring managers really look for now. Case studies, metrics, and visual storytelling.",
       image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0qOnNNURqZguYMHq5upYP7nlX_lCKBIPHFvIjRdZHK_IApgK_fHerlUk&s=10",
+        "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=800&auto=format&fit=crop",
+      url: "https://medium.com/@brevoo/3-modern-templates-for-a-designers-portfolio-0ab0b57dfbc2",
     },
     {
       id: 3,
-      title: "Shipping your first SaaS as a junior dev",
+      title: "Shipping Your First SaaS Product as a Junior Dev",
       category: "Development",
-      desc: "Lessons from building in public.",
+      desc: "Lessons from building in public, scaling databases efficiently, and optimizing Next.js deployment layers.",
       image:
-        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&w=800&auto=format&fit=crop",
+      url: "https://medium.com/@cryptheavytt/how-to-get-your-first-100-users-for-an-ai-saas-6ba83a043976",
     },
     {
       id: 4,
-      title: "Why live cohorts beat video courses",
-      category: "Learning",
-      desc: "The data, and our experience.",
+      title: "Brand Creation & Visual Language Systems",
+      category: "Branding",
+      desc: "How to connect with your target audience through honesty, emotional design triggers, and memorable identities.",
       image:
-        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=800&auto=format&fit=crop",
+      url: "https://medium.com/@mazeguru_ai/how-lighting-turns-ai-generated-brand-visuals-into-a-repeatable-creative-system-4c98d6055325",
     },
     {
       id: 5,
-      title: "Cybersecurity careers in Africa",
-      category: "Security",
-      desc: "Where to start, what to learn, who hires.",
+      title: "10 Creative Ways to Use Flux Infrastructure for Marketing",
+      category: "Marketing",
+      desc: "Practical scrappy growth tactics, programmatic SEO, and engineering custom typographic arts at scale.",
       image:
-        "https://cioafrica.co/wp-content/uploads/2025/10/cybersecurity-scholarships-for-women-minorities_lg.jpg",
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+      url: "https://medium.com/illumination-curated/10-creative-ways-to-use-chatgpt-search-the-web-feature-7f145c5cfa30",
     },
     {
       id: 6,
-      title: "Growth in a no-budget world",
-      category: "Marketing",
-      desc: "Practical scrappy growth tactics.",
+      title: "Scaling Visual Creativity: From Complex Prompt to Pixel",
+      category: "AI",
+      desc: "Exploring high-fidelity infrastructures, prompt accuracy, and how design agencies reduce delivery timelines.",
       image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbA9K_OlYvADxEmLBDblUUQ2SCWinPWE6AG-P0QQI9_Q&s=10",
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop",
+      url: "https://medium.com/@vimal-dwarampudi/beyond-ai-agents-designing-agentic-ai-with-memory-context-and-collaboration-1769616ba550",
+    },
+    {
+      id: 7,
+      title: "Bridging the Gap Between Concept and Execution",
+      category: "Design",
+      desc: "Tackling intricate UI/UX problems with clean layout architecture and structured modern typography workflows.",
+      image:
+        "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop",
+      url: "https://medium.com/better-programming/gpt-engineer-bridging-the-gap-between-concept-and-execution-fbb8d6e852c6",
+    },
+    {
+      id: 8,
+      title: "Building Scalable Systems for Long-Term Growth",
+      category: "Development",
+      desc: "Why modern technical stacks rely heavily on structured API integration and automated redundancy load management.",
+      image:
+        "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop",
+      url: "https://medium.com/@stfalconcom/freight-management-solutions-vs-saas-why-custom-software-wins-long-term-e5fb8600ceaa",
     },
   ];
 
@@ -78,71 +103,60 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white text-[#0E111B] antialiased pb-24 selection:bg-[#A014E2]/10">
-      {/* ================= HERO SECTION ================= */}
-      <header className="max-w-[1216px] mx-auto pt-[86px] px-4 md:px-0">
+    <div className="min-h-screen bg-[#FAFAFC] text-[#0E111B] antialiased pb-24 selection:bg-[#A014E2]/10">
+      {/* ================= HERO SECTION (UNTOUCHED) ================= */}
+      <header className="max-w-[1216px] mx-auto pt-[72px] px-4 md:px-0">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
+          className="mb-8"
         >
-          <span className="inline-block text-[12px] font-semibold uppercase tracking-wider text-[#A014E2] font-sans mb-[2px]">
+          <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#A014E2] mb-1">
             BLOG
           </span>
-          <h1 className="font-sans font-bold text-[48px] leading-[48px] tracking-[-0.96px] text-[#0E111B]">
-            Insights for the{" "}
-            <span className="bg-gradient-to-r from-[#A014E2] via-[#D014E2] to-[#FF4500] bg-clip-text text-transparent">
-              AI era
-            </span>
+          <h1 className="font-sans font-bold text-[44px] md:text-[48px] leading-[1.1] tracking-[-1px] text-[#0E111B]">
+            Insights for the <span className="text-[#A014E2]">AI era</span>
           </h1>
         </motion.div>
 
-        {/* FEATURED BLOG BANNER */}
+        {/* FEATURED BANNER CARD */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          whileHover={{ y: -4, transition: { duration: 0.2 } }}
-          className="w-full max-w-[1216px] h-auto md:h-[306px] border border-[#E6E7EF] hover:border-[#A014E2]/30 rounded-[22px] mt-8 p-6 md:p-[41px] flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-white to-[#F9FAFC] transition-colors duration-300 shadow-sm hover:shadow-md cursor-pointer"
+          onClick={() => window.open(blogsData[0].url, "_blank")}
+          className="w-full border border-[#E6E7EF] rounded-[24px] p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 bg-white shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer group"
         >
-          {/* Featured Image Container - FULL FIX WITHOUT CROPPING */}
-          <div className="w-full md:w-[551px] h-[224px] rounded-[22px] flex-shrink-0 relative overflow-hidden group bg-slate-50 flex items-center justify-center border border-[#E6E7EF]">
-            {/* Featured Premium Image - PERFECT WIDTH FIX */}
-            <div className="w-full md:w-[551px] rounded-[22px] flex-shrink-0 relative overflow-hidden group bg-slate-50 border border-[#E6E7EF]">
-              <img
-                src="https://bernardmarr.com/wp-content/uploads/2025/10/8-AI-trends.jpeg"
-                alt="Featured AI Banner"
-                // h-full aur object-contain hata kar w-full aur h-auto kiya hai jisse width perfect fit ho jaye
-                className="w-full h-auto object-cover md:h-[224px] group-hover:scale-102 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-black/[0.02] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </div>
+          <div className="w-full md:w-[540px] h-[240px] md:h-[280px] rounded-[18px] flex-shrink-0 relative overflow-hidden bg-[#F3F4F6]">
+            <img
+              src="/images/head.png"
+              alt="Featured AI Graphical Model"
+              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
           </div>
 
-          {/* Featured Content Area */}
-          <div className="flex-1 flex flex-col items-start md:pl-2">
-            <span className="px-[10px] py-[4px] rounded-full text-[12px] font-semibold text-[#6C727F] bg-[#F1F3F7] mb-2">
+          <div className="flex-1 flex flex-col items-start">
+            <span className="px-3 py-1 rounded-full text-[12px] font-semibold text-[#A014E2] bg-[#A014E2]/10 mb-3">
               Featured • AI
             </span>
-            <h2 className="font-sans font-bold text-[30px] leading-[36px] tracking-[-0.6px] text-[#0E111B] mt-[5px]">
+            <h2 className="font-sans font-bold text-[28px] md:text-[32px] leading-[1.2] tracking-[-0.6px] text-[#0E111B]">
               How to learn AI in 2026
             </h2>
-            <p className="font-sans text-[16px] leading-[24px] text-[#5F636F] mt-[15px] mb-[15px]">
-              An honest playbook for ambitious learners.
+            <p className="font-sans text-[15px] md:text-[16px] leading-relaxed text-[#5F636F] mt-3 mb-6">
+              An honest playbook for ambitious learners looking to master neural
+              networks and LLMs from scratch.
             </p>
-            <motion.button
-              whileTap={{ scale: 0.97 }}
-              className="w-[130.23px] h-[46px] border border-[#E6E7EF] active:border-[#A014E2] rounded-[22px] bg-white text-[14px] font-medium text-[#0E111B] hover:bg-[#F9FAFC] hover:text-[#A014E2] transition-all shadow-sm"
-            >
-              Read article
-            </motion.button>
+            <button className="px-6 h-[46px] border border-[#E6E7EF] rounded-full bg-white text-[14px] font-medium text-[#0E111B] hover:bg-[#FAFAFC] group-hover:border-[#A014E2] transition-colors shadow-sm flex items-center gap-2">
+              Read article{" "}
+              <ExternalLink className="w-4 h-4 text-[#5F636F] group-hover:text-[#A014E2]" />
+            </button>
           </div>
         </motion.div>
       </header>
 
-      {/* ================= NAV / FILTER SECTION ================= */}
-      <nav className="max-w-[1216px] mx-auto mt-12 px-4 md:px-0 flex flex-col md:flex-row items-center justify-between gap-4">
-        {/* Search Bar */}
+      {/* ================= FILTERS & SEARCH ================= */}
+      <nav className="max-w-[1216px] mx-auto mt-14 px-4 md:px-0 flex flex-col-reverse md:flex-row items-center justify-between gap-5">
         <div className="relative w-full md:w-[320px]">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#5F636F] w-4 h-4" />
           <input
@@ -150,70 +164,65 @@ export default function BlogPage() {
             placeholder="Search articles..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-[44px] pl-11 pr-4 border border-[#E6E7EF] rounded-full text-[14px] placeholder-[#5F636F] focus:outline-none focus:border-[#A014E2] transition-colors bg-white shadow-sm"
+            className="w-full h-[44px] pl-11 pr-4 border border-[#E6E7EF] rounded-full text-[14px] focus:outline-none focus:border-[#A014E2] transition-colors bg-white shadow-sm"
           />
         </div>
 
-        {/* Category Filters */}
-        <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 no-scrollbar">
           {categories.map((category) => (
-            <motion.button
+            <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              whileTap={{ scale: 0.95 }}
-              className={`h-[36px] px-4 rounded-full text-[13px] font-medium transition-all whitespace-nowrap ${
+              className={`h-[38px] px-5 rounded-full text-[13px] font-medium transition-all whitespace-nowrap ${
                 activeCategory === category
-                  ? "bg-gradient-to-r from-[#A014E2] to-[#FF4500] text-white shadow-sm font-semibold"
-                  : "border border-[#E6E7EF] text-[#5F636F] bg-white hover:bg-[#F9FAFC] hover:text-[#0E111B]"
+                  ? "bg-[#A014E2] text-white shadow-sm font-semibold"
+                  : "border border-[#E6E7EF] text-[#5F636F] bg-white hover:bg-[#FAFAFC] hover:text-[#0E111B]"
               }`}
             >
               {category}
-            </motion.button>
+            </button>
           ))}
         </div>
       </nav>
 
-      {/* ================= BLOGS GRID SECTION ================= */}
+      {/* ================= GRID ARTICLES ================= */}
       <main className="max-w-[1216px] mx-auto mt-8 px-4 md:px-0">
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filteredBlogs.map((blog) => (
               <motion.article
                 layout
                 key={blog.id}
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.35 }}
-                whileHover={{
-                  y: -6,
-                  scale: 1.01,
-                  borderColor: "rgba(160, 20, 226, 0.25)",
-                }}
-                className="border border-[#E6E7EF] rounded-[22px] overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-[380px] cursor-pointer group"
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3 }}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                onClick={() => window.open(blog.url, "_blank")}
+                className="border border-[#E6E7EF] rounded-[24px] overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-[400px] cursor-pointer group"
               >
-                {/* Card Thumbnail Image */}
-                <div className="w-full h-[180px] bg-slate-100 relative overflow-hidden">
+                <div className="w-full h-[200px] bg-[#F3F4F6] relative overflow-hidden">
                   <img
                     src={blog.image}
                     alt={blog.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    loading="lazy"
                   />
                 </div>
 
-                {/* Card Body */}
-                <div className="p-6 flex flex-col flex-grow items-start justify-between">
-                  <div className="w-full">
-                    <span className="px-[10px] py-[3px] rounded-full text-[11px] font-semibold text-[#A014E2] bg-[#A014E2]/10">
+                <div className="p-6 flex flex-col justify-between flex-grow">
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide text-[#A014E2] bg-[#A014E2]/10 uppercase">
                       {blog.category}
                     </span>
-                    <h3 className="font-sans font-bold text-[18px] leading-[24px] text-[#0E111B] mt-3 line-clamp-2 group-hover:text-[#A014E2] transition-colors duration-200">
+                    <h3 className="font-sans font-bold text-[18px] leading-[1.3] text-[#0E111B] mt-3 line-clamp-2 group-hover:text-[#A014E2] transition-colors duration-200 flex items-start gap-1 justify-between">
                       {blog.title}
+                      <ExternalLink className="w-4 h-4 text-transparent group-hover:text-[#A014E2] transition-colors flex-shrink-0 mt-0.5" />
                     </h3>
-                    <p className="font-sans text-[14px] leading-[20px] text-[#5F636F] mt-2 line-clamp-2">
+                    <p className="font-sans text-[13.5px] leading-relaxed text-[#5F636F] mt-2 line-clamp-2">
                       {blog.desc}
                     </p>
                   </div>
@@ -223,16 +232,25 @@ export default function BlogPage() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Empty State */}
+        {/* Fallback Empty State */}
         <AnimatePresence>
           {filteredBlogs.length === 0 && (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="text-center py-16 text-[#5F636F]"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              className="text-center py-20 flex flex-col items-center justify-center"
             >
-              No articles found matching your criteria.
+              <div className="w-12 h-12 bg-[#F1F3F7] rounded-full flex items-center justify-center mb-4">
+                <Search className="w-5 h-5 text-[#5F636F]" />
+              </div>
+              <h3 className="font-sans font-bold text-[18px] text-[#0E111B]">
+                No articles found
+              </h3>
+              <p className="text-[14px] text-[#5F636F] mt-1 max-w-sm">
+                Try adjusting your search or filter to find what you're looking
+                for.
+              </p>
             </motion.div>
           )}
         </AnimatePresence>

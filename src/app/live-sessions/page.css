@@ -17,7 +17,6 @@
     text-transform: uppercase;
     font-size: .90rem;
     font-weight:700;
-    margin-bottom: .5rem;
 }
 
 .live-sessions-page h1{
@@ -79,8 +78,19 @@
 
 .live-sessions-container .live-session-card .main{
     display: flex;
-    gap: 1rem;
-    align-items: center;
+    flex-direction: column-reverse;
+    gap: .5rem;
+    align-items: flex-start;
+}
+
+.live-sessions-container .live-session-card .main .slots{
+    display: flex;
+    gap: .3rem;
+}
+
+.live-sessions-container .live-session-card .main .slots .slot-pill{
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 .live-sessions-container .live-session-card .main .time{
@@ -108,7 +118,15 @@
     text-align: center;
     justify-content: center;
     color: #ffffff;
+
+    transition: all .3s ease-in;
 }
+
+.live-sessions-container .live-session-card .btn:hover{
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.12);
+    transform: scale(1.02);
+}
+
 
 
 /* RESPONSIVE STYLES */
@@ -165,8 +183,6 @@
     }
 
     .live-sessions-container .live-session-card .main {
-        flex-direction: column;
         align-items: flex-start;
-        gap: 0.5rem;
     }
 }

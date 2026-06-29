@@ -7,7 +7,7 @@ export function AboutHero() {
                 About Flux Campus
             </span>
             {/* Main Heading */}
-            <h1 className="ext-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight max-w-4xl leading-tight mb-4">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight max-w-4xl leading-tight mb-4">
                 Building the <span className="bg-gradient-to-r from-[#00A3FA] via-[#833AF0] to-[#EF1EC1] bg-clip-text text-transparent">next generation</span> of digital talent.
             </h1>
             {/* Subtitle */}

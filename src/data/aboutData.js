@@ -1,4 +1,4 @@
-import { Target, Eye, Heart } from "lucide-react";
+import { Target, Eye, Heart, Sparkles, UsersRound, Globe } from "lucide-react";
 
 // Pillars data
 export const pillars = [
@@ -20,9 +20,25 @@ export const pillars = [
 ]
 
 // Ecosystem data
-export const ecosystemProducts = [
-    { title: "Flux Labs", desc: "R&D and AI products" },
-    { title: "Flux Campus", desc: "Live online academy" },
-    { title: "Flux Ventures", desc: "Building digital businesses" },
-    { title: "Flux Studio", desc: "Brand and design" }
+export const ecosystemItems = [
+    {
+        title: "Flux Labs",
+        description: "R&D and AI products",
+        icon: Sparkles
+    },
+    {
+        title: "Flux Campus",
+        description: "Live online academy",
+        icon: UsersRound
+    },
+    {
+        title: "Flux Ventures",
+        description: "Building digital businesses",
+        icon: Globe
+    },
+    {
+        title: "Flux Studio",
+        description: "Brand and design",
+        icon: Heart
+    }
 ];

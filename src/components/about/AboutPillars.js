@@ -29,7 +29,7 @@ export function AboutPillars() {
                             className="bg-white border border-[#E6E7EF] rounded-[22px] p-8 text-left cursor-default transition-colors duration-300 group"
                         >
                             {/* Icon Wrapper */}
-                            <div className="mb-4 w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center transition-colors duration-300 group-hover:bg-slate-100">
+                            <div className="mb-4 w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-300">
                                 <motion.div
                                     whileHover={{ scale: 1.05 }}
                                     transition={{ type: "spring", stiffness: 400 }}

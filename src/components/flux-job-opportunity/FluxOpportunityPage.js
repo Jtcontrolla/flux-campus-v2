@@ -7,6 +7,7 @@ import React from 'react'
 import { FluxOpportunitiesHero } from './FluxOpportunityHero';
 import { FluxJobCard } from './FluxJobCard';
 import { useState } from 'react';
+import { ApplicationForm } from './ApplicationFormModal';
 
 
 export default function FluxOpportunitesPage() {
@@ -53,6 +54,11 @@ export default function FluxOpportunitesPage() {
                     </div>
                 )}
             </main>
+
+            {/* Application Form Modal */}
+            <AnimatePresence>
+                {selectedJob && <ApplicationForm selectedJob={selectedJob} setSelectedJob={setSelectedJob} />}
+            </AnimatePresence>
         </div>
     );
 }

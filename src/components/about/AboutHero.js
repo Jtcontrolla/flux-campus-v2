@@ -8,7 +8,7 @@ export function AboutHero() {
             </span>
             {/* Main Heading */}
             <h1 className="ext-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight max-w-4xl leading-tight mb-4">
-                Building the <span className="bg-gradient-to-r from-[#833AF0] via-[#EF1EC1] to-[#EC4899] bg-clip-text text-transparent">next generation</span> of digital talent.
+                Building the <span className="bg-gradient-to-r from-[#00A3FA] via-[#833AF0] to-[#EF1EC1] bg-clip-text text-transparent">next generation</span> of digital talent.
             </h1>
             {/* Subtitle */}
             <p className="text-base md:text-lg text-[#5F636F] max-w-2xl font-normal">

@@ -1,220 +1,207 @@
+"use client";
+
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  Search,
-  Calendar,
-  User,
-  ArrowRight,
-  BookOpen,
-  Clock,
-  ChevronRight,
-} from "lucide-react";
+import "../become-instructor/page.css";
 
-export default function BlogPage() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
-
-  // Sample Categories
-  const categories = ["All", "Tech", "Design", "Career", "Campus Life"];
-
-  // Sample Blog Data matching the Flux Campus brand vibe
-  const blogPosts = [
-    {
-      id: 1,
-      title: "Mastering Next.js 14: The Ultimate Guide for Frontend Developers",
-      excerpt:
-        "Dive deep into Server Components, App Router, and optimization techniques that will make your Flux Campus projects fly.",
-      category: "Tech",
-      date: "June 20, 2026",
-      author: "Flux Team",
-      readTime: "5 min read",
-      image:
-        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80",
-    },
-    {
-      id: 2,
-      title: "5 Golden Rules of UI/UX that Every Developer Should Know",
-      excerpt:
-        "Good frontend is nothing without a great user experience. Learn how to balance clean code with intuitive visual hierarchy.",
-      category: "Design",
-      date: "June 18, 2026",
-      author: "Sachin",
-      readTime: "4 min read",
-      image:
-        "https://images.unsplash.com/photo-1541462608141-ad4979e408c9?w=800&auto=format&fit=crop&q=80",
-    },
-    {
-      id: 3,
-      title: "How to Ace Your First Tech Interview: Tips from Alumni",
-      excerpt:
-        "Landing a job opportunity requires more than just technical skills. Here is a breakdown of behavioral and live-coding prep.",
-      category: "Career",
-      date: "June 15, 2026",
-      author: "Placement Cell",
-      readTime: "6 min read",
-      image:
-        "https://images.unsplash.com/photo-1521737711867-e3b90473bd58?w=800&auto=format&fit=crop&q=80",
-    },
-  ];
-
-  // Filtering Logic
-  const filteredPosts = blogPosts.filter((post) => {
-    const matchesCategory =
-      activeCategory === "All" || post.category === activeCategory;
-    const matchesSearch =
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+export default function Page() {
+  // form state tracking
+  const [fields, setFields] = useState({
+    FullName: "",
+    Email: "",
+    Portfolio: "",
+    Subject: "",
+    message: "",
   });
 
+  // errors memory tracking
+  const [errors, setErrors] = useState({});
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  // tracks what the user is typing
+  const handleTyping = (e) => {
+    const { name, value } = e.target;
+    setFields((prev) => ({ ...prev, [name]: value }));
+
+    // clear individual errors as the user types
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
+  };
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleValidationAndSubmit = (e) => {
+    e.preventDefault();
+    let currentErrors = {};
+
+    //required field validation
+    if (!fields.FullName.trim())
+      currentErrors.FullName = "Please enter your full name";
+    if (!fields.Portfolio.trim())
+      currentErrors.Portfolio = "Please enter your linkedin or portfolio link";
+    if (!fields.Subject.trim())
+      currentErrors.Subject = "Please enter the track you want to teach";
+    if (!fields.message.trim())
+      currentErrors.message = "Please enter why you will be a great fit";
+
+    // email validation: must be a valid email and end with @gmail.com
+    if (!fields.Email.trim()) {
+      currentErrors.Email = "Please enter your email address";
+    } else if (!fields.Email.toLowerCase().endsWith("@gmail.com")) {
+      currentErrors.Email = "Please enter a valid email ending with @gmail.com";
+    }
+
+    // if there are errors, stop here and display them
+    if (Object.keys(currentErrors).length > 0) {
+      setErrors(currentErrors);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setShowSuccess(true);
+
+      // if everything is perfect, show success screen
+      setShowSuccess(true);
+      // automatically hide success screen and return to form after exactly 5 seconds
+      setTimeout(() => {
+        setShowSuccess(false);
+        // reset all inputs back to empty
+        setFields({
+          FullName: "",
+          Email: "",
+          Portfolio: "",
+          Subject: "",
+          message: "",
+        });
+        setErrors({});
+      }, 5000);
+    }, 2000);
+  };
+
+  //animation variants for the form container
+  const containerVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
-      {/* --- HERO SECTION --- */}
-      <section className="relative bg-slate-900 text-white overflow-hidden py-20 px-6 sm:px-8 lg:px-16">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
-
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20 mb-4"
-          >
-            <BookOpen className="w-3.5 h-3.5" /> Flux Campus Insights
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent mb-6"
-          >
-            Stay Ahead With Our Blog
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-slate-400 max-w-2xl mx-auto mb-10"
-          >
-            Explore tutorials, career roadmaps, and trends curated carefully by
-            the Flux Campus team.
-          </motion.p>
-
-          {/* Search Box */}
+    <div className="become-instructor">
+      {showSuccess ? (
+        // success message box with fade-in animation
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="success-message-box"
+          style={{ textAlign: "center", padding: "4rem 1rem" }}
+        >
+          <h2>Application Received!</h2>
+          <p style={{ marginTop: "0.5rem" }}>
+            Thanks for applying, <strong>{fields.FullName}</strong>! Our team
+            will review your details and get back to you soon.
+          </p>
+        </motion.div>
+      ) : (
+        <>
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3 }}
-            className="max-w-md mx-auto relative"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: "easeOut" }}
           >
-            <input
-              type="text"
-              placeholder="Search articles, topics or keywords..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-full px-6 py-3.5 pl-12 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
-            />
-            <Search className="absolute left-4 top-4 text-slate-400 w-5 h-5" />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* --- MAIN CONTENT AREA --- */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Category Filters */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-12 scrollbar-none">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap ${
-                activeCategory === category
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        {/* Blog Posts Grid */}
-        {filteredPosts.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => (
-              <motion.article
-                key={post.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col group"
-              >
-                {/* Blog Cover Image */}
-                <div className="h-52 w-full overflow-hidden relative bg-slate-100">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <span className="absolute top-4 left-4 bg-sky-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                    {post.category}
-                  </span>
-                </div>
-
-                {/* Content Details */}
-                <div className="p-6 flex flex-col flex-grow">
-                  {/* Metadata */}
-                  <div className="flex items-center gap-4 text-xs text-slate-500 mb-4">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>{post.date}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>{post.readTime}</span>
-                    </div>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-xl font-bold text-slate-800 tracking-tight leading-snug mb-3 group-hover:text-sky-600 transition-colors line-clamp-2">
-                    {post.title}
-                  </h3>
-
-                  {/* Description Excerpt */}
-                  <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3 flex-grow">
-                    {post.excerpt}
-                  </p>
-
-                  {/* Footer Author & Action */}
-                  <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-xs uppercase">
-                        {post.author[0]}
-                      </div>
-                      <span className="text-xs font-medium text-slate-700">
-                        {post.author}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1 text-sm font-semibold text-sky-600 group-hover:text-sky-700 transition-colors cursor-pointer">
-                      <span>Read More</span>
-                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
-            <p className="text-slate-500 text-base">
-              No articles found matching your query.
+            <h3>
+              <span>Teach at Flux</span>
+            </h3>
+            <h1>
+              Shape the next generation of <br /> <span>digital talent</span>
+            </h1>
+            <p>
+              We are looking for senior practitioners across AI, design, dev,
+              marketing and more
             </p>
-          </div>
-        )}
-      </main>
+          </motion.div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {/* form container */}
+            <form onSubmit={handleValidationAndSubmit} noValidate>
+              <div>
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  name="FullName"
+                  value={fields.FullName}
+                  onChange={handleTyping}
+                />
+                {errors.FullName && (
+                  <p className="input-error-text">{errors.FullName}</p>
+                )}
+              </div>
+
+              <div>
+                <label>Email</label>
+                <input
+                  type="email"
+                  name="Email"
+                  value={fields.Email}
+                  onChange={handleTyping}
+                />
+                {errors.Email && (
+                  <p className="input-error-text">{errors.Email}</p>
+                )}
+              </div>
+
+              <div>
+                <label>Linkedin/Portfolio</label>
+                <input
+                  type="text"
+                  name="Portfolio"
+                  value={fields.Portfolio}
+                  onChange={handleTyping}
+                />
+                {errors.Portfolio && (
+                  <p className="input-error-text">{errors.Portfolio}</p>
+                )}
+              </div>
+
+              <div>
+                <label>Track you want to teach</label>
+                <input
+                  type="text"
+                  name="Subject"
+                  value={fields.Subject}
+                  onChange={handleTyping}
+                />
+                {errors.Subject && (
+                  <p className="input-error-text">{errors.Subject}</p>
+                )}
+              </div>
+
+              <div>
+                <label>Why you will be a great fit</label>
+                <textarea
+                  name="message"
+                  value={fields.message}
+                  onChange={handleTyping}
+                />
+                {errors.message && (
+                  <p className="input-error-text">{errors.message}</p>
+                )}
+              </div>
+              <button type="submit" disabled={isSubmitting}>{isSubmitting ? <p className="btn-spinner"></p>: "Apply as instructor"}</button>
+            </form>
+          </motion.div>
+        </>
+      )}
     </div>
   );
 }

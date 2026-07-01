@@ -1,19 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { STUDENT_WORK_ITEMS } from "@/lib/liveImages";
 
 const focusClasses =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2";
-
-const PROJECTS = [
-  { label: "UI/UX", emoji: "🎨", count: "12+ projects" },
-  { label: "Development", emoji: "💻", count: "12+ projects" },
-  { label: "AI", emoji: "🤖", count: "12+ projects" },
-  { label: "Marketing", emoji: "📈", count: "12+ projects" },
-  { label: "Product", emoji: "🧩", count: "12+ projects" }
-];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -55,23 +49,31 @@ export default function StudentWork() {
           </Link>
         </div>
 
-        <div className="-mx-4 mt-8 flex gap-4 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
-          {PROJECTS.map((project, index) => (
-              <motion.article
-                key={project.label}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-40px" }}
-                variants={fadeUp}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="flex min-w-[148px] shrink-0 flex-col items-center rounded-2xl border-2 border-transparent bg-white p-5 text-center shadow-[0_4px_24px_rgba(17,17,17,0.05)] transition-all duration-300 hover:border-[#3B82F6] hover:shadow-[0_8px_30px_rgba(59,130,246,0.12)] md:min-w-0 md:p-6"
-              >
-                <span className="text-3xl leading-none md:text-4xl" aria-hidden="true">
-                  {project.emoji}
-                </span>
-                <h3 className="mt-4 text-base font-bold text-[#111111] md:text-lg">{project.label}</h3>
+        <div className="-mx-4 mt-8 flex gap-4 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+          {STUDENT_WORK_ITEMS.map((project, index) => (
+            <motion.article
+              key={project.label}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              variants={fadeUp}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="flex min-w-[200px] shrink-0 flex-col overflow-hidden rounded-2xl border-2 border-transparent bg-white shadow-[0_4px_24px_rgba(17,17,17,0.05)] transition-all duration-300 hover:border-[#3B82F6] hover:shadow-[0_8px_30px_rgba(59,130,246,0.12)] md:min-w-0"
+            >
+              <div className="relative h-[120px] w-full overflow-hidden sm:h-[130px]">
+                <Image
+                  src={project.image}
+                  alt=""
+                  fill
+                  sizes="200px"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="flex flex-col items-center p-4 text-center md:p-5">
+                <h3 className="text-base font-bold text-[#111111] md:text-lg">{project.label}</h3>
                 <p className="mt-1 text-sm text-[#6B7280]">{project.count}</p>
-              </motion.article>
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>

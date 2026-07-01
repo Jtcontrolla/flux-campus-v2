@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Compass, MessageCircle } from "lucide-react";
@@ -22,9 +23,22 @@ export default function CTA() {
           viewport={{ once: true, margin: "-40px" }}
           variants={fadeUp}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 py-12 text-center shadow-[0_20px_60px_rgba(139,92,246,0.25)] md:rounded-3xl md:px-12 md:py-16 lg:py-20"
+          className="relative overflow-hidden rounded-2xl px-6 py-12 text-center shadow-[0_20px_60px_rgba(139,92,246,0.25)] md:rounded-3xl md:px-12 md:py-16 lg:py-20"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white">
+          <Image
+          // Placeholder image for CTA section, replace with actual image later
+            src="/images/Flux2.png"
+            // src="/images/fluxBanner.png"
+            alt=""
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover object-center"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/25" />
+          {/* <div className="absolute inset-0 bg-gradient-to-r from-[#3B82F6]/70 via-[#8B5CF6]/65 to-[#EC4899]/70" /> */}
+          <div className="relative z-10">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white">
             <Compass aria-hidden="true" size={32} strokeWidth={2} />
           </div>
 
@@ -57,6 +71,7 @@ export default function CTA() {
               </span>
               Join WhatsApp
             </Link>
+          </div>
           </div>
         </motion.div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
@@ -22,17 +23,25 @@ export default function Career() {
           viewport={{ once: true, margin: "-40px" }}
           variants={fadeUp}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl bg-gradient-to-r from-[#dceef6] via-[#fff7fb] to-[#FCE7F3] p-6 md:rounded-3xl md:p-10 lg:p-12"
+          className="relative overflow-hidden rounded-2xl p-6 md:rounded-3xl md:p-10 lg:p-12"
         >
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <Image
+            src="/images/fluxBanner.png"
+            alt=""
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/25" />
+          <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl text-[#8B5CF6]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl text-[#ffffff]">
                 <Briefcase aria-hidden="true" size={40} strokeWidth={2} />
               </div>
-              <h2 className="mt-4 text-xl font-bold text-[#111111] sm:text-2xl md:text-3xl">
+              <h2 className="mt-4 text-xl font-bold text-[#ffffff] sm:text-2xl md:text-3xl">
                 Skills get you opportunities.
               </h2>
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#6B7280] md:text-base">
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#ffffff] md:text-base">
                 Top students get fast-tracked to internships, remote roles and projects inside the
                 Flux ecosystem and beyond.
               </p>

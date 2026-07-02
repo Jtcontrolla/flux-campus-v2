@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { getLiveCourseImage } from "@/lib/liveImages";
 
 const focusClasses =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
@@ -13,57 +14,45 @@ const CATEGORY_STYLES = {
   Design: "bg-[#FCE7F3] text-[#DB2777]",
   AI: "bg-[#EDE9FE] text-[#7C3AED]",
   Marketing: "bg-[#FFEDD5] text-[#EA580C]",
-  Security: "bg-[#FEE2E2] text-[#DC2626]",
+  Cybersecurity: "bg-[#FEE2E2] text-[#DC2626]",
   Business: "bg-[#D1FAE5] text-[#059669]"
 };
 
 const COURSES = [
   {
-    slug: "software-development",
+    slug: "web-development",
     title: "Web Development",
     category: "Development",
-    image: "/images/courses/course-software-dev.png",
-    imageBg: "from-[#DBEAFE] via-[#EFF6FF] to-[#EDE9FE]",
     description: "Build full-stack applications with modern frameworks and deploy to production."
   },
   {
     slug: "ui-ux-design",
     title: "UI/UX Design",
     category: "Design",
-    image: "/images/courses/course-ui-ux.png",
-    imageBg: "from-[#FCE7F3] via-[#FDF2F8] to-[#EDE9FE]",
     description: "Design beautiful, user-centred digital experiences from wireframes to prototypes."
   },
   {
-    slug: "ai-tools-mastery",
+    slug: "ai-and-automation",
     title: "AI & Machine Learning",
     category: "AI",
-    image: "/images/courses/course-ai-tools.png",
-    imageBg: "from-[#EDE9FE] via-[#F5F3FF] to-[#FCE7F3]",
     description: "Master AI tools and workflows reshaping every industry today."
   },
   {
-    slug: "digital-marketing",
+    slug: "social-media-management",
     title: "Digital Marketing",
     category: "Marketing",
-    image: "/images/courses/course-digital-marketing.png",
-    imageBg: "from-[#FFEDD5] via-[#FFF7ED] to-[#FCE7F3]",
     description: "Grow brands with SEO, social media, content marketing, and analytics."
   },
   {
-    slug: "cybersecurity-essentials",
+    slug: "cybersecurity",
     title: "Cybersecurity",
-    category: "Security",
-    image: "/images/courses/course-cybersecurity.png",
-    imageBg: "from-[#EDE9FE] via-[#F5F3FF] to-[#E0E7FF]",
+    category: "Cybersecurity",
     description: "Protect systems and data with ethical hacking and network security skills."
   },
   {
-    slug: "no-code-development",
+    slug: "product-design",
     title: "No-Code Development",
-    category: "Business",
-    image: "/images/courses/course-nocode.png",
-    imageBg: "from-[#DBEAFE] via-[#EFF6FF] to-[#EDE9FE]",
+    category: "Design",
     description: "Ship apps and automations without writing code using modern platforms."
   }
 ];
@@ -120,15 +109,13 @@ export default function FeaturedCourses() {
               whileHover={{ y: -4 }}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white shadow-[0_4px_24px_rgba(17,17,17,0.05)] transition-shadow hover:shadow-[0_12px_40px_rgba(17,17,17,0.09)]"
             >
-              <div
-                className={`relative flex h-[160px] items-center justify-center bg-gradient-to-br ${course.imageBg} sm:h-[180px]`}
-              >
+              <div className="relative h-[180px] w-full overflow-hidden sm:h-[200px]">
                 <Image
-                  src={course.image}
+                  src={getLiveCourseImage(course.category, course.slug)}
                   alt=""
-                  width={100}
-                  height={100}
-                  className="h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-24 sm:w-24"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 

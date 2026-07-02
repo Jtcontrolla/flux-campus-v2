@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { BLOG_POST_IMAGES } from "@/lib/liveImages";
 
 const focusClasses =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
@@ -14,7 +15,6 @@ const POSTS = [
     title: "The skills that matter most in the AI era",
     category: "AI",
     date: "Mar 12, 2026",
-    image: "/images/homepage/homepage-blog-ai.png",
     categoryStyle: "bg-[#EDE9FE] text-[#7C3AED]"
   },
   {
@@ -22,7 +22,6 @@ const POSTS = [
     title: "How to build a design system from scratch",
     category: "Design",
     date: "Mar 8, 2026",
-    image: "/images/homepage/homepage-blog-design.png",
     categoryStyle: "bg-[#FCE7F3] text-[#DB2777]"
   },
   {
@@ -30,7 +29,6 @@ const POSTS = [
     title: "Switching careers into tech: a practical guide",
     category: "Career",
     date: "Feb 28, 2026",
-    image: "/images/homepage/homepage-blog-career.png",
     categoryStyle: "bg-[#D1FAE5] text-[#059669]"
   }
 ];
@@ -65,11 +63,11 @@ export default function BlogPreview() {
           </motion.h2>
 
           <Link
-              href="/certification"
-              className={`mt-8 inline-flex h-11 items-center justify-center rounded-full border border-[#E6E7EF]  px-6 text-sm font-semibold shadow-sm transition duration-300 hover:border-[#8B5CF6] hover:text-[#8B5CF6] ${focusClasses}`}
-            >
-              Read Blogs
-            </Link>
+            href="/blog"
+            className={`inline-flex h-11 items-center justify-center rounded-full border border-[#E6E7EF] px-6 text-sm font-semibold shadow-sm transition duration-300 hover:border-[#8B5CF6] hover:text-[#8B5CF6] ${focusClasses}`}
+          >
+            Read Blogs
+          </Link>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 md:mt-12">
@@ -83,13 +81,13 @@ export default function BlogPreview() {
               transition={{ duration: 0.45, delay: index * 0.08 }}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white shadow-[0_4px_24px_rgba(17,17,17,0.04)] transition-shadow hover:shadow-[0_12px_40px_rgba(17,17,17,0.08)]"
             >
-              <div className="relative h-[160px] overflow-hidden sm:h-[180px]">
+              <div className="relative h-[180px] overflow-hidden sm:h-[200px]">
                 <Image
-                  src={post.image}
+                  src={BLOG_POST_IMAGES[post.slug]}
                   alt=""
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="flex flex-1 flex-col p-5">
@@ -108,13 +106,15 @@ export default function BlogPreview() {
                 </h3>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold bg-linear-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent transition-colors hover:text-[#8B5CF6] ${focusClasses}`}
+                  className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${focusClasses}`}
                 >
-                  Read more
+                  <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
+                    Read more
+                  </span>
                   <ArrowRight
                     aria-hidden="true"
                     size={14}
-                    className="transition-transform group-hover:translate-x-0.5"
+                    className="text-[#8B5CF6] transition-transform group-hover:translate-x-0.5"
                   />
                 </Link>
               </div>

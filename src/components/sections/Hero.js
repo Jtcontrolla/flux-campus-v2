@@ -123,24 +123,24 @@ export default function Hero() {
             >
               <Link
                 href="/courses"
-                className={`group inline-flex lg:text-[12px] h-14 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4F7BFF] via-[#7B4DFF] to-[#D946EF] px-8 text-base font-semibold text-white shadow-[0_22px_50px_rgba(123,77,255,0.28)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_60px_rgba(123,77,255,0.34)] sm:w-auto ${focusClasses}`}
+                className={`group inline-flex lg:text-[14px] h-10 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4F7BFF] via-[#7B4DFF] to-[#D946EF] px-4 text-base font-semibold text-white shadow-[0_22px_50px_rgba(123,77,255,0.28)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_60px_rgba(123,77,255,0.34)] sm:w-auto ${focusClasses}`}
               >
                 Explore Courses
                 <ArrowRight
                   aria-hidden="true"
                   size={14}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
+                  className="transition-transform duration-300 group-hover:translate-x-1 mt-0.5"
                 />
               </Link>
               <Link
                 href="/enroll"
-                className={`inline-flex lg:text-[12px] h-14 w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-8 text-base font-semibold text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-0.5 hover:border-[#A5B4FC] hover:bg-[#F8FAFC] sm:w-auto ${focusClasses}`}
+                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-4 text-base font-semibold text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-0.5 hover:border-[#A5B4FC] hover:bg-[#F8FAFC] sm:w-auto ${focusClasses}`}
               >
                 Enroll Now
               </Link>
               <Link
                 href="/community"
-                className={`inline-flex lg:text-[12px] h-14 w-full items-center justify-center rounded-full border border-white/80 bg-white/70 px-8 text-base font-semibold text-[#334155] shadow-[0_12px_32px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#0F172A] sm:w-auto ${focusClasses}`}
+                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-white/80 bg-white/70 px-4 text-base font-semibold text-[#334155] shadow-[0_12px_32px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#0F172A] sm:w-auto ${focusClasses}`}
               >
                 Join Community
               </Link>

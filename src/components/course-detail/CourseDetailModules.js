@@ -53,7 +53,18 @@ export default function CourseDetailModules({ course }) {
                 </span>
               </div>
               <h3 className="mt-4 text-lg font-bold text-[#111111]">{module.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">{module.description}</p>
+              {module.topics?.length ? (
+                <ul className="mt-3 space-y-1.5">
+                  {module.topics.map((topic) => (
+                    <li key={topic} className="flex items-start gap-2 text-sm text-[#6B7280]">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#8B5CF6]" aria-hidden="true" />
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">{module.description}</p>
+              )}
             </motion.article>
           ))}
           </div>

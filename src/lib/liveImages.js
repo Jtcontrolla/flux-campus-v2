@@ -24,7 +24,8 @@ export const SLUG_IMAGES = {
   "content-writing": `${LIVE_BASE}/content-writing.jpg`,
   copywriting: `${LIVE_BASE}/copywriting.jpg`,
   "video-editing": `${LIVE_BASE}/video-editing.jpg`,
-  "faceless-youtube-automation": `${LIVE_BASE}/faceless-youtube-automation.jpg`
+  "faceless-youtube-automation": `${LIVE_BASE}/faceless-youtube-automation.jpg`,
+  "marketing-content": `${LIVE_BASE}/content-creation.jpg`
 };
 
 export function getLiveCourseImage(_category, slug) {

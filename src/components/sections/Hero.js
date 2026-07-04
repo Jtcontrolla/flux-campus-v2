@@ -95,7 +95,7 @@ export default function Hero() {
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="mx-auto mt-7 max-w-[550px] text-lg lg:text-[16px] leading-8 text-[#475569] sm:text-xl lg:mx-0"
             >
-              Flux Campus is the online-first academy replicating the live classroom in the digital era. Real tutors, real community, real outcomes — in AI, design, development and more.
+              Flux Campus is the online-first academy replicating the live classroom in the digital era. Real tutors, real community, real outcomes in AI, design, development and more.
             </motion.p>
 
             <motion.div
@@ -133,7 +133,7 @@ export default function Hero() {
                 />
               </Link>
               <Link
-                href="/enroll"
+                href="/whatsapp-enrollment"
                 className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-4 text-base font-semibold text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-0.5 hover:border-[#A5B4FC] hover:bg-[#F8FAFC] sm:w-auto ${focusClasses}`}
               >
                 Enroll Now
@@ -157,7 +157,7 @@ export default function Hero() {
               <div className="absolute inset-0 bg-[linear-gradient(140deg,rgba(79,123,255,0.20),rgba(255,255,255,0)_42%,rgba(217,70,239,0.22))]" />
               <div className="relative h-full overflow-hidden rounded-[30px] bg-[#EDEBFF]">
                 <Image
-                  src="/images/Herophoto1.png"
+                  src="/images/Homepage3.png"
                   alt="A Flux Campus learner working on a laptop with modern learning interface cards"
                   fill
                   preload

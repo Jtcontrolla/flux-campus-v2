@@ -13,10 +13,10 @@ export function AboutStory() {
                         Our story
                     </h2>
                     <p className="text-base text-[#5F636F] font-normal leading-relaxed">
-                        We watched too many ambitious learners burn out on pre-recorded video courses. No interaction. No accountability. No real outcomes. So we built the opposite: a digital classroom that feels alive — with live tutors, real cohorts, and communities that show up for each other.
+                        We watched too many ambitious learners burn out on pre-recorded video courses. No interaction. No accountability. No real outcomes. So we built the opposite: a digital classroom that feels alive with live tutors, real cohorts, and communities that show up for each other.
                     </p>
                     <p className="text-base text-[#5F636F] font-normal leading-relaxed">
-                        Today, Flux Campus runs live cohorts across AI, design, development, marketing, cybersecurity and more — onboarding every student manually so no one is left behind.
+                        Today, Flux Campus runs live cohorts across AI, design, development, marketing, cybersecurity and more; onboarding every student manually so no one is left behind.
                     </p>
                 </div>
 

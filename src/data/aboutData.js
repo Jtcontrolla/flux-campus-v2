@@ -9,7 +9,7 @@ export const pillars = [
     },
     {
         title: "Vision",
-        description: "An Africa — and a world — where ambition meets opportunity online.",
+        description: "An Africa and a world where ambition meets opportunity online.",
         icon: Eye
     },
     {

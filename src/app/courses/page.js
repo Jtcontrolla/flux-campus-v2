@@ -114,7 +114,7 @@ export default function CoursesPage() {
           </h1>
 
           <p className="mt-5 max-w-[600px] text-base leading-relaxed text-[#6B7280] md:text-lg">
-            Find the cohort built for where you are — and where you want to go.
+            Find the cohort built for where you are and where you want to go.
           </p>
         </motion.section>
 

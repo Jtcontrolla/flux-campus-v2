@@ -12,7 +12,7 @@ export function AboutHero() {
             </h1>
             {/* Subtitle */}
             <p className="text-base md:text-lg text-[#5F636F] max-w-2xl font-normal">
-                Flux Campus is the online-first skills academy under Flux Creative Technologies — built for the AI era of work.
+                Flux Campus is the online-first skills academy under Flux Creative Technologies, built for the AI era of work.
             </p>
         </section>
     );

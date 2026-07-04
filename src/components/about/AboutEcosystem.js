@@ -18,7 +18,7 @@ export function AboutEcosystem() {
                 Backed by <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">Flux Creative Technologies</span>
             </h2>
             <p className="text-base md:text-lg text-[#5F636F] max-w-3xl font-normal leading-relaxed mb-12">
-                Flux Campus is one of several products inside the Flux ecosystem — alongside Flux Labs, Flux Ventures and Flux Studio.
+                Flux Campus is one of several products inside the Flux ecosystem, alongside Flux Labs, Flux Ventures and Flux Studio.
             </p>
 
             {/* Horizontal Product Grid */}

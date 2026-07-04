@@ -57,7 +57,7 @@ export default function CTA() {
               Explore Courses
             </Link>
             <Link
-              href="/live-sessions"
+              href="/contact"
               className={`inline-flex h-12 w-full items-center justify-center rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:bg-white/20 sm:w-auto ${focusClasses}`}
             >
               Book a Session

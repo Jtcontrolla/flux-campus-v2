@@ -15,7 +15,7 @@ const ECOSYSTEM_ENTITIES = [
 const FEATURES = [
   {
     title: "Live Sessions",
-    description: "Real-time classes with expert tutors — ask questions, get feedback, learn together.",
+    description: "Real-time classes with expert tutors; ask questions, get feedback, learn together.",
     icon: MonitorPlay
   },
   {
@@ -84,7 +84,7 @@ export default function About() {
               </span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#6B7280] md:mt-5 md:text-lg">
-              Flux Campus brings the energy of a real classroom to your screen — live tutors, active
+              Flux Campus brings the energy of a real classroom to your screen, live tutors, active
               cohorts, and a community that keeps you accountable every step of the way.
             </p>
           </motion.div>

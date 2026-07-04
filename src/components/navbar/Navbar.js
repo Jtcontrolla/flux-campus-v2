@@ -173,7 +173,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href="/enroll"
+            href="/whatsapp-enrollment"
             className={`hidden h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 lg:text-[14px] text-[15px] font-semibold text-white shadow-sm transition duration-300 hover:scale-105 sm:flex ${focusClasses}`}
             onClick={closeMenus}
           >
@@ -268,7 +268,7 @@ export default function Navbar() {
           </Link>
 
           <Link
-            href="/enroll"
+            href="/whatsapp-enrollment"
             className={`mt-3 flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 text-[15px] font-semibold text-white shadow-sm transition duration-300 hover:scale-[1.02] ${focusClasses}`}
             onClick={closeMenus}
           >

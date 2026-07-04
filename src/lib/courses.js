@@ -35,81 +35,81 @@ export const COURSES = [
     title: "UI/UX Design",
     category: "Design",
     level: "Beginner",
-    duration: "10 weeks",
+    duration: "12 weeks",
     description:
-      "Learn to design beautiful, user-centred digital experiences — from wireframes to high-fidelity prototypes."
+      "Learn how to design intuitive digital experiences that users love. Master user research, wireframing, prototyping, visual design, and usability testing while building real-world projects for your portfolio."
   },
   {
     slug: "product-design",
     title: "Product Design",
     category: "Design",
     level: "Intermediate",
-    duration: "12 weeks",
+    duration: "16 weeks",
     description:
-      "Master design thinking, user research, and prototyping workflows used by top product teams."
+      "Master the complete product design process—from identifying user problems to designing scalable digital products. Learn UX strategy, UI design, product thinking, collaboration, and portfolio development."
   },
   {
     slug: "graphic-design",
     title: "Graphic Design",
     category: "Design",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "10 weeks",
     description:
-      "Create stunning visual assets for brands, social media, and print with professional design principles."
+      "Learn the principles of modern graphic design and create compelling visual identities for brands across digital and print media. Build a professional portfolio while mastering industry-standard design tools."
   },
   {
     slug: "frontend-development",
     title: "Frontend Development",
     category: "Development",
     level: "Beginner",
-    duration: "12 weeks",
+    duration: "16 weeks",
     description:
-      "Build responsive, interactive interfaces with HTML, CSS, JavaScript, and modern frontend frameworks."
+      "Learn how to build fast, responsive, and modern websites and web applications using HTML, CSS, JavaScript, React, and Next.js. Gain practical experience by developing real-world projects that showcase your frontend engineering skills."
   },
   {
     slug: "web-development",
-    title: "Web Development",
+    title: "Full Stack Web Development",
     category: "Development",
     level: "Intermediate",
-    duration: "12 weeks",
+    duration: "20 weeks",
     description:
-      "Go full-stack — build and deploy real web applications with live code reviews from expert tutors."
+      "Master both frontend and backend development to build complete web applications from scratch. Learn modern frameworks, databases, authentication, APIs, deployment, and collaborative development workflows."
   },
   {
     slug: "mobile-app-development",
     title: "Mobile App Development",
     category: "Development",
     level: "Intermediate",
-    duration: "10 weeks",
+    duration: "18 weeks",
     description:
-      "Design and build mobile apps for iOS and Android — from concept to App Store deployment."
+      "Learn to design, build, and publish modern Android and iOS applications using industry-standard tools and frameworks. Develop real mobile apps while understanding mobile UI, APIs, authentication, and app deployment."
   },
   {
     slug: "ai-and-automation",
-    title: "AI and Automation",
+    title: "AI & Automation",
     category: "AI",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "10 weeks",
     description:
-      "Automate workflows and boost productivity with cutting-edge AI tools used across every industry."
+      "Discover how to leverage Artificial Intelligence and automation tools to streamline workflows, eliminate repetitive tasks, and improve productivity. Learn to build AI-powered systems for businesses and personal use."
   },
   {
     slug: "ai-prompt-engineering",
     title: "AI Prompt Engineering",
     category: "AI",
     level: "Beginner",
-    duration: "6 weeks",
+    duration: "8 weeks",
     description:
-      "Craft precise prompts that unlock the full power of large language models for any task."
+      "Master the art of communicating with AI. Learn advanced prompting techniques to generate high-quality content, automate workflows, solve complex problems, and maximize productivity using today's leading AI models."
   },
   {
     slug: "ai-in-development",
-    title: "AI in Development",
+    title: "AI for Software Development",
     category: "AI",
     level: "Intermediate",
     duration: "10 weeks",
     description:
-      "Integrate AI into your development workflow — code generation, debugging, and intelligent tooling."
+      "Learn how to use AI to accelerate software development. From code generation and debugging to documentation, testing, and deployment, discover how modern developers build faster with AI-powered tools."
   },
   {
     slug: "ai-in-design",
@@ -118,88 +118,97 @@ export const COURSES = [
     level: "Intermediate",
     duration: "8 weeks",
     description:
-      "Use AI to accelerate your design process — from ideation and mood boards to production assets."
+      "Learn how to use AI to enhance your creative workflow. Discover how professional designers leverage AI for ideation, UI design, branding, image generation, and content creation."
   },
   {
     slug: "ai-influencer-social-media-management",
-    title: "AI Influencer and Social Media Management",
+    title: "AI Influencer & Social Media Management",
     category: "AI",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "10 weeks",
     description:
-      "Leverage AI to grow your personal brand, create content at scale, and manage social channels."
+      "Learn how to build AI-powered personal brands, manage social media accounts, create engaging content, and automate content production using today's leading AI tools."
   },
   {
     slug: "cybersecurity",
     title: "Cybersecurity",
     category: "Cybersecurity",
     level: "Intermediate",
-    duration: "10 weeks",
+    duration: "20 weeks",
     description:
-      "Protect systems and data with ethical hacking, network security, and incident response skills."
+      "Build a strong foundation in cybersecurity by learning how to identify vulnerabilities, protect digital systems, secure networks, and respond to cyber threats using industry-standard tools and best practices."
   },
   {
     slug: "data-analysis",
     title: "Data Analysis",
     category: "Data",
     level: "Beginner",
-    duration: "10 weeks",
+    duration: "14 weeks",
     description:
-      "Turn raw data into actionable insights using spreadsheets, SQL, and visualisation tools."
+      "Learn how to collect, clean, analyze, and visualize data to uncover insights that drive better business decisions. Master industry-standard tools and work on real datasets to build a professional portfolio."
   },
   {
     slug: "project-management",
     title: "Project Management",
     category: "Management",
     level: "Intermediate",
-    duration: "8 weeks",
+    duration: "10 weeks",
     description:
-      "Lead projects from kickoff to delivery — agile methods, stakeholder management, and team coordination."
+      "Master the principles, tools, and methodologies needed to successfully plan, execute, and deliver projects. Learn Agile, Scrum, risk management, stakeholder communication, and leadership through practical projects."
   },
   {
     slug: "human-resource",
-    title: "Human Resource",
+    title: "Human Resource Management",
     category: "Management",
     level: "Beginner",
     duration: "8 weeks",
     description:
-      "Build HR fundamentals — recruitment, onboarding, employee relations, and people operations."
+      "Learn modern Human Resource practices, from recruitment and onboarding to employee engagement, performance management, and workplace culture. Gain practical skills needed to support and grow successful organizations."
   },
   {
     slug: "virtual-assistance",
     title: "Virtual Assistance",
     category: "Management",
     level: "Beginner",
-    duration: "6 weeks",
+    duration: "8 weeks",
     description:
-      "Become a skilled virtual assistant — client management, scheduling, tools, and remote workflows."
+      "Learn the skills needed to become a highly efficient Virtual Assistant. Master administrative support, communication, scheduling, client management, productivity tools, and business operations."
+  },
+  {
+    slug: "marketing-content",
+    title: "Marketing & Content",
+    category: "Marketing",
+    level: "Beginner",
+    duration: "12 weeks",
+    description:
+      "Learn how to attract, engage, and convert audiences through strategic marketing and compelling content. Master digital marketing, content strategy, branding, SEO, email marketing, and campaign execution."
   },
   {
     slug: "social-media-management",
     title: "Social Media Management",
     category: "Marketing",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "10 weeks",
     description:
-      "Grow and manage brand presence across platforms with strategy, content calendars, and analytics."
+      "Master the skills to plan, create, manage, and grow social media accounts for brands and businesses. Learn content strategy, audience engagement, analytics, advertising, and platform management."
   },
   {
     slug: "content-creation",
     title: "Content Creation",
     category: "Marketing",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "10 weeks",
     description:
-      "Create engaging multimedia content for social media, blogs, and digital campaigns that convert."
+      "Learn how to create engaging digital content that captures attention, builds communities, and drives results. Master storytelling, visual content, short-form videos, and content strategies for leading social platforms."
   },
   {
     slug: "content-writing",
     title: "Content Writing",
     category: "Marketing",
     level: "Beginner",
-    duration: "6 weeks",
+    duration: "8 weeks",
     description:
-      "Write compelling articles, blog posts, and web copy that ranks, engages, and drives action."
+      "Master the art of writing compelling digital content for blogs, websites, newsletters, and businesses. Learn research, SEO writing, storytelling, and content strategy while building a portfolio of publishable work."
   },
   {
     slug: "copywriting",
@@ -208,7 +217,7 @@ export const COURSES = [
     level: "Intermediate",
     duration: "8 weeks",
     description:
-      "Craft persuasive copy for ads, landing pages, emails, and sales funnels that drive conversions."
+      "Learn how to write persuasive copy that sells products, generates leads, and drives action. Master the psychology of marketing, persuasive writing, sales funnels, email campaigns, and high-converting advertisements."
   },
   {
     slug: "video-editing",
@@ -217,16 +226,16 @@ export const COURSES = [
     level: "Intermediate",
     duration: "10 weeks",
     description:
-      "Edit professional videos for YouTube, social media, and marketing with industry-standard tools."
+      "Learn how to transform raw footage into engaging, professional-quality videos for YouTube, social media, businesses, and brands. Master storytelling, editing techniques, motion graphics, sound design, and color grading."
   },
   {
     slug: "faceless-youtube-automation",
-    title: "Faceless YouTube and Automation",
+    title: "Faceless YouTube & Automation",
     category: "Marketing",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "10 weeks",
     description:
-      "Build and automate faceless YouTube channels — scripting, editing pipelines, and growth strategies."
+      "Build and scale profitable YouTube channels without appearing on camera. Learn niche research, AI-assisted scripting, voice generation, video production, YouTube SEO, monetization, and automation systems."
   }
 ];
 

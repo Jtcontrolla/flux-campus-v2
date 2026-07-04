@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { getCourseDetailContent } from "@/lib/courseDetail";
 
 const focusClasses =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#7B4DFF]";
@@ -14,6 +15,8 @@ const fadeUp = {
 };
 
 export default function CourseDetailCTA({ course }) {
+  const { cta } = getCourseDetailContent(course);
+
   return (
     <section className="bg-white py-12 md:py-20">
       <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
@@ -37,11 +40,10 @@ export default function CourseDetailCTA({ course }) {
 
           <div className="relative z-10">
             <h2 className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
-              Ready to join {course.title}?
+              {cta.headline}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 md:text-base">
-              Seats are limited per cohort. Enrollment happens personally via WhatsApp so we can
-              place you in the right class.
+              {cta.body}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

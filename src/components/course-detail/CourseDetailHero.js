@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  Banknote,
   ChevronRight,
   Clock,
   Gauge,
@@ -90,9 +91,10 @@ export default function CourseDetailHero({ course }) {
               </Link>
             </div>
 
-            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {[
                 { icon: Clock, label: "Duration", value: course.duration },
+                { icon: Banknote, label: "Price", value: detail.price },
                 { icon: Gauge, label: "Effort", value: detail.effort },
                 { icon: Radio, label: "Format", value: detail.format },
                 { icon: Users, label: "Cohort", value: detail.cohortSize }

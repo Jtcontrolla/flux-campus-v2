@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { MessageCircle, Users, ShieldCheck, Clock3, ArrowRight, CheckCircle2 } from "lucide-react";
 
 function useInView(threshold = 0.12) {
@@ -233,7 +234,7 @@ export default function WhatsAppEnrollmentPage() {
       if (i > steps.length) {
         clearInterval(interval);
         setTimeout(() => {
-          window.open("https://wa.me/8801XXXXXXXXX", "_blank");
+          window.open("https://wa.me/2349019338724", "_blank");
           setRedirecting(false);
           setActiveStep(-1);
         }, 400);
@@ -409,7 +410,9 @@ export default function WhatsAppEnrollmentPage() {
                 )}
               </button>
 
-              <button
+              <Link
+                href="https://chat.whatsapp.com/FxCKf6bnbl62iUsse8yz0s?mode=gi_t"
+                target="_blank"
                 onMouseEnter={() => setSecondaryHovered(true)}
                 onMouseLeave={() => setSecondaryHovered(false)}
                 style={{
@@ -437,7 +440,7 @@ export default function WhatsAppEnrollmentPage() {
                   }}
                 />
                 Join community
-              </button>
+              </Link>
             </div>
 
             <p style={{ marginTop: "16px", fontSize: "12px", color: "#d1d5db" }}>

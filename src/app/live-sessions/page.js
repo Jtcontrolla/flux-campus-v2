@@ -23,7 +23,7 @@ import founderImg from "../../../public/images/founder-os.jpg";
     slots: ["11:44 AM", "1:00 PM", "5:00 PM"],
     speaker: "Tobi Adenkule",
     img: aiToolsImg,
-    path: "/",
+    path: "/whatsapp-enrollment",
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ import founderImg from "../../../public/images/founder-os.jpg";
     slots: ["10:00 AM", "2:00 PM", "6:00 PM"],
     speaker: "Amaka Obi",
     img: aiDesignImg,
-    path: "/",
+    path: "/whatsapp-enrollment",
   },
   {
     id: 3,
@@ -41,7 +41,7 @@ import founderImg from "../../../public/images/founder-os.jpg";
     slots: ["11:30 AM", "3:30 PM", "5:30 PM"],
     speaker: "Daniel Okafor",
     img: nextjsImg,
-    path: "/",
+    path: "/whatsapp-enrollment",
   },
   {
     id: 4,
@@ -50,7 +50,7 @@ import founderImg from "../../../public/images/founder-os.jpg";
     slots: ["9:00 AM", "11:00 AM", "4:00 PM"],
     speaker: "Ifeoma Nwosu",
     img: cyberImg,
-    path: "/",
+    path: "/whatsapp-enrollment",
   },
   {
     id: 5,
@@ -59,7 +59,7 @@ import founderImg from "../../../public/images/founder-os.jpg";
     slots: ["12:00 PM", "3:00 PM", "5:00 PM"],
     speaker: "Chike Eze",
     img: marketingImg,
-    path: "/",
+    path: "/whatsapp-enrollment",
   },
   {
     id: 6,
@@ -68,7 +68,7 @@ import founderImg from "../../../public/images/founder-os.jpg";
     slots: ["10:00 AM", "1:00 PM", "6:00 PM"],
     speaker: "Kemi Adebayo",
     img: founderImg,
-    path: "/",
+    path: "/whatsapp-enrollment",
   },
 ];
 

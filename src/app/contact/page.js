@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Mail, Calendar, MessageCircle } from "lucide-react";
 
@@ -163,13 +164,13 @@ export default function page() {
             Prefer WhatsApp?
           </h2>
 
-          <p className="text-[#5F636F] text-xl font-medium mt-3">
+          <p className="text-[#5F636F] text-xl font-medium mt-3 mb-6">
             Get instant answers from our admin team.
           </p>
 
-          <button className="mt-8 bg-white px-8 py-3 rounded-full font-medium shadow-sm transition duration-300 hover:scale-[1.05]  cursor-pointer">
+          <Link href="http://wa.me/2349019338724" target="_blank" className="mt-8 bg-white px-8 py-3 rounded-full font-medium shadow-sm transition duration-300 hover:scale-[1.05]  cursor-pointer">
             Open WhatsApp
-          </button>
+          </Link>
         </div>
       </section>
     </motion.main>

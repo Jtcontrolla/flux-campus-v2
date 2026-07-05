@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 function useInView(threshold = 0.15) {
   const ref = useRef(null);
@@ -350,7 +351,8 @@ export default function CertificationPage() {
             </ul>
 
             <div style={{ marginTop: "32px" }}>
-              <button
+              <Link
+                href="/courses"
                 onMouseEnter={() => setBtnHovered(true)}
                 onMouseLeave={() => setBtnHovered(false)}
                 style={{
@@ -386,7 +388,7 @@ export default function CertificationPage() {
                 >
                   →
                 </span>
-              </button>
+              </Link>
 
               <p style={{ marginTop: "12px", fontSize: "12px", color: "#9ca3af" }}>
                 Next cohort starts in{" "}

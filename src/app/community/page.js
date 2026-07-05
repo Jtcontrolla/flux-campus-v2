@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { MessageCircle, Users } from "lucide-react";
@@ -119,10 +120,10 @@ export default function Page() {
               <span>{community.members}</span>
             </div>
 
-            <button className="mt-3 flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 text-[15px] font-semibold text-white shadow-sm transition duration-300 hover:scale-[1.05] gap-2 cursor-pointer">
+            <Link href="https://chat.whatsapp.com/FxCKf6bnbl62iUsse8yz0s?mode=gi_t" target="_blank" className="mt-3 flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 text-[15px] font-semibold text-white shadow-sm transition duration-300 hover:scale-[1.05] gap-2 cursor-pointer">
               <MessageCircle size={16} />
               <span>Join</span>
-            </button>
+            </Link>
           </motion.div>
         ))}
       </div>

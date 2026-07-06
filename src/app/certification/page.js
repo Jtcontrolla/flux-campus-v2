@@ -42,6 +42,7 @@ function CheckItem({ text, index }) {
   return (
     <li
       ref={ref}
+      className="w-full"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -87,11 +88,12 @@ function StatBox({ stat }) {
   const [hovered, setHovered] = useState(false);
   return (
     <div
+      className="min-w-[140px] flex-1 sm:flex-none"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         textAlign: "center",
-        padding: "8px 32px",
+        padding: "8px clamp(12px, 4vw, 32px)",
         borderRadius: "12px",
         background: hovered ? "#faf5ff" : "transparent",
         transition: "background 0.25s ease",
@@ -138,8 +140,8 @@ export default function CertificationPage() {
   }, []);
 
   return (
-    <section style={{ background: "#f8f8f8", padding: "80px 0 100px" }}>
-      <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 24px" }}>
+    <section className="bg-[#f8f8f8] py-14 sm:py-16 lg:py-20 xl:py-[100px]">
+      <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8">
 
         {/* Badge */}
         <div
@@ -166,12 +168,11 @@ export default function CertificationPage() {
         {/* Heading */}
         <AnimatedSection delay={80}>
           <h1
+            className="max-w-[580px] text-[2rem] sm:text-[2.6rem] lg:text-[3.2rem]"
             style={{
-              fontSize: "clamp(2rem, 5vw, 3.2rem)",
               fontWeight: 800,
               lineHeight: 1.18,
               color: "#111827",
-              maxWidth: "580px",
               marginBottom: "16px",
             }}
           >
@@ -185,35 +186,29 @@ export default function CertificationPage() {
             >
               prove what you
             </span>
-            <br />
+            <br className="hidden sm:block" />
             <span style={{ color: "#2563eb" }}>can do.</span>
           </h1>
-          <p style={{ color: "#6b7280", fontSize: "15px", maxWidth: "440px" }}>
+          <p className="max-w-[440px] text-sm leading-relaxed sm:text-[15px]" style={{ color: "#6b7280" }}>
             Earned by completing a live cohort, projects and a capstone.
           </p>
         </AnimatedSection>
 
         {/* Content Grid */}
         <div
-          style={{
-            marginTop: "64px",
-            display: "grid",
-            gap: "48px",
-            gridTemplateColumns: "1.3fr 1fr",
-            alignItems: "center",
-          }}
+          className="mt-10 grid grid-cols-1 gap-8 md:mt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
         >
           {/* Certificate Card */}
           <AnimatedSection delay={160}>
             <div
+              className="mx-auto w-full max-w-[440px] sm:max-w-[480px] lg:mx-0"
               onMouseEnter={() => setCardHovered(true)}
               onMouseLeave={() => setCardHovered(false)}
               style={{
-                maxWidth: "440px",
                 borderRadius: "24px",
                 border: cardHovered ? "1px solid #c4b5fd" : "1px solid #e5e7eb",
                 background: "#fff",
-                padding: "36px",
+                padding: "clamp(24px, 5vw, 36px)",
                 boxShadow: cardHovered
                   ? "0 20px 60px rgba(124,58,237,0.12), 0 4px 16px rgba(0,0,0,0.06)"
                   : "0 2px 12px rgba(0,0,0,0.05)",
@@ -274,9 +269,9 @@ export default function CertificationPage() {
               </p>
 
               <h2
+                className="text-[1.7rem] sm:text-[2rem]"
                 style={{
                   marginTop: "8px",
-                  fontSize: "2rem",
                   fontWeight: 800,
                   color: cardHovered ? "#1e1b4b" : "#111827",
                   transition: "color 0.25s ease",
@@ -329,10 +324,10 @@ export default function CertificationPage() {
           </AnimatedSection>
 
           {/* Eligibility */}
-          <AnimatedSection delay={260}>
+          <AnimatedSection delay={260} className="w-full">
             <h3
+              className="text-[1.35rem] sm:text-[1.6rem]"
               style={{
-                fontSize: "1.6rem",
                 fontWeight: 800,
                 color: "#111827",
                 marginBottom: "8px",
@@ -355,6 +350,7 @@ export default function CertificationPage() {
                 href="/courses"
                 onMouseEnter={() => setBtnHovered(true)}
                 onMouseLeave={() => setBtnHovered(false)}
+                className="w-full justify-center sm:w-auto"
                 style={{
                   padding: "13px 28px",
                   borderRadius: "999px",
@@ -376,6 +372,7 @@ export default function CertificationPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "8px",
+                  textAlign: "center",
                 }}
               >
                 Start a course
@@ -401,16 +398,10 @@ export default function CertificationPage() {
         {/* Stats Row */}
         <AnimatedSection delay={360}>
           <div
+            className="mt-12 grid grid-cols-1 gap-3 rounded-[20px] px-5 py-6 sm:grid-cols-3 sm:gap-0 sm:px-6 md:mt-16 lg:mt-20 lg:px-10 lg:py-8"
             style={{
-              marginTop: "80px",
-              padding: "32px 40px",
-              borderRadius: "20px",
               background: "#fff",
               border: "1px solid #e5e7eb",
-              display: "flex",
-              gap: "0",
-              justifyContent: "space-around",
-              flexWrap: "wrap",
             }}
           >
             {[

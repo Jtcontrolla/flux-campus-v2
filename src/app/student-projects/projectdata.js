@@ -45,7 +45,7 @@ export const PROJECTS_DATA = [
     title: 'AI study buddy agent',
     author: 'Iobi I.',
     category: 'AI',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=600&auto=format&fit=crop',
+    image: '/images/Flux1.png',
     description: 'An LLM-driven educational companion assisting students with personalized study workflows.',
     tags: ['OpenAI SDK', 'Next.js', 'Tailwind CSS', 'LangChain'],
     about: 'Leverages modern agentic architectures to ingest textbooks, generate intelligent flashcards, and run quiz feedback loops dynamically.',

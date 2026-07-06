@@ -33,13 +33,13 @@ const COURSES = [
   },
   {
     slug: "ai-and-automation",
-    title: "AI & Machine Learning",
+    title: "AI & Automation",
     category: "AI",
     description: "Master AI tools and workflows reshaping every industry today."
   },
   {
     slug: "social-media-management",
-    title: "Digital Marketing",
+    title: "AI Influencer & Social Media Management",
     category: "Marketing",
     description: "Grow brands with SEO, social media, content marketing, and analytics."
   },

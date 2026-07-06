@@ -35,7 +35,7 @@ export const COURSES = [
     title: "UI/UX Design",
     category: "Design",
     level: "Beginner",
-    duration: "12 weeks",
+    duration: "8 weeks",
     description:
       "Learn how to design intuitive digital experiences that users love. Master user research, wireframing, prototyping, visual design, and usability testing while building real-world projects for your portfolio."
   },
@@ -44,7 +44,7 @@ export const COURSES = [
     title: "Product Design",
     category: "Design",
     level: "Intermediate",
-    duration: "16 weeks",
+    duration: "8 weeks",
     description:
       "Master the complete product design process—from identifying user problems to designing scalable digital products. Learn UX strategy, UI design, product thinking, collaboration, and portfolio development."
   },
@@ -53,7 +53,7 @@ export const COURSES = [
     title: "Graphic Design",
     category: "Design",
     level: "Beginner",
-    duration: "10 weeks",
+    duration: "8 weeks",
     description:
       "Learn the principles of modern graphic design and create compelling visual identities for brands across digital and print media. Build a professional portfolio while mastering industry-standard design tools."
   },
@@ -62,7 +62,7 @@ export const COURSES = [
     title: "Frontend Development",
     category: "Development",
     level: "Beginner",
-    duration: "16 weeks",
+    duration: "12 weeks",
     description:
       "Learn how to build fast, responsive, and modern websites and web applications using HTML, CSS, JavaScript, React, and Next.js. Gain practical experience by developing real-world projects that showcase your frontend engineering skills."
   },
@@ -71,7 +71,7 @@ export const COURSES = [
     title: "Full Stack Web Development",
     category: "Development",
     level: "Intermediate",
-    duration: "20 weeks",
+    duration: "16 weeks",
     description:
       "Master both frontend and backend development to build complete web applications from scratch. Learn modern frameworks, databases, authentication, APIs, deployment, and collaborative development workflows."
   },
@@ -89,7 +89,7 @@ export const COURSES = [
     title: "AI & Automation",
     category: "AI",
     level: "Beginner",
-    duration: "10 weeks",
+    duration: "8 weeks",
     description:
       "Discover how to leverage Artificial Intelligence and automation tools to streamline workflows, eliminate repetitive tasks, and improve productivity. Learn to build AI-powered systems for businesses and personal use."
   },
@@ -98,7 +98,7 @@ export const COURSES = [
     title: "AI Prompt Engineering",
     category: "AI",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "6 weeks",
     description:
       "Master the art of communicating with AI. Learn advanced prompting techniques to generate high-quality content, automate workflows, solve complex problems, and maximize productivity using today's leading AI models."
   },
@@ -107,7 +107,7 @@ export const COURSES = [
     title: "AI for Software Development",
     category: "AI",
     level: "Intermediate",
-    duration: "10 weeks",
+    duration: "6 weeks",
     description:
       "Learn how to use AI to accelerate software development. From code generation and debugging to documentation, testing, and deployment, discover how modern developers build faster with AI-powered tools."
   },
@@ -116,7 +116,7 @@ export const COURSES = [
     title: "AI in Design",
     category: "AI",
     level: "Intermediate",
-    duration: "8 weeks",
+    duration: "6 weeks",
     description:
       "Learn how to use AI to enhance your creative workflow. Discover how professional designers leverage AI for ideation, UI design, branding, image generation, and content creation."
   },
@@ -125,7 +125,7 @@ export const COURSES = [
     title: "AI Influencer & Social Media Management",
     category: "AI",
     level: "Beginner",
-    duration: "10 weeks",
+    duration: "6 weeks",
     description:
       "Learn how to build AI-powered personal brands, manage social media accounts, create engaging content, and automate content production using today's leading AI tools."
   },
@@ -134,7 +134,7 @@ export const COURSES = [
     title: "Cybersecurity",
     category: "Cybersecurity",
     level: "Intermediate",
-    duration: "20 weeks",
+    duration: "12 weeks",
     description:
       "Build a strong foundation in cybersecurity by learning how to identify vulnerabilities, protect digital systems, secure networks, and respond to cyber threats using industry-standard tools and best practices."
   },
@@ -143,7 +143,7 @@ export const COURSES = [
     title: "Data Analysis",
     category: "Data",
     level: "Beginner",
-    duration: "14 weeks",
+    duration: "12 weeks",
     description:
       "Learn how to collect, clean, analyze, and visualize data to uncover insights that drive better business decisions. Master industry-standard tools and work on real datasets to build a professional portfolio."
   },
@@ -179,7 +179,7 @@ export const COURSES = [
     title: "Marketing & Content",
     category: "Marketing",
     level: "Beginner",
-    duration: "12 weeks",
+    duration: "8 weeks",
     description:
       "Learn how to attract, engage, and convert audiences through strategic marketing and compelling content. Master digital marketing, content strategy, branding, SEO, email marketing, and campaign execution."
   },
@@ -188,7 +188,7 @@ export const COURSES = [
     title: "Social Media Management",
     category: "Marketing",
     level: "Beginner",
-    duration: "10 weeks",
+    duration: "6 weeks",
     description:
       "Master the skills to plan, create, manage, and grow social media accounts for brands and businesses. Learn content strategy, audience engagement, analytics, advertising, and platform management."
   },
@@ -206,7 +206,7 @@ export const COURSES = [
     title: "Content Writing",
     category: "Marketing",
     level: "Beginner",
-    duration: "8 weeks",
+    duration: "6 weeks",
     description:
       "Master the art of writing compelling digital content for blogs, websites, newsletters, and businesses. Learn research, SEO writing, storytelling, and content strategy while building a portfolio of publishable work."
   },
@@ -215,7 +215,7 @@ export const COURSES = [
     title: "Copywriting",
     category: "Marketing",
     level: "Intermediate",
-    duration: "8 weeks",
+    duration: "6 weeks",
     description:
       "Learn how to write persuasive copy that sells products, generates leads, and drives action. Master the psychology of marketing, persuasive writing, sales funnels, email campaigns, and high-converting advertisements."
   },
@@ -233,7 +233,7 @@ export const COURSES = [
     title: "Faceless YouTube & Automation",
     category: "Marketing",
     level: "Beginner",
-    duration: "10 weeks",
+    duration: "6 weeks",
     description:
       "Build and scale profitable YouTube channels without appearing on camera. Learn niche research, AI-assisted scripting, voice generation, video production, YouTube SEO, monetization, and automation systems."
   }

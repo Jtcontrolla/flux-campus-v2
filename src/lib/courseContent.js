@@ -26,7 +26,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "ui-ux-design": course({
     longDescription:
       "Learn how to design intuitive digital experiences that users love. Master user research, wireframing, prototyping, visual design, and usability testing while building real-world projects for your portfolio.",
-    price: "₦5,000 / Week",
+    price: "₦110,00",
     skills: [
       "User Research & Personas",
       "Wireframing & User Flows",
@@ -56,7 +56,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "product-design": course({
     longDescription:
       "Master the complete product design process—from identifying user problems to designing scalable digital products. Learn UX strategy, UI design, product thinking, collaboration, and portfolio development.",
-    price: "₦6,000 / Week",
+    price: "₦110,000",
     skills: [
       "Product Thinking",
       "UX Strategy & Research",
@@ -86,7 +86,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "graphic-design": course({
     longDescription:
       "Learn the principles of modern graphic design and create compelling visual identities for brands across digital and print media. Build a professional portfolio while mastering industry-standard design tools.",
-    price: "₦4,000 / Week",
+    price: "₦90,000",
     skills: [
       "Branding & Visual Identity",
       "Typography & Layout Design",
@@ -116,7 +116,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "frontend-development": course({
     longDescription:
       "Learn how to build fast, responsive, and modern websites and web applications using HTML, CSS, JavaScript, React, and Next.js. Gain practical experience by developing real-world projects that showcase your frontend engineering skills.",
-    price: "₦6,000 / Week",
+    price: "₦170,000",
     skills: [
       "HTML5 & Semantic Markup",
       "CSS3, Flexbox & Grid",
@@ -145,7 +145,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "web-development": course({
     longDescription:
       "Master both frontend and backend development to build complete web applications from scratch. Learn modern frameworks, databases, authentication, APIs, deployment, and collaborative development workflows.",
-    price: "₦7,000 / Week",
+    price: "₦190,000",
     skills: [
       "Frontend Development",
       "Backend Development",
@@ -175,7 +175,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "mobile-app-development": course({
     longDescription:
       "Learn to design, build, and publish modern Android and iOS applications using industry-standard tools and frameworks. Develop real mobile apps while understanding mobile UI, APIs, authentication, and app deployment.",
-    price: "₦7,000 / Week",
+    price: "₦250,000",
     skills: [
       "Mobile UI Development",
       "Flutter or React Native",
@@ -205,7 +205,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "ai-and-automation": course({
     longDescription:
       "Discover how to leverage Artificial Intelligence and automation tools to streamline workflows, eliminate repetitive tasks, and improve productivity. Learn to build AI-powered systems for businesses and personal use without requiring advanced programming experience.",
-    price: "₦6,000 / Week",
+    price: "₦120,000",
     skills: [
       "AI Fundamentals",
       "Workflow Automation",
@@ -235,7 +235,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "ai-prompt-engineering": course({
     longDescription:
       "Master the art of communicating with AI. Learn advanced prompting techniques to generate high-quality content, automate workflows, solve complex problems, and maximize productivity using today's leading AI models.",
-    price: "₦5,000 / Week",
+    price: "₦65,000",
     skills: [
       "Prompt Engineering Fundamentals",
       "Advanced Prompt Frameworks",
@@ -265,7 +265,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "ai-in-development": course({
     longDescription:
       "Learn how to use AI to accelerate software development. From code generation and debugging to documentation, testing, and deployment, discover how modern developers build faster and more efficiently with AI-powered tools.",
-    price: "₦6,000 / Week",
+    price: "₦85,000",
     skills: [
       "AI-Assisted Coding",
       "AI Debugging",
@@ -295,7 +295,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "ai-in-design": course({
     longDescription:
       "Learn how to use AI to enhance your creative workflow. Discover how professional designers leverage AI for ideation, UI design, branding, image generation, content creation, and productivity while maintaining originality and creativity.",
-    price: "₦5,000 / Week",
+    price: "₦75,000",
     skills: [
       "AI-Assisted UI/UX Design",
       "AI Image Generation",
@@ -325,7 +325,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "ai-influencer-social-media-management": course({
     longDescription:
       "Learn how to build AI-powered personal brands, manage social media accounts, create engaging content, and automate content production using today's leading AI tools.",
-    price: "₦5,000 / Week",
+    price: "₦50,000",
     skills: [
       "AI Content Creation",
       "Social Media Strategy",
@@ -355,7 +355,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   cybersecurity: course({
     longDescription:
       "Build a strong foundation in cybersecurity by learning how to identify vulnerabilities, protect digital systems, secure networks, and respond to cyber threats using industry-standard tools and best practices.",
-    price: "₦7,000 / Week",
+    price: "₦175,000",
     skills: [
       "Cybersecurity Fundamentals",
       "Network Security",
@@ -385,7 +385,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "data-analysis": course({
     longDescription:
       "Learn how to collect, clean, analyze, and visualize data to uncover insights that drive better business decisions. Master industry-standard tools and work on real datasets to build a professional portfolio.",
-    price: "₦6,000 / Week",
+    price: "₦150,000",
     skills: [
       "Microsoft Excel",
       "SQL for Data Analysis",
@@ -415,7 +415,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "project-management": course({
     longDescription:
       "Master the principles, tools, and methodologies needed to successfully plan, execute, and deliver projects. Learn Agile, Scrum, risk management, stakeholder communication, and leadership through practical projects.",
-    price: "₦5,000 / Week",
+    price: "₦120,000",
     skills: [
       "Agile & Scrum",
       "Project Planning",
@@ -445,7 +445,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "human-resource": course({
     longDescription:
       "Learn modern Human Resource practices, from recruitment and onboarding to employee engagement, performance management, and workplace culture. Gain practical skills needed to support and grow successful organizations.",
-    price: "₦4,500 / Week",
+    price: "₦115,000",
     skills: [
       "Recruitment & Talent Acquisition",
       "Employee Onboarding",
@@ -475,7 +475,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "virtual-assistance": course({
     longDescription:
       "Learn the skills needed to become a highly efficient Virtual Assistant. Master administrative support, communication, scheduling, client management, productivity tools, and business operations while working remotely with clients worldwide.",
-    price: "₦4,500 / Week",
+    price: "₦95,000",
     skills: [
       "Administrative Support",
       "Calendar & Email Management",
@@ -505,7 +505,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "marketing-content": course({
     longDescription:
       "Learn how to attract, engage, and convert audiences through strategic marketing and compelling content. Master digital marketing, content strategy, branding, SEO, email marketing, and campaign execution.",
-    price: "₦5,500 / Week",
+    price: "₦60,000",
     skills: [
       "Digital Marketing Strategy",
       "Content Marketing",
@@ -535,7 +535,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "social-media-management": course({
     longDescription:
       "Master the skills to plan, create, manage, and grow social media accounts for brands and businesses. Learn content strategy, audience engagement, analytics, advertising, and platform management using today's leading social platforms.",
-    price: "₦5,000 / Week",
+    price: "₦45,000",
     skills: [
       "Social Media Strategy",
       "Content Planning",
@@ -565,7 +565,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "content-creation": course({
     longDescription:
       "Learn how to create engaging digital content that captures attention, builds communities, and drives results. Master storytelling, visual content, short-form videos, and content strategies for today's leading social media platforms.",
-    price: "₦5,000 / Week",
+    price: "₦50,000",
     skills: [
       "Content Strategy",
       "Storytelling",
@@ -595,7 +595,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "content-writing": course({
     longDescription:
       "Master the art of writing compelling digital content for blogs, websites, newsletters, and businesses. Learn research, SEO writing, storytelling, and content strategy while building a portfolio of publishable work.",
-    price: "₦4,500 / Week",
+    price: "₦49,000",
     skills: [
       "Blog Writing",
       "SEO Writing",
@@ -625,7 +625,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   copywriting: course({
     longDescription:
       "Learn how to write persuasive copy that sells products, generates leads, and drives action. Master the psychology of marketing, persuasive writing, sales funnels, email campaigns, and high-converting advertisements.",
-    price: "₦5,000 / Week",
+    price: "₦45,000",
     skills: [
       "Sales Copywriting",
       "Email Marketing",
@@ -655,7 +655,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "video-editing": course({
     longDescription:
       "Learn how to transform raw footage into engaging, professional-quality videos for YouTube, social media, businesses, and brands. Master storytelling, editing techniques, motion graphics, sound design, and color grading using industry-standard software.",
-    price: "₦5,500 / Week",
+    price: "₦125,000",
     skills: [
       "Professional Video Editing",
       "Storytelling Through Video",
@@ -685,7 +685,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "faceless-youtube-automation": course({
     longDescription:
       "Build and scale profitable YouTube channels without appearing on camera. Learn niche research, AI-assisted scripting, voice generation, video production, YouTube SEO, monetization, and automation systems that help you create consistent content efficiently.",
-    price: "₦6,000 / Week",
+    price: "₦99,000",
     skills: [
       "YouTube Channel Strategy",
       "AI Script Writing",

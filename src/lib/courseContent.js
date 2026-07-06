@@ -26,7 +26,7 @@ export const COURSE_CONTENT_BY_SLUG = {
   "ui-ux-design": course({
     longDescription:
       "Learn how to design intuitive digital experiences that users love. Master user research, wireframing, prototyping, visual design, and usability testing while building real-world projects for your portfolio.",
-    price: "₦110,00",
+    price: "₦110,000",
     skills: [
       "User Research & Personas",
       "Wireframing & User Flows",

@@ -55,8 +55,8 @@ export const PROJECTS_DATA = [
     livelink:"",
     repo:"",
     slideshow: [
-      'https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1680814907495-d2a756ca315a?q=80&w=1200&auto=format&fit=crop'
+      '/images/Flux1.png',
+      '/images/Flux2.png'
     ]
   },
   {

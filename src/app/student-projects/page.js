@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { PROJECTS_DATA, CATEGORIES } from './projectdata'; // Adjust this path to match your folder setup
+import { PROJECTS_DATA, CATEGORIES } from './projectdata'; 
 
 export default function StudentProjects() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -52,7 +52,7 @@ export default function StudentProjects() {
             className="group border border-slate-100/80 rounded-3xl overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] transition-all duration-300 bg-white relative flex flex-col justify-between"
           >
             <div>
-              {/* Image Container with the Lavender/Pink Gradient Background from File 1 */}
+
               <div className="h-52 bg-gradient-to-br from-[#EEF2FF] to-[#FDF4FF] relative overflow-hidden">
                 <img 
                   src={project.image} 
@@ -71,7 +71,7 @@ export default function StudentProjects() {
                 </div>
               </div>
               
-              {/* Content Area ordered EXACTLY like snapshot 3 */}
+              {/* Content Area  */}
               <div className="p-6 pb-2">
                 <h3 className="text-xl font-bold text-slate-900 leading-snug mb-2 group-hover:text-[#6366F1] transition-colors duration-200">
                   {project.title}
@@ -82,9 +82,9 @@ export default function StudentProjects() {
               </div>
             </div>
 
-            {/* Bottom Section (Tech tags & Meta footer aligned along the base) */}
+            {/* Bottom Section */}
             <div className="px-6 pb-6 pt-2">
-              {/* Inline horizontal tags matching card structural metadata */}
+
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {project.tags.slice(0, 3).map((tag) => (
                   <span 

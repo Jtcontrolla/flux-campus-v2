@@ -140,7 +140,7 @@ export default function Hero() {
               </Link>
               <Link target="_blank"
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeU6jEECXj5r7TLSf2STjiWv5lkW1zTrT53vOuJjeUqIK7wnA/viewform?usp=sharing&ouid=103802511792012202931"
-                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-red-500 bg-red-500 px-4 text-base font-semibold text-white shadow-[0_12px_32px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-red-600 hover:text-white sm:w-auto ${focusClasses}`}
+                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-red-500 bg-red-500 px-4 text-base font-semibold text-white shadow-[0_12px_32px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-red-600 hover:text-white sm:w-auto pulse-glow ${focusClasses}`}
               >
                 Apply for Scholarship
               </Link>

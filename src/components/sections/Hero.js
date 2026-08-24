@@ -139,8 +139,8 @@ export default function Hero() {
                 Enroll Now
               </Link>
               <Link target="_blank"
-                href="https://docs.google.com/forms/d/e/1FAIpQLSdbKCdDFNpZ58_dt8ZWmEqB3Pa2ZZJ0gHzjjSWHMIBr_-j5Kg/viewform?usp=sharing&ouid=103802511792012202931"
-                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-white/80 bg-white/70 px-4 text-base font-semibold text-[#334155] shadow-[0_12px_32px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#0F172A] sm:w-auto ${focusClasses}`}
+                href="https://docs.google.com/forms/d/e/1FAIpQLSeU6jEECXj5r7TLSf2STjiWv5lkW1zTrT53vOuJjeUqIK7wnA/viewform?usp=sharing&ouid=103802511792012202931"
+                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-red/80 bg-red/70 px-4 text-base font-semibold text-[#334155] shadow-[0_12px_32px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#0F172A] sm:w-auto ${focusClasses}`}
               >
                 Apply for Scholarship
               </Link>

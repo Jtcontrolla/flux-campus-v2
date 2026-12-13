@@ -15,7 +15,7 @@ import CTA from "@/components/sections/CTA";
 
 export default function Page() {
   return (
-    <main>
+    <main className="overflow-x-clip">
       <Hero />
       <About />
       <Problem />

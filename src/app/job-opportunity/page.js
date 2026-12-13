@@ -1,10 +1,11 @@
-// Job Opportunity Page
-import OpportunitesPage from '@/components/job-oppurtunity/OpportunitiesPage';
-import React from 'react'
+import OpportunitesPage from "@/components/job-oppurtunity/OpportunitiesPage";
 
-export default function page() {
+export const metadata = {
+  title: "Job Opportunities",
+  description: "Curated global, remote and internship roles for ambitious Flux Campus learners.",
+  alternates: { canonical: "/job-opportunity" }
+};
 
-  return (
-    <OpportunitesPage />
-  )
+export default function Page() {
+  return <OpportunitesPage />;
 }

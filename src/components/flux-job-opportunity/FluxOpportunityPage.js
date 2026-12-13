@@ -1,58 +1,82 @@
-// Flux Opportunities Client Component Page
-"use client"
+"use client";
 
-import { FLUX_JOB_DATA } from '@/data/siteData';
-import { AnimatePresence } from 'framer-motion';
-import React from 'react'
-import { FluxOpportunitiesHero } from './FluxOpportunityHero';
-import { FluxJobCard } from './FluxJobCard';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from "react";
+import PageHero from "@/components/ui/PageHero";
+import { FLUX_JOB_DATA } from "@/data/siteData";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { FluxJobCard } from "./FluxJobCard";
 
+const applyHref = (job) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Application: ${job.title} (${job.type})`)}&body=${encodeURIComponent(
+    `Hello Flux team,\n\nI'd like to apply for the ${job.title} role at ${job.type}.\n\nName:\nPortfolio / LinkedIn:\nWhy I'm a good fit:\n`
+  )}`;
 
 export default function FluxOpportunitesPage() {
-    const [visibleCount, setVisibleCount] = useState(9);
-    const [selectedJob, setSelectedJob] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(9);
+  const [now, setNow] = useState(null);
+  const gridRef = useRef(null);
+  const shown = useRef(0);
 
-    // Append roles on click
-    const handleLoadMore = () => {
-        setVisibleCount((prev) => Math.min(prev + 6, FLUX_JOB_DATA.length));
-    };
+  // "Posted N days ago" depends on the visitor's clock, so it renders after mount.
+  useEffect(() => {
+    const t = setTimeout(() => setNow(Date.now()), 0);
+    return () => clearTimeout(t);
+  }, []);
 
-    return (
-        <div className="min-h-screen bg-slate-50 pb-30">
-            {/* Hero Header Section */}
-            <FluxOpportunitiesHero />
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const fresh = gsap.utils.toArray("[data-job]", gridRef.current).slice(shown.current);
+        gsap.fromTo(
+          fresh,
+          { y: 40, autoAlpha: 0, rotateX: -10, transformPerspective: 900 },
+          { y: 0, autoAlpha: 1, rotateX: 0, duration: 0.7, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity,visibility" }
+        );
+      });
+      shown.current = Math.min(visibleCount, FLUX_JOB_DATA.length);
+      return () => mm.revert();
+    },
+    { scope: gridRef, dependencies: [visibleCount], revertOnUpdate: false }
+  );
 
-            {/* Job Cards Grid */}
-            <main className="w-full max-w-7xl mx-auto px-4 min-h-[550px]">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <AnimatePresence mode="popLayout">
-                        {FLUX_JOB_DATA.slice(0, visibleCount).map((job) => (
-                            <FluxJobCard
-                                key={job.id}
-                                type={job.type}
-                                title={job.title}
-                                description={job.description}
-                                location={job.location || "Remote"}
-                                postedAt={job.postedAt || "2026-06-24"}
-                                onApply={() => setSelectedJob(job)}
-                            />
-                        ))}
-                    </AnimatePresence>
-                </div>
+  return (
+    <main className="overflow-x-clip pb-24">
+      <PageHero
+        eyebrow="Inside Flux"
+        title={
+          <>
+            Build the future with <span className="text-brand">us</span>.
+          </>
+        }
+        description="Roles inside the Flux Creative Technologies ecosystem — for talented people who want to build, teach and ship."
+      />
 
-                {/* Load More button */}
-                {visibleCount < FLUX_JOB_DATA.length && (
-                    <div className="text-center mt-16">
-                        <button
-                            onClick={handleLoadMore}
-                            className="px-8 py-3 border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold rounded-full transition-all duration-200 shadow-sm cursor-pointer hover:border-slate-300 animate-fade-in"
-                        >
-                            Load More Positions
-                        </button>
-                    </div>
-                )}
-            </main>
-        </div>
-    );
+      <section ref={gridRef} className="container-x mt-14" aria-label="Open roles">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {FLUX_JOB_DATA.slice(0, visibleCount).map((job) => (
+            <li key={job.id} data-job>
+              <FluxJobCard
+                type={job.type}
+                title={job.title}
+                description={job.description}
+                location={job.location || "Remote"}
+                postedAt={job.postedAt || "2026-06-24"}
+                applyHref={applyHref(job)}
+                now={now}
+              />
+            </li>
+          ))}
+        </ul>
+        {visibleCount < FLUX_JOB_DATA.length ? (
+          <div className="mt-14 flex justify-center">
+            <button type="button" onClick={() => setVisibleCount((c) => Math.min(c + 6, FLUX_JOB_DATA.length))} className="btn btn-glass">
+              Load More Positions
+            </button>
+          </div>
+        ) : null}
+      </section>
+    </main>
+  );
 }

@@ -1,57 +1,47 @@
-// About Pillars Section
-"use client"
+"use client";
 
-import { pillars } from "@/data/aboutData"
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import TiltCard from "@/components/motion/TiltCard";
+import { useReveal } from "@/components/motion/useReveal";
+import { pillars } from "@/data/aboutData";
 
 export function AboutPillars() {
-    return (
-        <section className="w-full max-w-7xl mx-auto px-6 py-16">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* Pillars */}
-                {pillars.map((pillar, index) => {
-                    const IconComponent = pillar.icon;
+  const root = useRef(null);
+  useReveal(root);
 
-                    return (
-                        <motion.div
-                            key={index}
-                            initial={{ y: 0 }}
-                            whileHover={{
-                                y: -6,
-                                borderColor: "#0E111B",
-                                boxShadow: "0px 12px 30px rgba(14, 17, 27, 0.04)"
-                            }}
-                            transition={{
-                                type: "spring",
-                                stiffness: 400,
-                                damping: 25
-                            }}
-                            className="bg-white border border-[#E6E7EF] rounded-[22px] p-8 text-left cursor-default transition-colors duration-300 group"
-                        >
-                            {/* Icon Wrapper */}
-                            <div className="mb-4 w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-300">
-                                <motion.div
-                                    whileHover={{ scale: 1.05 }}
-                                    transition={{ type: "spring", stiffness: 400 }}
-                                >
-                                    <IconComponent
-                                        className="w-5 h-5 text-slate-800 transition-colors duration-300 group-hover:text-slate-950"
-                                        strokeWidth={2}
-                                    />
-                                </motion.div>
-                            </div>
-
-                            {/* Content */}
-                            <h3 className="text-xl font-bold text-slate-900 mb-2 tracking-tight transition-colors duration-300 group-hover:text-slate-950">
-                                {pillar.title}
-                            </h3>
-                            <p className="text-sm font-normal text-[#5F636F] leading-relaxed">
-                                {pillar.description}
-                            </p>
-                        </motion.div>
-                    )
-                })}
-            </div>
-        </section>
-    )
+  return (
+    <section ref={root} className="py-10 md:py-16" aria-label="Mission, vision and values">
+      <ul className="container-x grid grid-cols-1 gap-6 md:grid-cols-3" data-anim="stagger">
+        {pillars.map((pillar, i) => {
+          const Icon = pillar.icon;
+          const featured = i === 1;
+          return (
+            <li key={pillar.title}>
+              <TiltCard
+                className={`relative h-full overflow-hidden rounded-[30px] p-8 md:p-10 ${
+                  featured ? "bg-brand text-white shadow-[0_40px_80px_-40px_var(--brand-glow)]" : "glass sheen"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -right-6 -top-6 ${featured ? "text-white/10" : "text-brand/10"}`}
+                >
+                  <Icon size={150} strokeWidth={1} />
+                </span>
+                <span
+                  className={`relative flex h-12 w-12 items-center justify-center rounded-2xl ${
+                    featured ? "bg-white/15 text-white" : "bg-brand-soft text-brand"
+                  }`}
+                >
+                  <Icon aria-hidden="true" size={22} />
+                </span>
+                <h3 className={`relative mt-14 font-display text-3xl font-bold ${featured ? "text-white" : "text-ink"}`}>{pillar.title}</h3>
+                <p className={`relative mt-3 leading-relaxed ${featured ? "text-white/85" : "text-muted"}`}>{pillar.description}</p>
+              </TiltCard>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
 }

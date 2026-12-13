@@ -1,45 +1,35 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { UserRound } from "lucide-react";
+import { useReveal } from "@/components/motion/useReveal";
 import { getCourseDetailContent } from "@/lib/courseDetail";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
-
 export default function CourseDetailAudience({ course }) {
+  const root = useRef(null);
+  useReveal(root);
   const { audience } = getCourseDetailContent(course);
 
   return (
-    <section className="bg-[#F9FAFB] py-12 md:py-16">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        <motion.h2
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-          className="text-left text-2xl font-bold text-[#111111] sm:text-3xl"
-        >
+    <section ref={root} className="py-12 md:py-20">
+      <div className="container-x">
+        <h2 className="font-display text-4xl font-bold text-ink sm:text-5xl" data-anim="words">
           Who is this for?
-        </motion.h2>
-
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 md:mt-10">
-          {audience.map((item, index) => (
-            <motion.div
+        </h2>
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3" data-anim="stagger">
+          {audience.map((item, i) => (
+            <li
               key={item}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-              variants={fadeUp}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 text-center text-sm font-semibold text-[#374151] md:text-base"
+              className="glass flex items-center gap-4 rounded-[24px] px-6 py-6 transition-transform duration-500 hover:-translate-y-1"
             >
-              {item}
-            </motion.div>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft font-mono text-sm font-medium text-brand">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="font-semibold text-ink">{item}</span>
+              <UserRound aria-hidden="true" size={18} className="ml-auto shrink-0 text-subtle" />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

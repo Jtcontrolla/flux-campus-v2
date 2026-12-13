@@ -1,207 +1,52 @@
-"use client";
+import { BadgeCheck, Radio, Users } from "lucide-react";
+import InstructorForm from "@/components/forms/InstructorForm";
+import RevealScope from "@/components/motion/RevealScope";
+import PageHero from "@/components/ui/PageHero";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import "../become-instructor/page.css";
+export const metadata = {
+  title: "Become an Instructor",
+  description:
+    "Teach at Flux Campus. We are looking for senior practitioners across AI, design, dev, marketing and more to lead live cohorts.",
+  alternates: { canonical: "/become-instructor" }
+};
 
-export default function Page() {
-  // form state tracking
-  const [fields, setFields] = useState({
-    FullName: "",
-    Email: "",
-    Portfolio: "",
-    Subject: "",
-    message: "",
-  });
+// Restates how Flux Campus already works (live cohorts, real projects, certificates).
+const POINTS = [
+  { icon: Radio, text: "Teach live cohorts, not pre-recorded videos" },
+  { icon: Users, text: "Guide learners through real, portfolio-ready projects" },
+  { icon: BadgeCheck, text: "Help students earn a verifiable Flux Campus certificate" }
+];
 
-  // errors memory tracking
-  const [errors, setErrors] = useState({});
-  const [showSuccess, setShowSuccess] = useState(false);
-
-  // tracks what the user is typing
-  const handleTyping = (e) => {
-    const { name, value } = e.target;
-    setFields((prev) => ({ ...prev, [name]: value }));
-
-    // clear individual errors as the user types
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  };
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleValidationAndSubmit = (e) => {
-    e.preventDefault();
-    let currentErrors = {};
-
-    //required field validation
-    if (!fields.FullName.trim())
-      currentErrors.FullName = "Please enter your full name";
-    if (!fields.Portfolio.trim())
-      currentErrors.Portfolio = "Please enter your linkedin or portfolio link";
-    if (!fields.Subject.trim())
-      currentErrors.Subject = "Please enter the track you want to teach";
-    if (!fields.message.trim())
-      currentErrors.message = "Please enter why you will be a great fit";
-
-    // email validation: must be a valid email and end with @gmail.com
-    if (!fields.Email.trim()) {
-      currentErrors.Email = "Please enter your email address";
-    } else if (!fields.Email.toLowerCase().endsWith("@gmail.com")) {
-      currentErrors.Email = "Please enter a valid email ending with @gmail.com";
-    }
-
-    // if there are errors, stop here and display them
-    if (Object.keys(currentErrors).length > 0) {
-      setErrors(currentErrors);
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setShowSuccess(true);
-
-      // if everything is perfect, show success screen
-      setShowSuccess(true);
-      // automatically hide success screen and return to form after exactly 5 seconds
-      setTimeout(() => {
-        setShowSuccess(false);
-        // reset all inputs back to empty
-        setFields({
-          FullName: "",
-          Email: "",
-          Portfolio: "",
-          Subject: "",
-          message: "",
-        });
-        setErrors({});
-      }, 5000);
-    }, 2000);
-  };
-
-  //animation variants for the form container
-  const containerVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
-
+export default function BecomeInstructorPage() {
   return (
-    <div className="become-instructor">
-      {showSuccess ? (
-        // success message box with fade-in animation
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="success-message-box"
-          style={{ textAlign: "center", padding: "4rem 1rem" }}
-        >
-          <h2>Application Received!</h2>
-          <p style={{ marginTop: "0.5rem" }}>
-            Thanks for applying, <strong>{fields.FullName}</strong>! Our team
-            will review your details and get back to you soon.
-          </p>
-        </motion.div>
-      ) : (
-        <>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.2, ease: "easeOut" }}
-          >
-            <h3>
-              <span>Teach at Flux</span>
-            </h3>
-            <h1>
-              Shape the next generation of <br /> <span>digital talent</span>
-            </h1>
-            <p>
-              We are looking for senior practitioners across AI, design, dev,
-              marketing and more
-            </p>
-          </motion.div>
+    <main className="overflow-x-clip">
+      <PageHero
+        eyebrow="Teach at Flux"
+        title={
+          <>
+            Shape the next generation of <span className="text-brand">digital talent</span>
+          </>
+        }
+        description="We are looking for senior practitioners across AI, design, dev, marketing and more"
+      />
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {/* form container */}
-            <form onSubmit={handleValidationAndSubmit} noValidate>
-              <div>
-                <label>Full Name</label>
-                <input
-                  type="text"
-                  name="FullName"
-                  value={fields.FullName}
-                  onChange={handleTyping}
-                />
-                {errors.FullName && (
-                  <p className="input-error-text">{errors.FullName}</p>
-                )}
-              </div>
-
-              <div>
-                <label>Email</label>
-                <input
-                  type="email"
-                  name="Email"
-                  value={fields.Email}
-                  onChange={handleTyping}
-                />
-                {errors.Email && (
-                  <p className="input-error-text">{errors.Email}</p>
-                )}
-              </div>
-
-              <div>
-                <label>Linkedin/Portfolio</label>
-                <input
-                  type="text"
-                  name="Portfolio"
-                  value={fields.Portfolio}
-                  onChange={handleTyping}
-                />
-                {errors.Portfolio && (
-                  <p className="input-error-text">{errors.Portfolio}</p>
-                )}
-              </div>
-
-              <div>
-                <label>Track you want to teach</label>
-                <input
-                  type="text"
-                  name="Subject"
-                  value={fields.Subject}
-                  onChange={handleTyping}
-                />
-                {errors.Subject && (
-                  <p className="input-error-text">{errors.Subject}</p>
-                )}
-              </div>
-
-              <div>
-                <label>Why you will be a great fit</label>
-                <textarea
-                  name="message"
-                  value={fields.message}
-                  onChange={handleTyping}
-                />
-                {errors.message && (
-                  <p className="input-error-text">{errors.message}</p>
-                )}
-              </div>
-              <button type="submit" disabled={isSubmitting}>{isSubmitting ? <p className="btn-spinner"></p>: "Apply as instructor"}</button>
-            </form>
-          </motion.div>
-        </>
-      )}
-    </div>
+      <RevealScope as="section" className="section-y" aria-label="Instructor application">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <ul className="space-y-4 lg:sticky lg:top-32 lg:self-start" data-anim="stagger">
+            {POINTS.map(({ icon: Icon, text }) => (
+              <li key={text} className="glass flex items-center gap-4 rounded-2xl p-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                  <Icon aria-hidden="true" size={20} />
+                </span>
+                <span className="font-medium text-ink">{text}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="glass-strong edge-glow rounded-[32px] p-6 sm:p-8 md:p-10" data-anim="scale">
+            <InstructorForm />
+          </div>
+        </div>
+      </RevealScope>
+    </main>
   );
 }

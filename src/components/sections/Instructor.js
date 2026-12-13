@@ -1,49 +1,49 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
-
-const focusClasses =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
+import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { FcMark } from "@/components/brand/BrandMark";
+import Magnetic from "@/components/motion/Magnetic";
+import { useReveal } from "@/components/motion/useReveal";
 
 export default function BecomeInstructor() {
+  const root = useRef(null);
+  useReveal(root);
+
   return (
-    <section className="bg-white py-12 md:py-16">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col items-start gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_30px_rgba(17,17,17,0.08)] sm:flex-row sm:items-center sm:justify-between md:rounded-3xl md:p-8 lg:p-10"
+    <section ref={root} className="py-10 md:py-16">
+      <div className="container-x">
+        <div
+          className="glass-strong sheen edge-glow relative flex flex-col gap-8 overflow-hidden rounded-[36px] p-8 md:flex-row md:items-center md:justify-between md:p-12"
+          data-anim="scale"
         >
-          <div>
-            <div className="flex h-10 w-10 items-center justify-center text-[#8B5CF6]">
-              <GraduationCap aria-hidden="true" size={28} strokeWidth={2} />
-            </div>
-            <h2 className="mt-4 text-xl font-bold text-[#111111] sm:text-2xl md:text-3xl">
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-10 opacity-[0.06]" data-anim="parallax" data-speed="-50">
+            <FcMark height={300} />
+          </div>
+          <div className="relative">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+              <GraduationCap aria-hidden="true" size={22} />
+            </span>
+            <h2 className="mt-6 font-display text-3xl font-bold text-ink md:text-5xl" data-anim="words">
               Teach the next generation.
             </h2>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#6B7280] md:text-base">
-              Are you a senior practitioner? Bring your craft to a live cohort and shape the next
-              generation of digital talent.
+            <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted" data-anim="fade-up" data-delay="0.1">
+              Are you a senior practitioner? Bring your craft to a live cohort and shape the next generation of digital
+              talent.
             </p>
           </div>
-
-          <Link
-            href="/become-instructor"
-            className={`inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 text-sm font-semibold text-white shadow-sm transition duration-300 hover:scale-[1.02] sm:w-auto ${focusClasses}`}
-          >
-            Apply as Instructor
-          </Link>
-        </motion.div>
+          <div className="relative" data-anim="fade-up" data-delay="0.15">
+            <Magnetic className="w-full md:w-auto">
+              <Link href="/become-instructor" className="btn btn-ink w-full md:w-auto">
+                Apply as Instructor
+                <span className="btn-orb">
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </span>
+              </Link>
+            </Magnetic>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,79 +1,102 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Brain, Code2, Crown, Users } from "lucide-react";
-
-const focusClasses =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
+import { ArrowRight, Brain, Code2, Crown, Users } from "lucide-react";
+import { useReveal } from "@/components/motion/useReveal";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const COMMUNITY_GROUPS = [
-  { title: "Designers", members: "500+ members", icon: Users, tilt: "-rotate-2" },
-  { title: "Developers", members: "500+ members", icon: Code2, tilt: "rotate-2" },
-  { title: "AI Learners", members: "500+ members", icon: Brain, tilt: "-rotate-2" },
-  { title: "Founders", members: "500+ members", icon: Crown, tilt: "rotate-2" }
+  { title: "Designers", members: "500+ members", icon: Users, rest: { r: -6, x: -10, y: 0 } },
+  { title: "Developers", members: "500+ members", icon: Code2, rest: { r: 5, x: 12, y: 26 } },
+  { title: "AI Learners", members: "500+ members", icon: Brain, rest: { r: 4, x: -6, y: -8 } },
+  { title: "Founders", members: "500+ members", icon: Crown, rest: { r: -5, x: 10, y: 18 } }
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
-
 export default function Community() {
-  return (
-    <section className="bg-white py-12 md:py-20">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] md:text-sm">
-              <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
-                Community
-              </span>
-            </p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl md:text-4xl">
-              You&apos;re never{" "}
-              <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
-                learning alone.
-              </span>
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#5F636F] md:text-lg">
-              Join thousands of designers, developers, AI builders and founders in active learning
-              communities — on Telegram, WhatsApp and beyond.
-            </p>
-            <Link
-              href="/community"
-              className={`mt-6 inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-7 text-sm font-semibold text-white shadow-sm transition duration-300 hover:scale-[1.02] ${focusClasses}`}
-            >
-              Join Community
-            </Link>
-          </motion.div>
+  const root = useRef(null);
+  useReveal(root);
 
-          <div className="grid grid-cols-2 gap-4 overflow-visible p-1">
-            {COMMUNITY_GROUPS.map((group, index) => (
-                <motion.article
-                  key={group.title}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-40px" }}
-                  variants={fadeUp}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className={`rounded-2xl border-2 border-[#E6E7EF] bg-white p-4 shadow-[0_8px_24px_rgba(17,17,17,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B82F6] hover:shadow-[0_12px_32px_rgba(59,130,246,0.14)] md:p-5 ${group.tilt}`}
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EDE9FE] text-[#8B5CF6]">
-                    <group.icon aria-hidden="true" size={18} strokeWidth={2} />
-                  </div>
-                  <h3 className="mt-3 text-sm font-bold text-[#111111] md:text-base">{group.title}</h3>
-                  <p className="mt-1 text-xs text-[#5F636F] md:text-sm">{group.members}</p>
-                </motion.article>
-            ))}
+  // Cards drift into a loose, tilted cluster as you scroll in (scrubbed).
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const q = gsap.utils.selector(root);
+        q("[data-group]").forEach((el, i) => {
+          const { r, x, y } = COMMUNITY_GROUPS[i].rest;
+          gsap.fromTo(
+            el,
+            { rotate: 0, x: 0, y: 90 + i * 30, autoAlpha: 0 },
+            {
+              rotate: r,
+              x,
+              y,
+              autoAlpha: 1,
+              ease: "none",
+              scrollTrigger: { trigger: q("[data-cluster]")[0], start: "top 90%", end: "center 55%", scrub: 0.8 }
+            }
+          );
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
+
+  return (
+    <section ref={root} className="section-y relative overflow-x-clip">
+      <div className="container-x grid gap-16 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p className="eyebrow" data-anim="fade-up">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
+            Community
+          </p>
+          <h2 className="mt-5 font-display text-[2.3rem] font-bold leading-[1.02] text-ink sm:text-6xl" data-anim="lines">
+            You&apos;re never <span className="text-brand">learning alone.</span>
+          </h2>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted" data-anim="fade-up" data-delay="0.1">
+            Join thousands of designers, developers, AI builders and founders in active learning communities — on
+            Telegram, WhatsApp and beyond.
+          </p>
+          <div data-anim="fade-up" data-delay="0.2">
+            <Link href="/community" className="btn btn-primary mt-8">
+              Join Community
+              <span className="btn-orb">
+                <ArrowRight aria-hidden="true" size={15} />
+              </span>
+            </Link>
           </div>
         </div>
+
+        <ul data-cluster className="relative grid grid-cols-2 gap-4 p-2 sm:gap-6">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{ background: "radial-gradient(closest-side, var(--brand-glow), transparent)" }}
+          />
+          {COMMUNITY_GROUPS.map((group, i) => (
+            <li
+              key={group.title}
+              data-group
+              className={`relative rounded-[28px] p-5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_var(--brand-glow)] sm:p-7 ${
+                i === 1 ? "bg-brand text-white" : "glass-strong sheen"
+              }`}
+            >
+              <span
+                className={`relative flex h-11 w-11 items-center justify-center rounded-2xl ${
+                  i === 1 ? "bg-white/15 text-white" : "bg-brand-soft text-brand"
+                }`}
+              >
+                <group.icon aria-hidden="true" size={20} />
+              </span>
+              <h3 className={`relative mt-8 font-display text-xl font-bold sm:text-2xl ${i === 1 ? "text-white" : "text-ink"}`}>
+                {group.title}
+              </h3>
+              <p className={`relative mt-1 text-sm ${i === 1 ? "text-white/75" : "text-muted"}`}>{group.members}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

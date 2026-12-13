@@ -1,54 +1,33 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { Check } from "lucide-react";
+import { useReveal } from "@/components/motion/useReveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { getCourseDetailContent } from "@/lib/courseDetail";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
-
 export default function CourseDetailSkills({ course }) {
+  const root = useRef(null);
+  useReveal(root);
   const { skills } = getCourseDetailContent(course);
 
   return (
-    <section id="overview" className="scroll-mt-36 bg-white py-12 md:py-20">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#8B5CF6]">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#8B5CF6]" aria-hidden="true" />
-            What you&apos;ll learn
-          </p>
-          <h2 className="mt-3 text-2xl font-bold text-[#111111] sm:text-3xl">
-            Skills you&apos;ll walk away with
-          </h2>
-        </motion.div>
-
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 md:mt-10">
-          {skills.map((skill, index) => (
-            <motion.div
+    <section ref={root} id="overview" className="section-y scroll-mt-44">
+      <div className="container-x">
+        <SectionHeader eyebrow="What you'll learn" title="Skills you'll walk away with" />
+        <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4" data-anim="stagger">
+          {skills.map((skill) => (
+            <li
               key={skill}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-              variants={fadeUp}
-              transition={{ duration: 0.45, delay: index * 0.05 }}
-              className="flex items-center gap-4 rounded-full border border-[#d4d4d4] bg-white px-5 py-4 md:px-6"
+              className="glass group flex items-center gap-4 rounded-full px-5 py-4 transition-[transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_var(--brand-glow)] md:px-6"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#8B5CF6] text-white">
-                <Check aria-hidden="true" size={14} strokeWidth={3} />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-transform duration-500 group-hover:rotate-[360deg]">
+                <Check aria-hidden="true" size={15} strokeWidth={3} />
               </span>
-              <p className="text-sm font-medium leading-snug text-[#111111] md:text-base">{skill}</p>
-            </motion.div>
+              <span className="font-medium leading-snug text-ink">{skill}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

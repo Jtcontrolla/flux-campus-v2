@@ -1,150 +1,160 @@
 "use client";
 
-import Image from "next/image";
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { getLiveCourseImage } from "@/lib/liveImages";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import CourseCard from "@/components/ui/CourseCard";
+import { useReveal } from "@/components/motion/useReveal";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { COURSES, getCourseBySlug } from "@/lib/courses";
 
-const focusClasses =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
-
-const CATEGORY_STYLES = {
-  Development: "bg-[#DBEAFE] text-[#2563EB]",
-  Design: "bg-[#FCE7F3] text-[#DB2777]",
-  AI: "bg-[#EDE9FE] text-[#7C3AED]",
-  Marketing: "bg-[#FFEDD5] text-[#EA580C]",
-  Cybersecurity: "bg-[#FEE2E2] text-[#DC2626]",
-  Business: "bg-[#D1FAE5] text-[#059669]"
-};
-
-const COURSES = [
-  {
-    slug: "web-development",
-    title: "Web Development",
-    category: "Development",
-    description: "Build full-stack applications with modern frameworks and deploy to production."
-  },
-  {
-    slug: "ui-ux-design",
-    title: "UI/UX Design",
-    category: "Design",
-    description: "Design beautiful, user-centred digital experiences from wireframes to prototypes."
-  },
-  {
-    slug: "ai-and-automation",
-    title: "AI & Automation",
-    category: "AI",
-    description: "Master AI tools and workflows reshaping every industry today."
-  },
-  {
-    slug: "social-media-management",
-    title: "AI Influencer & Social Media Management",
-    category: "Marketing",
-    description: "Grow brands with SEO, social media, content marketing, and analytics."
-  },
-  {
-    slug: "cybersecurity",
-    title: "Cybersecurity",
-    category: "Cybersecurity",
-    description: "Protect systems and data with ethical hacking and network security skills."
-  },
-  {
-    slug: "product-design",
-    title: "No-Code Development",
-    category: "Design",
-    description: "Ship apps and automations without writing code using modern platforms."
-  }
+// Featured cohorts on the homepage (same slugs the previous design linked to).
+const FEATURED_SLUGS = [
+  "web-development",
+  "ui-ux-design",
+  "ai-and-automation",
+  "social-media-management",
+  "cybersecurity",
+  "product-design"
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
+const featured = FEATURED_SLUGS.map(getCourseBySlug).filter(Boolean);
 
 export default function FeaturedCourses() {
+  const root = useRef(null);
+  const pinRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  useReveal(root);
+
+  // Desktop: the section pins and the course rail travels horizontally with
+  // scroll (scrubbed, so it runs backwards when scrolling up). Elsewhere the
+  // rail is a native swipe/scroll-snap carousel.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(`${MOTION_OK} and (min-width: 1024px)`, () => {
+        const q = gsap.utils.selector(root);
+        const track = trackRef.current;
+        const viewport = viewportRef.current;
+        viewport.style.overflow = "visible";
+        const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+        const tween = gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: pinRef.current,
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            anticipatePin: 1
+          }
+        });
+        gsap.fromTo(
+          q("[data-rail-progress]"),
+          { scaleX: 0 },
+          { scaleX: 1, ease: "none", scrollTrigger: { trigger: pinRef.current, start: "top top", end: () => `+=${distance()}`, scrub: true } }
+        );
+        q("[data-rail-card]").forEach((card) => {
+          gsap.fromTo(
+            card,
+            { rotateY: -18, z: -120, autoAlpha: 0.4 },
+            {
+              rotateY: 0,
+              z: 0,
+              autoAlpha: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                containerAnimation: tween,
+                start: "left 105%",
+                end: "left 65%",
+                scrub: true
+              }
+            }
+          );
+        });
+        return () => {
+          viewport.style.overflow = "";
+        };
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
+
   return (
-    <section className="bg-white py-12 md:py-20">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent text-xs font-semibold uppercase tracking-[0.16em] md:text-sm">
+    <section ref={root} className="relative" aria-labelledby="featured-courses-title">
+      <div ref={pinRef} className="flex min-h-[100svh] flex-col justify-center overflow-hidden py-20 lg:py-0">
+        <div className="container-x flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow" data-anim="fade-up">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
               Featured Courses
-            </span>
-            <h2 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl md:text-4xl pt-2 md:pt-5">
-              Live cohorts in{" "}
-              <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
-                in-demand skills
-              </span>
+            </p>
+            <h2
+              id="featured-courses-title"
+              className="mt-5 font-display text-[2.1rem] font-bold leading-[1.04] text-ink sm:text-5xl md:text-[3.4rem]"
+              data-anim="lines"
+            >
+              Live cohorts in <span className="text-brand">in-demand skills</span>
             </h2>
-            <p className="mt-3 max-w-xl text-base text-[#6B7280]">
+            <p className="mt-4 text-lg text-muted" data-anim="fade-up" data-delay="0.1">
               Curated by industry practitioner, taught live.
             </p>
-          </motion.div>
-
-          <Link
-            href="/courses"
-            className={`inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-6 text-sm font-semibold text-[#111111] shadow-sm transition duration-300 hover:border-[#8B5CF6] hover:text-[#8B5CF6] ${focusClasses}`}
-          >
+          </div>
+          <Link href="/courses" className="btn btn-glass self-start sm:self-auto" data-anim="fade-up">
             See all courses
-            <ArrowRight aria-hidden="true" size={16} />
+            <span className="btn-orb">
+              <ArrowRight aria-hidden="true" size={15} />
+            </span>
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 md:mt-12">
-          {COURSES.map((course, index) => (
-            <motion.article
-              key={course.slug}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-              variants={fadeUp}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-              whileHover={{ y: -4 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white shadow-[0_4px_24px_rgba(17,17,17,0.05)] transition-shadow hover:shadow-[0_12px_40px_rgba(17,17,17,0.09)]"
-            >
-              <div className="relative h-[180px] w-full overflow-hidden sm:h-[200px]">
-                <Image
-                  src={getLiveCourseImage(course.category, course.slug)}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <span
-                  className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold ${CATEGORY_STYLES[course.category]}`}
-                >
-                  {course.category}
+        <div
+          ref={viewportRef}
+          className="no-scrollbar mt-10 snap-x snap-mandatory overflow-x-auto overscroll-x-contain lg:mt-12"
+          tabIndex={0}
+          role="region"
+          aria-label="Featured courses — scroll horizontally"
+        >
+          <ul
+            ref={trackRef}
+            className="flex w-max gap-5 px-5 pb-4 [perspective:1600px] md:px-8 lg:pl-[max(2rem,calc((100vw-1280px)/2+2rem))] lg:pr-[20vw]"
+          >
+            {featured.map((course, i) => (
+              <li key={course.slug} data-rail-card className="w-[82vw] max-w-[380px] shrink-0 snap-start sm:w-[360px]">
+                <CourseCard course={course} index={i} />
+              </li>
+            ))}
+            <li data-rail-card className="w-[82vw] max-w-[380px] shrink-0 snap-start sm:w-[360px]">
+              <Link
+                href="/courses"
+                className="group flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] bg-brand p-8 text-white"
+              >
+                <span className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/70">Full catalogue</span>
+                <span>
+                  <span className="block font-display text-5xl font-bold leading-none">{COURSES.length}</span>
+                  <span className="mt-3 block font-display text-2xl font-semibold">live cohorts across AI, design, development, data and more.</span>
                 </span>
-                <h3 className="mt-3 text-lg font-bold text-[#111111]">{course.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#6B7280]">
-                  {course.description}
-                </p>
-                <Link
-                  href={`/courses/${course.slug}`}
-                  className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${focusClasses}`}
-                >
-                  <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
-                    View course
+                <span className="inline-flex items-center gap-3 text-base font-semibold">
+                  See all courses
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand transition-transform duration-500 group-hover:rotate-45">
+                    <ArrowUpRight aria-hidden="true" size={18} />
                   </span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    size={14}
-                    className="text-[#8B5CF6] transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
-              </div>
-            </motion.article>
-          ))}
+                </span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="container-x mt-6 hidden lg:block" aria-hidden="true">
+          <div className="h-[3px] overflow-hidden rounded-full bg-line">
+            <div data-rail-progress className="h-full origin-left rounded-full bg-brand" />
+          </div>
         </div>
       </div>
     </section>

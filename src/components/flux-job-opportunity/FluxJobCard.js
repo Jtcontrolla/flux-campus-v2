@@ -1,67 +1,39 @@
-// Flux Job Opportunity Job Cards
-import React from 'react';
-import { motion } from 'framer-motion';
+import { Mail, MapPin } from "lucide-react";
+import TiltCard from "@/components/motion/TiltCard";
 
-// Get date relative to today
-function getRelativeTime(dateString) {
-    const now = new Date();
-    const posted = new Date(dateString);
-    const diffTime = Math.abs(now - posted);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return 'Posted today';
-    if (diffDays === 1) return 'Posted 1 day ago';
-    return `Posted ${diffDays} days ago`;
+function relativeTime(dateString, now) {
+  const diffDays = Math.floor(Math.abs(now - new Date(dateString)) / 86400000);
+  if (diffDays === 0) return "Posted today";
+  if (diffDays === 1) return "Posted 1 day ago";
+  return `Posted ${diffDays} days ago`;
 }
 
-export function FluxJobCard({ type, title, description, location, postedAt, onApply }) {
-    return (
-        <motion.div
-            layout
-            initial={{ opacity: 0, scale: 0.92, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 12 }}
-            transition={{
-                type: "spring",
-                stiffness: 380,
-                damping: 35,
-                opacity: { duration: 0.25 }
-            }}
-            className="bg-white w-full p-8 rounded-[22px] border border-[#E6E7EF] flex flex-col justify-between items-start transition-shadow duration-300 hover:shadow-md"
-        >
-            <div className="w-full text-left">
-                {/* Job Type */}
-                <span className="text-xs font-bold px-3 py-1.5 rounded-full inline-block mb-5 bg-gradient-to-br from-[#00A3FA]/12 via-[#833AF0]/12 to-[#EF1EC1]/12 text-[#0F172A]">
-                    {type}
-                </span>
-
-                {/* Job Title */}
-                <h3 className="text-lg font-bold text-[#0F172A] tracking-tight mb-1 line-clamp-1">
-                    {title}
-                </h3>
-
-                {/* Info */}
-                <div className="flex flex-wrap items-center gap-2 text-slate-400 text-xs font-semibold mb-3">
-                    <span>📍 {location}</span>
-                    <span>•</span>
-                    <span className="text-slate-500">Internship</span>
-                    <span>•</span>
-                    <span className="text-purple-600 font-medium">{getRelativeTime(postedAt)}</span>
-                </div>
-
-                {/* Description */}
-                <p className="text-sm font-normal text-[#5F636F] mb-6 line-clamp-2">
-                    {description}
-                </p>
-            </div>
-
-            {/* Apply Button */}
-            <button
-                onClick={onApply}
-                className="px-7 py-2.5 bg-linear-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-white font-semibold text-sm rounded-full cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:brightness-110 active:scale-95 shadow-sm hover:shadow-md"
-            >
-                Apply
-            </button>
-        </motion.div>
-    );
+export function FluxJobCard({ type, title, description, location, postedAt, applyHref, now }) {
+  return (
+    <TiltCard as="article" max={5} className="glass sheen flex h-full flex-col justify-between rounded-[26px] p-7">
+      <div>
+        <span className="rounded-full bg-brand px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-white">{type}</span>
+        <h3 className="mt-6 font-display text-xl font-bold leading-snug text-ink">{title}</h3>
+        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-subtle">
+          <span className="inline-flex items-center gap-1">
+            <MapPin aria-hidden="true" size={14} />
+            {location}
+          </span>
+          <span aria-hidden="true">•</span>
+          <span>Internship</span>
+          {now ? (
+            <>
+              <span aria-hidden="true">•</span>
+              <span className="font-medium text-brand">{relativeTime(postedAt, now)}</span>
+            </>
+          ) : null}
+        </p>
+        <p className="mt-4 leading-relaxed text-muted">{description}</p>
+      </div>
+      <a href={applyHref} className="btn btn-primary mt-7 w-full" aria-label={`Apply for ${title}`}>
+        <Mail aria-hidden="true" size={16} />
+        Apply
+      </a>
+    </TiltCard>
+  );
 }

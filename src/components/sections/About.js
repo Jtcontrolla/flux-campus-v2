@@ -1,16 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import Image from "next/image";
 import { Briefcase, MonitorPlay, UserCheck, Users } from "lucide-react";
+import { FcMark } from "@/components/brand/BrandMark";
+import TiltCard from "@/components/motion/TiltCard";
+import { useReveal } from "@/components/motion/useReveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 
-const ECOSYSTEM_ENTITIES = [
-  "Flux Labs",
-  "Flux Ventures",
-  "Flux Creative",
-  "Flux Studio",
-  "Flux Foundation",
-  "Flux Media"
-];
+const ECOSYSTEM_ENTITIES = ["Flux Labs", "Flux Ventures", "Flux Creative", "Flux Studio", "Flux Foundation", "Flux Media"];
 
 const FEATURES = [
   {
@@ -35,79 +33,105 @@ const FEATURES = [
   }
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
-
 export default function About() {
+  const root = useRef(null);
+  useReveal(root);
+  const [live, ...rest] = FEATURES;
+
   return (
-    <section className="bg-white py-12 md:py-20">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        {/* Flux ecosystem */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-          className="border-b border-[#F3F4F6] pb-10 md:pb-14"
-        >
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#9CA3AF] md:text-sm">
-            Part of the Flux Technology Ecosystem...
-          </p>
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 sm:gap-x-10 md:gap-x-14">
-            {ECOSYSTEM_ENTITIES.map((name) => (
+    <section ref={root} className="relative">
+      {/* Ecosystem marquee */}
+      <div className="border-y border-line bg-[var(--glass-soft)] py-6 backdrop-blur-md">
+        <p className="container-x text-center font-mono text-[0.7rem] uppercase tracking-[0.18em] text-subtle">
+          Part of the Flux Technology Ecosystem...
+        </p>
+        <div className="relative mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+          <ul className="animate-marquee flex w-max items-center gap-14 pr-14 hover:[animation-play-state:paused]">
+            {[...ECOSYSTEM_ENTITIES, ...ECOSYSTEM_ENTITIES].map((name, i) => (
               <li
-                key={name}
-                className="text-base font-bold text-[#D1D5DB] transition-colors duration-200 hover:text-[#9CA3AF] sm:text-[14px] md:text-[16px]"
+                key={`${name}-${i}`}
+                aria-hidden={i >= ECOSYSTEM_ENTITIES.length}
+                className="flex items-center gap-3 font-display text-xl font-semibold text-ink/35 transition-colors hover:text-ink md:text-2xl"
               >
+                <FcMark height={18} tone="ink" className="opacity-40" />
                 {name}
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
+      </div>
 
-        {/* Live classroom */}
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-2 lg:items-start lg:gap-16">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.5 }}
+      <div className="container-x section-y">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <SectionHeader
+            eyebrow="Why Flux Campus"
+            title={
+              <>
+                A live classroom, <span className="text-brand">reimagined for online</span>
+              </>
+            }
+            description="Flux Campus brings the energy of a real classroom to your screen, live tutors, active cohorts, and a community that keeps you accountable every step of the way."
+          />
+        </div>
+
+        {/* Bento */}
+        <div className="mt-14 grid gap-4 md:grid-cols-12 lg:gap-5">
+          <TiltCard
+            max={5}
+            className="glass sheen overflow-hidden rounded-[32px] md:col-span-6 md:row-span-2"
+            data-anim="scale"
           >
-            <h2 className="text-2xl font-bold leading-tight tracking-tight text-[#111111] sm:text-3xl md:text-4xl">
-              A live classroom,{" "}
-              <span className="bg-gradient-to-r from-[#EC4899] via-[#8B5CF6] to-[#3B82F6] bg-clip-text text-transparent">
-                reimagined for online
+            <div className="relative h-64 overflow-hidden md:h-[340px]">
+              <Image
+                src="/images/fluxBanner.png"
+                alt="Flux Campus learners collaborating around a laptop during a live session"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.22,1,.36,1)] group-hover/tilt:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-transparent opacity-90" />
+              <span className="glass-strong absolute left-5 top-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink">
+                <span className="h-1.5 w-1.5 animate-pulse-ring rounded-full bg-[#ff4d6d]" /> Live
               </span>
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#6B7280] md:mt-5 md:text-lg">
-              Flux Campus brings the energy of a real classroom to your screen, live tutors, active
-              cohorts, and a community that keeps you accountable every step of the way.
-            </p>
-          </motion.div>
+            </div>
+            <div className="relative p-7 md:p-8">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
+                <live.icon aria-hidden="true" size={22} />
+              </span>
+              <h3 className="mt-5 font-display text-2xl font-bold text-ink md:text-3xl">{live.title}</h3>
+              <p className="mt-2 max-w-md text-muted">{live.description}</p>
+            </div>
+          </TiltCard>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-            {FEATURES.map((feature, index) => (
-              <motion.article
-                key={feature.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-40px" }}
-                variants={fadeUp}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                className={`rounded-2xl border-2 border-transparent bg-[#FAFAFA] p-5 transition-all duration-300 hover:border-[#3B82F6] hover:shadow-[0_8px_30px_rgba(59,130,246,0.12)] md:p-6`}
+          {rest.map((feature, i) => (
+            <TiltCard
+              key={feature.title}
+              max={7}
+              className={`overflow-hidden rounded-[28px] p-7 ${
+                i === 0
+                  ? "glass sheen md:col-span-6"
+                  : i === 1
+                    ? "slab md:col-span-3"
+                    : "bg-brand text-white md:col-span-3"
+              }`}
+              data-anim="fade-up"
+              data-delay={0.08 * (i + 1)}
+            >
+              <span
+                className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
+                  i === 2 ? "bg-white/15 text-white" : "bg-brand-soft text-brand"
+                }`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#EDE9FE] to-[#FCE7F3] text-[#8B5CF6]">
-                  <feature.icon aria-hidden="true" size={20} strokeWidth={2} />
-                </div>
-                <h3 className="mt-4 text-base font-bold text-[#111111] md:text-lg">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">{feature.description}</p>
-              </motion.article>
-            ))}
-          </div>
+                <feature.icon aria-hidden="true" size={20} />
+              </span>
+              <h3 className={`mt-6 font-display text-xl font-bold ${i === 2 ? "text-white" : "text-ink"}`}>
+                {feature.title}
+              </h3>
+              <p className={`mt-2 text-[0.95rem] leading-relaxed ${i === 2 ? "text-white/80" : "text-muted"}`}>
+                {feature.description}
+              </p>
+            </TiltCard>
+          ))}
         </div>
       </div>
     </section>

@@ -1,114 +1,127 @@
-// Opportunities Client Component Page
-"use client"
+"use client";
 
-import { FilterPills } from '@/components/job-oppurtunity/FilterPills';
-import { motion, AnimatePresence } from 'framer-motion';
-import { JobCard } from './JobCard';
-import { OpportunitiesHero } from '@/components/job-oppurtunity/OpportunitiesHero';
-import { useState } from 'react';
-import { JOB_DATA } from '@/data/siteData';
-import React from 'react'
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import PageHero from "@/components/ui/PageHero";
+import { JOB_DATA } from "@/data/siteData";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { JobCard } from "./JobCard";
+
+const FILTERS = ["All", "Full-time", "Internship", "Contract"];
+const ITEMS_PER_PAGE = 6;
 
 export default function OpportunitesPage() {
-    const [activeFilter, setActiveFilter] = useState('All');
-    const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 6;
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
+  const gridRef = useRef(null);
 
-    // Reset pagination
-    const handleFilterChange = (filter) => {
-        setActiveFilter(filter);
-        setCurrentPage(1);
-    };
+  const filteredJobs = activeFilter === "All" ? JOB_DATA : JOB_DATA.filter((job) => job.type === activeFilter);
+  const totalPages = Math.ceil(filteredJobs.length / ITEMS_PER_PAGE);
+  const paginatedJobs = filteredJobs.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
-    // Filter the jobs dynamically based on the state of the active pill
-    const filteredJobs = activeFilter === 'All'
-        ? JOB_DATA
-        : JOB_DATA.filter(job => job.type === activeFilter);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(
+          gsap.utils.toArray("[data-job]", gridRef.current),
+          { y: 36, autoAlpha: 0, scale: 0.96 },
+          { y: 0, autoAlpha: 1, scale: 1, duration: 0.6, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity,visibility" }
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: gridRef, dependencies: [activeFilter, currentPage], revertOnUpdate: true }
+  );
 
-    // Pagination calculations
-    const totalPages = Math.ceil(filteredJobs.length / itemsPerPage);
-    const startIndex = (currentPage - 1) * itemsPerPage;
+  const changePage = (n) => {
+    setCurrentPage(n);
+    gridRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    });
+  };
 
-    // Paginate filtered jobs
-    const paginatedJobs = filteredJobs.slice(startIndex, startIndex + itemsPerPage);
+  return (
+    <main className="overflow-x-clip pb-24">
+      <PageHero
+        eyebrow="Opportunities"
+        title={
+          <>
+            Real <span className="text-brand">opportunities</span> for ambitious learners.
+          </>
+        }
+        description="Curated global, remote and internship roles."
+      />
 
-    const handlePageChange = (pageNumber) => {
-        setCurrentPage(pageNumber);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    return (
-        <div className="min-h-screen bg-slate-50 pb-30">
-            {/* Hero Header Section */}
-            <OpportunitiesHero />
-
-            {/* Filter Pills */}
-            <FilterPills
-                activeFilter={activeFilter}
-                onFilterChange={handleFilterChange}
-            />
-
-            {/* Job Cards Grid */}
-            <main className="w-full max-w-7xl mx-auto px-4 min-h-[550px]">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <AnimatePresence mode="popLayout">
-                        {paginatedJobs.map((job, index) => (
-                            <JobCard
-                                key={job.id}
-                                title={job.title}
-                                company={job.company}
-                                type={job.type}
-                                location={job.location}
-                                url={job.url}
-                            />
-                        ))}
-                    </AnimatePresence>
-                </div>
-
-                {/* Empty Fallback */}
-                {filteredJobs.length === 0 && (
-                    <div className="text-center py-16 text-slate-400 font-medium">
-                        No open roles found for &quot;{activeFilter}&quot;.
-                    </div>
-                )}
-
-                {/* Pagination Controls */}
-                {totalPages > 1 && (
-                    <div className="flex justify-center items-center gap-2 mt-16">
-                        <button
-                            disabled={currentPage === 1}
-                            onClick={() => handlePageChange(currentPage - 1)}
-                            className="p-2 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 cursor-pointer font-bold"
-                        >
-                            ←
-                        </button>
-
-                        {[...Array(totalPages)].map((_, idx) => {
-                            const pageNum = idx + 1;
-                            return (
-                                <button
-                                    key={pageNum}
-                                    onClick={() => handlePageChange(pageNum)}
-                                    className={`w-10 h-10 font-bold text-sm rounded-xl border transition-all cursor-pointer ${currentPage === pageNum
-                                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                                        }`}
-                                >
-                                    {pageNum}
-                                </button>
-                            );
-                        })}
-
-                        <button
-                            disabled={currentPage === totalPages}
-                            onClick={() => handlePageChange(currentPage + 1)}
-                            className="p-2 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 cursor-pointer font-bold"
-                        >
-                            →
-                        </button>
-                    </div>
-                )}
-            </main>
+      <div className="container-x mt-12">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto py-1" role="group" aria-label="Filter by job type">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={activeFilter === f}
+              onClick={() => {
+                setActiveFilter(f);
+                setCurrentPage(1);
+              }}
+              className={`shrink-0 rounded-full px-5 py-2 text-sm font-medium transition-colors duration-300 ${
+                activeFilter === f ? "bg-brand text-white" : "glass-soft text-muted hover:text-ink"
+              }`}
+            >
+              {f}
+            </button>
+          ))}
         </div>
-    );
+
+        <section ref={gridRef} className="mt-8 min-h-[480px] scroll-mt-32" aria-label="Open roles">
+          {paginatedJobs.length ? (
+            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {paginatedJobs.map((job) => (
+                <li key={job.id} data-job>
+                  <JobCard title={job.title} company={job.company} type={job.type} location={job.location} url={job.url} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="glass rounded-[26px] py-16 text-center text-muted">No open roles found for &quot;{activeFilter}&quot;.</p>
+          )}
+        </section>
+
+        {totalPages > 1 ? (
+          <nav className="mt-14 flex items-center justify-center gap-2" aria-label="Pagination">
+            <button
+              type="button"
+              aria-label="Previous page"
+              disabled={currentPage === 1}
+              onClick={() => changePage(currentPage - 1)}
+              className="glass flex h-11 w-11 items-center justify-center rounded-full text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ArrowLeft aria-hidden="true" size={16} />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-current={currentPage === n ? "page" : undefined}
+                onClick={() => changePage(n)}
+                className={`h-11 w-11 rounded-full text-sm font-semibold transition-colors ${currentPage === n ? "bg-brand text-white" : "glass text-ink hover:text-brand"}`}
+              >
+                {n}
+              </button>
+            ))}
+            <button
+              type="button"
+              aria-label="Next page"
+              disabled={currentPage === totalPages}
+              onClick={() => changePage(currentPage + 1)}
+              className="glass flex h-11 w-11 items-center justify-center rounded-full text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ArrowRight aria-hidden="true" size={16} />
+            </button>
+          </nav>
+        ) : null}
+      </div>
+    </main>
+  );
 }

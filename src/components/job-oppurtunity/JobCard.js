@@ -1,59 +1,27 @@
-// Job Opportunity Job Cards
-import React from 'react';
-import { motion } from 'framer-motion';
+import { ArrowUpRight, MapPin } from "lucide-react";
+import TiltCard from "@/components/motion/TiltCard";
 
 export function JobCard({ title, company, type, location, url }) {
-
-    return (
-        // Job Card
-        <motion.div
-            layout
-            initial={{ opacity: 0, scale: 0.92, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 10 }}
-            transition={{
-                type: "spring",
-                stiffness: 380,
-                damping: 35,
-                opacity: { duration: 0.25 }
-            }}
-            className="bg-white w-full p-8 rounded-[22px] border border-[#E6E7EF] flex flex-col justify-between items-start transition-shadow duration-300 hover:shadow-md"
-        >
-            <div className="w-full text-left">
-                {/* Job Type */}
-                <span className="text-xs font-semibold px-3 py-1.5 rounded-full inline-block mb-5 bg-linear-to-br from-[#00A3FA]/12 via-[#833AF0]/12 to-[#EF1EC1]/12 text-[#0E111B]">
-                    {type}
-                </span>
-
-                {/* Job Title */}
-                <h3 className="text-xl font-bold text-[#0F172A] tracking-tight mb-1 line-clamp-1">
-                    {title}
-                </h3>
-
-                {/* Company Name */}
-                <p className="text-sm font-normal text-[#5F636F] mb-3">
-                    {company}
-                </p>
-
-                {/* Location Row */}
-                <div className="flex items-center gap-1.5 text-[#5F636F] text-xs font-medium mb-6">
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    <span>{location}</span>
-                </div>
-            </div>
-
-            {/* Apply Redirect Button */}
-            <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-7 py-2.5 border border-[#E6E7EF] text-slate-800 text-sm font-bold rounded-full block text-center transition-all duration-200 hover:bg-slate-50 hover:border-slate-400 cursor-pointer"
-            >
-                Apply
-            </a>
-        </motion.div>
-    );
+  return (
+    <TiltCard as="article" max={5} className="glass sheen flex h-full flex-col justify-between rounded-[26px] p-7">
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">{type}</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ink font-display text-sm font-bold text-bg" aria-hidden="true">
+            {company.slice(0, 1)}
+          </span>
+        </div>
+        <h3 className="mt-6 line-clamp-2 font-display text-xl font-bold leading-snug text-ink">{title}</h3>
+        <p className="mt-1 text-muted">{company}</p>
+        <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-subtle">
+          <MapPin aria-hidden="true" size={14} />
+          {location}
+        </p>
+      </div>
+      <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-glass mt-7 w-full" aria-label={`Apply for ${title} at ${company}`}>
+        Apply
+        <ArrowUpRight aria-hidden="true" size={16} />
+      </a>
+    </TiltCard>
+  );
 }

@@ -1,8 +1,8 @@
 "use client";
 
-import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
-import { motion } from "framer-motion";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { useId, useRef, useState } from "react";
+import { Plus } from "lucide-react";
+import { useReveal } from "@/components/motion/useReveal";
 
 const FAQS = [
   {
@@ -37,86 +37,81 @@ const FAQS = [
   }
 ];
 
-const focusClasses =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
-
 export default function FAQ() {
-  return (
-    <section className="bg-white py-12 md:py-20">
-      <div className="mx-auto w-full max-w-[800px] px-4 md:px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-          className="text-center"
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] md:text-sm">
-            <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
-              FAQ
-            </span>
-          </p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl md:text-4xl">
-            Questions,{" "}
-            answered.
-            
-          </h2>
-        </motion.div>
+  const root = useRef(null);
+  const [open, setOpen] = useState(0);
+  const baseId = useId();
+  useReveal(root);
 
-        <div className="mt-8 space-y-3 md:mt-12">
-          {FAQS.map((faq, index) => (
-            <motion.div
-              key={faq.question}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-              variants={fadeUp}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-            >
-              <Disclosure>
-                {({ open }) => (
-                  <div className="overflow-hidden rounded-3xl border border-[#E6E7EF] bg-white">
-                    <DisclosureButton
-                      className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F9FAFB] md:px-6 md:py-5 ${focusClasses}`}
-                    >
-                      <span className="text-sm font-semibold text-[#111111] md:text-base">
-                        {faq.question}
-                      </span>
-                      <span className="shrink-0 text-[#5F636F]">
-                        {open ? (
-                          <ChevronDown
-                            aria-hidden="true"
-                            size={20}
-                            strokeWidth={2}
-                            className="transition-transform duration-200"
-                          />
-                        ) : (
-                          <ChevronRight
-                            aria-hidden="true"
-                            size={20}
-                            strokeWidth={2}
-                            className="transition-transform duration-200"
-                          />
-                        )}
-                      </span>
-                    </DisclosureButton>
-                    <DisclosurePanel className="border-t border-[#E6E7EF] px-5 pb-5 pt-2 md:px-6 md:pb-6">
-                      <p className="text-sm leading-relaxed text-[#5F636F] md:text-base">
-                        {faq.answer}
-                      </p>
-                    </DisclosurePanel>
-                  </div>
-                )}
-              </Disclosure>
-            </motion.div>
-          ))}
+  return (
+    <section ref={root} className="section-y">
+      <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <p className="eyebrow" data-anim="fade-up">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
+            FAQ
+          </p>
+          <h2 className="mt-5 font-display text-[2.3rem] font-bold leading-[1.02] text-ink sm:text-6xl" data-anim="lines">
+            Questions, <span className="text-brand">answered.</span>
+          </h2>
         </div>
+
+        <ul className="space-y-3" data-anim="stagger">
+          {FAQS.map((faq, i) => {
+            const isOpen = open === i;
+            const btnId = `${baseId}-q${i}`;
+            const panelId = `${baseId}-a${i}`;
+            return (
+              <li
+                key={faq.question}
+                className={`overflow-hidden rounded-[24px] transition-[background-color,box-shadow] duration-500 ${
+                  isOpen ? "glass-strong shadow-[0_24px_60px_-34px_var(--brand-glow)]" : "glass-soft"
+                }`}
+              >
+                <h3>
+                  <button
+                    id={btnId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-semibold text-ink md:px-7"
+                  >
+                    <span className="flex items-baseline gap-4">
+                      <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
+                      {faq.question}
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-500 ${
+                        isOpen ? "rotate-45 bg-brand text-white" : "bg-brand-soft text-brand"
+                      }`}
+                    >
+                      <Plus aria-hidden="true" size={18} />
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={btnId}
+                  className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden" inert={!isOpen}>
+                    <p
+                      className={`px-6 pb-6 pl-[3.4rem] leading-relaxed text-muted transition-[opacity,transform] duration-500 md:px-7 md:pl-[3.65rem] ${
+                        isOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+                      }`}
+                    >
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

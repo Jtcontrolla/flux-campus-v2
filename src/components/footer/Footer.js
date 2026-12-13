@@ -1,5 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import BrandLockup, { FcMark } from "@/components/brand/BrandMark";
+import RevealScope from "@/components/motion/RevealScope";
+import SocialIcon from "@/components/ui/SocialIcon";
+import { CONTACT_EMAIL, SOCIAL_LINKS, whatsappLink } from "@/lib/site";
 
 const footerGroups = [
   {
@@ -36,120 +40,104 @@ const footerGroups = [
   }
 ];
 
-const socialLinks = [
-  { label: "Twitter", href: "/twitter" },
-  { label: "Instagram", href: "/instagram" },
-  { label: "LinkedIn", href: "/linkedin" },
-  { label: "YouTube", href: "/youtube" }
-];
-
-const legalLinks = [
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-  { label: "Cookies", href: "/cookies" }
-];
-
-const focusClasses =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
-
 export default function Footer() {
   return (
-    <footer className="w-full bg-white">
-      <div className="mx-auto w-full max-w-[1280px] px-4 pb-8 pt-16 md:px-6">
-        <div className="grid gap-10 text-center md:grid-cols-[1.35fr_repeat(2,minmax(140px,1fr))] md:text-left lg:grid-cols-[1.7fr_repeat(4,minmax(128px,1fr))] lg:gap-14 xl:gap-20">
-          <section className="mx-auto flex max-w-[360px] flex-col items-center md:mx-0 md:items-start">
-            <Link
-              href="/"
-              aria-label="Flux Campus home"
-              className={`flex items-center gap-2 ${focusClasses}`}
-            >
-              <Image
-                src="/logos/fluxcampuslogo.png"
-                alt=""
-                width={575}
-                height={440}
-                className="h-[22px] w-auto lg:h-[22px] lg:w-auto object-contain"
-              />
-              <span className="text-[18px] lg:text-[20px] font-bold leading-none tracking-normal">
-                <span className="text-[#111111]">Flux</span>
-                <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
-                  Campus
-                </span>
-              </span>
+    <footer className="relative mt-10 px-3 pb-3 md:px-4 md:pb-4">
+      <RevealScope className="glass relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] md:rounded-[40px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 opacity-[0.035] dark:opacity-[0.06]"
+          data-anim="parallax"
+          data-speed="-90"
+        >
+          <FcMark height={420} tone="ink" />
+        </div>
+
+        <div className="container-x relative pb-8 pt-14 md:pt-20">
+          <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))] lg:gap-10">
+            <section className="max-w-sm" data-anim="fade-up">
+              <Link href="/" aria-label="Flux Campus home" className="inline-flex rounded-full">
+                <BrandLockup markHeight={34} wordHeight={19} />
+              </Link>
+              <p className="mt-6 text-[0.95rem] leading-relaxed text-muted">
+                Build Skills. Build Things. Build the Future. An online-first skills academy under Flux Creative
+                Technologies for the AI era.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-2.5 text-sm">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2.5 text-ink-2 hover:text-brand">
+                  <Mail aria-hidden="true" size={16} className="text-brand" />
+                  {CONTACT_EMAIL}
+                </a>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-ink-2 hover:text-brand"
+                >
+                  <MessageCircle aria-hidden="true" size={16} className="text-brand" />
+                  Chat with admissions on WhatsApp
+                </a>
+              </div>
+
+              {SOCIAL_LINKS.length ? (
+                <ul aria-label="Flux Campus social profiles" className="mt-7 flex flex-wrap gap-2">
+                  {SOCIAL_LINKS.map((s) => (
+                    <li key={s.id}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Flux Campus on ${s.label}`}
+                        title={s.label}
+                        className="group flex h-11 w-11 items-center justify-center rounded-full border border-line bg-[var(--glass)] text-ink-2 transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:bg-brand hover:text-white"
+                      >
+                        <SocialIcon id={s.id} className="transition-transform duration-300 group-hover:scale-110" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+
+            {footerGroups.map((group, i) => (
+              <nav key={group.title} aria-label={`${group.title} links`} data-anim="fade-up" data-delay={0.06 * (i + 1)}>
+                <h2 className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-subtle">{group.title}</h2>
+                <ul className="mt-5 flex flex-col gap-3.5">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="group inline-flex items-center gap-1 text-[0.95rem] text-ink-2 transition-colors hover:text-brand"
+                      >
+                        <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
+                          {link.label}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="mt-16 select-none overflow-hidden font-display text-[17vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-ink/[0.05] lg:text-[13rem]"
+            data-anim="fade-up"
+          >
+            Flux Campus
+          </div>
+
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-center text-sm text-muted md:flex-row md:text-left">
+            <p>&copy; {new Date().getFullYear()} Flux Campus &mdash; a product of Flux Creative Technologies.</p>
+            <Link href="/whatsapp-enrollment" className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-brand">
+              Start your enrollment
+              <ArrowUpRight aria-hidden="true" size={15} />
             </Link>
-
-            <p className="mt-6 max-w-[360px] text-base leading-[1.7] text-[#6B7280]">
-              Build Skills. Build Things. Build the Future. An online-first skills academy under Flux Creative
-              Technologies for the AI era.
-            </p>
-
-            <nav aria-label="Social links" className="mt-6">
-              <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 md:justify-start">
-                {socialLinks.map((link, index) => (
-                  <li key={link.label} className="flex items-center gap-3">
-                    {index > 0 ? (
-                      <span aria-hidden="true" className="text-sm text-[#6B7280]">
-                        &middot;
-                      </span>
-                    ) : null}
-                    <Link
-                      href={link.href}
-                      className={`text-sm text-[#6B7280] transition-colors duration-200 hover:text-[#111111] ${focusClasses}`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </section>
-
-          {footerGroups.map((group) => (
-            <nav
-              key={group.title}
-              aria-label={`${group.title} footer links`}
-              className="flex flex-col items-center md:items-start"
-            >
-              <h2 className="text-lg font-semibold leading-none text-[#111111]">{group.title}</h2>
-              <ul className="mt-5 flex flex-col gap-4">
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className={`text-base text-[#6B7280] transition-colors duration-200 hover:text-[#111111] ${focusClasses}`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          </div>
         </div>
-
-        <div className="mb-8 mt-14 h-px w-full bg-[#E5E7EB]" />
-
-        <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
-          <p className="text-sm text-[#6B7280]">
-            &copy; 2026 Flux Campus &mdash; a product of Flux Creative Technologies.
-          </p>
-
-          <nav aria-label="Legal links">
-            <ul className="flex items-center gap-6">
-              {legalLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className={`text-sm text-[#6B7280] transition-colors duration-200 hover:text-[#111111] ${focusClasses}`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </div>
+      </RevealScope>
     </footer>
   );
 }

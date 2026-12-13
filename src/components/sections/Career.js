@@ -1,68 +1,71 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
-
-const focusClasses =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
+import { ArrowUpRight, Briefcase } from "lucide-react";
+import { useReveal } from "@/components/motion/useReveal";
 
 export default function Career() {
+  const root = useRef(null);
+  useReveal(root);
+
   return (
-    <section className="bg-white py-12 md:py-16">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-2xl p-6 md:rounded-3xl md:p-10 lg:p-12"
-        >
-          <Image
-            src="/images/fluxBanner.png"
-            alt=""
-            fill
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/25" />
-          <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <section ref={root} className="relative py-10 md:py-16">
+      <div className="container-x">
+        <div className="relative overflow-hidden rounded-[36px]" data-anim="mask">
+          <div className="absolute inset-0" data-anim="parallax" data-speed="-70">
+            <Image
+              src="/images/fluxBanner.png"
+              alt=""
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="scale-110 object-cover"
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0c0717]/90 via-[#0c0717]/60 to-[#5b2be0]/30" />
+          <div className="relative grid gap-10 p-7 md:p-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:p-16">
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl text-[#ffffff]">
-                <Briefcase aria-hidden="true" size={40} strokeWidth={2} />
-              </div>
-              <h2 className="mt-4 text-xl font-bold text-[#ffffff] sm:text-2xl md:text-3xl">
+              <span className="glass flex h-14 w-14 items-center justify-center rounded-2xl text-white" data-anim="scale">
+                <Briefcase aria-hidden="true" size={24} />
+              </span>
+              <h2 className="mt-8 font-display text-4xl font-bold leading-[1.02] text-white md:text-6xl" data-anim="lines">
                 Skills get you opportunities.
               </h2>
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#ffffff] md:text-base">
-                Top students get fast-tracked to internships, remote roles and projects inside the
-                Flux ecosystem and beyond.
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/80" data-anim="fade-up" data-delay="0.1">
+                Top students get fast-tracked to internships, remote roles and projects inside the Flux ecosystem and
+                beyond.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
+            <div className="flex flex-col gap-3" data-anim="stagger">
               <Link
                 href="/job-opportunity"
-                className={`inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] px-6 text-sm font-semibold text-white shadow-sm transition duration-300 hover:scale-[1.02] ${focusClasses}`}
+                className="group flex items-center justify-between rounded-3xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-xl transition-colors hover:bg-white/20"
               >
-                Explore Opportunities
+                <span>
+                  <span className="block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/60">Global roles</span>
+                  <span className="mt-1 block font-display text-xl font-semibold">Explore Opportunities</span>
+                </span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#5b2be0] transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight aria-hidden="true" size={18} />
+                </span>
               </Link>
               <Link
                 href="/flux-jobs"
-                className={`inline-flex h-12 items-center justify-center rounded-full border border-[#E5E7EB] bg-white px-6 text-sm font-semibold text-[#111111] shadow-sm transition duration-300 hover:border-[#D1D5DB] ${focusClasses}`}
+                className="group flex items-center justify-between rounded-3xl bg-[#5b2be0] p-5 text-white transition-colors hover:bg-[#4a1fc7]"
               >
-                Flux Jobs
+                <span>
+                  <span className="block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/60">Inside Flux</span>
+                  <span className="mt-1 block font-display text-xl font-semibold">Flux Jobs</span>
+                </span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight aria-hidden="true" size={18} />
+                </span>
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

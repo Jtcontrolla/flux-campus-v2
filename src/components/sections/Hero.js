@@ -1,10 +1,11 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   GraduationCap,
   MessageCircle,
@@ -13,237 +14,276 @@ import {
   Sparkles,
   Users
 } from "lucide-react";
+import { FcMark } from "@/components/brand/BrandMark";
+import Magnetic from "@/components/motion/Magnetic";
+import { useReveal } from "@/components/motion/useReveal";
+import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
+import { SCHOLARSHIP_FORM_URL } from "@/lib/site";
 
 const features = [
   { label: "Live Tutors", icon: Users },
   { label: "Real Projects", icon: Rocket },
-  { label: "Collaborate", icon: MessageCircle },
+  { label: "Collaborate", icon: MessageCircle }
 ];
 
 const stats = [
-  {
-    label: "Courses",
-    value: "20+",
-    description: "In-Demand Courses",
-    icon: BookOpen
-  },
-  {
-    label: "Learning",
-    value: "Live",
-    description: "Interactive Learning",
-    icon: Play
-  },
-  {
-    label: "Tutors",
-    value: "Expert",
-    description: "Tutors & Mentors",
-    icon: GraduationCap
-  },
-  {
-    label: "Community",
-    value: "Community",
-    description: "Built for Growth",
-    icon: Users
-  }
+  { label: "Courses", value: "20+", count: 20, suffix: "+", description: "In-Demand Courses", icon: BookOpen },
+  { label: "Learning", value: "Live", description: "Interactive Learning", icon: Play },
+  { label: "Tutors", value: "Expert", description: "Tutors & Mentors", icon: GraduationCap },
+  { label: "Community", value: "Community", description: "Built for Growth", icon: Users }
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 }
-};
-
-const focusClasses =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B4DFF] focus-visible:ring-offset-2";
-
 export default function Hero() {
+  const root = useRef(null);
+  useReveal(root);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const q = gsap.utils.selector(root);
+        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+        const split = SplitText.create(q("[data-hero-title]"), { type: "chars,words", charsClass: "will-change-transform" });
+        tl.from(q("[data-hero-eyebrow]"), { y: 20, autoAlpha: 0, duration: 0.8 })
+          .from(split.chars, { yPercent: 115, rotate: 8, autoAlpha: 0, duration: 1.1, stagger: 0.03 }, "-=0.5")
+          .from(q("[data-hero-copy]"), { y: 24, autoAlpha: 0, duration: 0.9 }, "-=0.8")
+          .from(q("[data-hero-chip]"), { y: 16, autoAlpha: 0, scale: 0.9, duration: 0.7, stagger: 0.07 }, "-=0.7")
+          .from(q("[data-hero-cta]"), { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, "-=0.6")
+          .from(q("[data-hero-visual]"), { autoAlpha: 0, scale: 0.94, y: 30, duration: 1.4 }, 0.15)
+          .from(q("[data-hero-ring]"), { scale: 0.6, autoAlpha: 0, rotate: -40, duration: 1.6 }, 0.25)
+          .from(q("[data-hero-widget]"), { autoAlpha: 0, y: 30, scale: 0.9, duration: 1, stagger: 0.12, ease: "back.out(1.6)" }, 0.7)
+          .from(q("[data-hero-stats]"), { autoAlpha: 0, y: 40, duration: 1 }, 0.9);
+
+        // Scroll: the composition separates into depth layers as you leave.
+        const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.7 };
+        gsap.to(q("[data-depth='1']"), { yPercent: -18, ease: "none", scrollTrigger: st });
+        gsap.to(q("[data-depth='2']"), { yPercent: -45, ease: "none", scrollTrigger: st });
+        gsap.to(q("[data-depth='3']"), { yPercent: -80, rotate: 6, ease: "none", scrollTrigger: st });
+        gsap.to(q("[data-hero-copywrap]"), { y: -60, autoAlpha: 0.2, ease: "none", scrollTrigger: st });
+        gsap.to(q("[data-hero-ring-inner]"), { rotate: 120, ease: "none", scrollTrigger: st });
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
+
   return (
-    <section className="relative overflow-hidden bg-[#F8FAFC]">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(79,123,255,0.10),rgba(255,255,255,0)_34%,rgba(217,70,239,0.12))]" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_82%)]" />
-
-      <div className="relative mx-auto w-full max-w-[1400px] px-4 py-16 sm:px-6 md:py-20 lg:px-8 lg:pb-8 lg:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.86fr_1.14fr] xl:gap-16">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            transition={{ staggerChildren: 0.08 }}
-            className="text-center lg:text-left"
-          >
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.55, ease: "easeOut" }}
-              className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/80 px-4 py-2 text-sm font-semibold text-[#475569] shadow-[0_16px_45px_rgba(15,23,42,0.08)] backdrop-blur lg:mx-0"
-            >
-              <Sparkles aria-hidden="true" size={16} className="text-[#7B4DFF]" />
+    <section ref={root} className="relative overflow-hidden pb-16 pt-28 md:pt-36 lg:pb-24">
+      <div className="container-x">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6">
+          {/* Copy */}
+          <div data-hero-copywrap className="relative z-10 text-center lg:text-left">
+            <p data-hero data-hero-eyebrow className="eyebrow">
+              <Sparkles aria-hidden="true" size={13} className="text-brand" />
               AI-era skills academy
-            </motion.div>
+            </p>
 
-            <motion.h1
-              variants={fadeUp}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="text-[64px] font-extrabold leading-[0.92] tracking-normal text-[#0F172A] sm:text-[88px] lg:text-[74px] xl:text-[100px]"
+            <h1
+              data-hero
+              data-hero-title
+              className="mt-6 font-display text-[4.2rem] font-extrabold leading-[0.88] tracking-[-0.045em] text-ink sm:text-[6.5rem] lg:text-[7rem] xl:text-[8.2rem]"
             >
               <span className="block">Learn.</span>
               <span className="block">Build.</span>
-              <span className="block bg-gradient-to-r from-[#4F7BFF] via-[#7B4DFF] to-[#D946EF] bg-clip-text text-transparent">
-                Flourish.
-              </span>
-            </motion.h1>
+              <span className="block text-brand">Flourish.</span>
+            </h1>
 
-            <motion.p
-              variants={fadeUp}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="mx-auto mt-7 max-w-[550px] text-lg lg:text-[16px] leading-8 text-[#475569] sm:text-xl lg:mx-0"
+            <p
+              data-hero
+              data-hero-copy
+              className="mx-auto mt-7 max-w-[540px] text-lg leading-relaxed text-muted lg:mx-0"
             >
-              Flux Campus is the online-first academy replicating the live classroom in the digital era. Real tutors, real community, real outcomes in AI, design, development and more.
-            </motion.p>
+              Flux Campus is the online-first academy replicating the live classroom in the digital era. Real tutors,
+              real community, real outcomes in AI, design, development and more.
+            </p>
 
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start"
-            >
+            <ul className="mt-7 flex flex-wrap justify-center gap-2.5 lg:justify-start" aria-label="What you get">
               {features.map(({ label, icon: Icon }) => (
-                <div
+                <li
                   key={label}
-                  className="flex  flex-cols-1 h-11  lg:text-[11px] items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 text-[12px] font-medium text-[#0F172A] shadow-[0_14px_36px_rgba(79,123,255,0.10)] backdrop-blur-md"
+                  data-hero
+                  data-hero-chip
+                  className="glass inline-flex h-10 items-center gap-2 rounded-full pl-1.5 pr-4 text-sm font-medium text-ink"
                 >
-                  <span className="flex h-7 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#EEF2FF] to-[#FCE7F3] text-[#7B4DFF]">
-                    <Icon aria-hidden="true" size={12} strokeWidth={2.25} />
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white">
+                    <Icon aria-hidden="true" size={13} strokeWidth={2.4} />
                   </span>
                   {label}
-                </div>
+                </li>
               ))}
-            </motion.div>
+            </ul>
 
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
-            >
-              <Link
-                href="/courses"
-                className={`group inline-flex lg:text-[14px] h-10 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4F7BFF] via-[#7B4DFF] to-[#D946EF] px-4 text-base font-semibold text-white shadow-[0_22px_50px_rgba(123,77,255,0.28)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_60px_rgba(123,77,255,0.34)] sm:w-auto ${focusClasses}`}
-              >
-                Explore Courses
-                <ArrowRight
-                  aria-hidden="true"
-                  size={14}
-                  className="transition-transform duration-300 group-hover:translate-x-1 mt-0.5"
-                />
-              </Link>
-              <Link
-                href="/whatsapp-enrollment"
-                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-4 text-base font-semibold text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-0.5 hover:border-[#A5B4FC] hover:bg-[#F8FAFC] sm:w-auto ${focusClasses}`}
-              >
-                Enroll Now
-              </Link>
-              <Link target="_blank"
-                href="https://docs.google.com/forms/d/e/1FAIpQLSeU6jEECXj5r7TLSf2STjiWv5lkW1zTrT53vOuJjeUqIK7wnA/viewform?usp=sharing&ouid=103802511792012202931"
-                className={`inline-flex lg:text-[14px] h-10 w-full items-center justify-center rounded-full border border-red-500 bg-red-500 px-4 text-base font-semibold text-white shadow-[0_12px_32px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-red-600 hover:text-white sm:w-auto pulse-glow ${focusClasses}`}
-              >
-                Apply for Scholarship
-              </Link>
-            </motion.div>
-          </motion.div>
+            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
+              <span data-hero data-hero-cta className="flex">
+                <Magnetic className="w-full sm:w-auto">
+                  <Link href="/courses" className="btn btn-primary w-full sm:w-auto">
+                    Explore Courses
+                    <span className="btn-orb">
+                      <ArrowRight aria-hidden="true" size={16} />
+                    </span>
+                  </Link>
+                </Magnetic>
+              </span>
+              <span data-hero data-hero-cta className="flex">
+                <Link href="/whatsapp-enrollment" className="btn btn-glass w-full sm:w-auto">
+                  Enroll Now
+                </Link>
+              </span>
+              <span data-hero data-hero-cta className="flex">
+                <a
+                  href={SCHOLARSHIP_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ink w-full sm:w-auto"
+                >
+                  <span aria-hidden="true" className="h-2 w-2 animate-pulse-ring rounded-full bg-[#ff4d6d]" />
+                  Apply for Scholarship
+                  <ArrowUpRight aria-hidden="true" size={16} />
+                </a>
+              </span>
+            </div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 34, scale: 0.98 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.12 }}
-            className="relative mx-auto w-full max-w-[580px]"
-          >
-            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[40px] border border-white/80 bg-white/65 p-3 shadow-[0_30px_100px_rgba(79,123,255,0.22)] backdrop-blur-xl sm:p-4">
-              <div className="absolute inset-0 bg-[linear-gradient(140deg,rgba(79,123,255,0.20),rgba(255,255,255,0)_42%,rgba(217,70,239,0.22))]" />
-              <div className="relative h-full overflow-hidden rounded-[30px] bg-[#EDEBFF]">
-                <Image
-                  src="/images/Homepage3.png"
-                  alt="A Flux Campus learner working on a laptop with modern learning interface cards"
-                  fill
-                  preload
-                  sizes="(max-width: 900px) 100vw, 760px"
-                  className="object-cover object-center"
-                />
+          {/* Visual composition */}
+          <div data-hero data-hero-visual className="relative mx-auto aspect-[1/1] w-full max-w-[600px] [perspective:1200px]">
+            {/* orbit ring */}
+            <div data-hero data-hero-ring className="absolute inset-[4%] rounded-full">
+              <div data-hero-ring-inner className="h-full w-full">
+              <svg viewBox="0 0 400 400" className="h-full w-full animate-spin-slow" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ring" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stopColor="var(--brand)" stopOpacity="0.9" />
+                    <stop offset="0.5" stopColor="var(--brand)" stopOpacity="0.05" />
+                    <stop offset="1" stopColor="var(--brand)" stopOpacity="0.6" />
+                  </linearGradient>
+                </defs>
+                <circle cx="200" cy="200" r="196" fill="none" stroke="url(#ring)" strokeWidth="1.2" />
+                <circle cx="200" cy="200" r="160" fill="none" stroke="var(--line-strong)" strokeDasharray="2 7" />
+                <circle cx="200" cy="4" r="5" fill="var(--brand)" />
+                <circle cx="40" cy="300" r="3.5" fill="var(--brand)" opacity="0.6" />
+              </svg>
               </div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.45, ease: "easeOut" }}
-              className="absolute -left-2 top-8 hidden rounded-3xl border border-white/80 bg-white/85 p-4 shadow-[0_22px_54px_rgba(15,23,42,0.12)] backdrop-blur-md sm:block lg:-left-8"
+            {/* glass plinth */}
+            <div
+              data-depth="1"
+              className="glass sheen edge-glow absolute inset-x-[8%] bottom-[6%] top-[16%] overflow-hidden rounded-[44px]"
             >
-              <p className="text-sm font-semibold text-[#0F172A]">Live Class</p>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(80% 70% at 50% 35%, color-mix(in oklab, var(--brand) 55%, transparent), transparent 70%)"
+                }}
+              />
+              <div aria-hidden="true" className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-[0.12]">
+                <FcMark height={260} tone="white" />
+              </div>
+            </div>
+
+            {/* student */}
+            <div data-depth="2" className="absolute inset-x-[2%] bottom-[6%] top-[2%]">
+              <Image
+                src="/images/hero-student.webp"
+                alt="A Flux Campus learner in a branded hoodie working on a laptop"
+                fill
+                priority
+                sizes="(max-width: 1024px) 92vw, 600px"
+                className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(30,10,80,0.35)]"
+              />
+            </div>
+
+            {/* Floating widgets (existing content) */}
+            <div
+              data-hero
+              data-hero-widget
+              data-depth="3"
+              className="glass-strong absolute left-0 top-[18%] hidden rounded-3xl p-4 sm:block lg:-left-6"
+            >
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff4d6d] opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff4d6d]" />
+                </span>
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">Live Class</p>
+              </div>
               <div className="mt-3 flex items-center gap-3">
                 <div className="flex -space-x-2">
-                  <span className="h-9 w-9 rounded-full border-2 border-white bg-gradient-to-br from-[#0F172A] to-[#7B4DFF]" />
-                  <span className="h-9 w-9 rounded-full border-2 border-white bg-gradient-to-br from-[#4F7BFF] to-[#D946EF]" />
+                  <span className="h-9 w-9 rounded-full border-2 border-[var(--surface)] bg-gradient-to-br from-ink to-brand" />
+                  <span className="h-9 w-9 rounded-full border-2 border-[var(--surface)] bg-gradient-to-br from-brand to-[#b7a2ff]" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#0F172A]">UI/UX Design</p>
-                  <p className="text-xs text-[#64748B]">Session live now</p>
+                  <p className="text-sm font-semibold text-ink">UI/UX Design</p>
+                  <p className="text-xs text-muted">Session live now</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.55, ease: "easeOut" }}
-              className="absolute -right-1 bottom-10 hidden rounded-3xl border border-white/80 bg-white/85 p-4 shadow-[0_22px_54px_rgba(15,23,42,0.12)] backdrop-blur-md md:block lg:-right-6"
+            <div
+              data-hero
+              data-hero-widget
+              data-depth="3"
+              className="glass-strong absolute bottom-[14%] right-0 hidden rounded-3xl p-4 md:block lg:-right-4"
             >
               <div className="flex items-center justify-between gap-8">
-                <p className="text-sm font-semibold text-[#0F172A]">Project Growth</p>
-                <span className="text-sm font-semibold text-[#7B4DFF]">+68%</span>
+                <p className="text-sm font-semibold text-ink">Project Growth</p>
+                <span className="text-sm font-semibold text-brand">+68%</span>
               </div>
-              <div className="mt-4 h-16 w-40 rounded-2xl bg-gradient-to-t from-[#EEF2FF] to-white p-3">
-                <svg viewBox="0 0 160 54" aria-hidden="true" className="h-full w-full">
+              <div className="mt-3 h-14 w-40">
+                <svg viewBox="0 0 160 54" aria-hidden="true" className="h-full w-full overflow-visible">
                   <path
                     d="M4 42 C22 32 29 36 43 27 C56 18 65 34 80 22 C95 10 103 22 116 14 C133 3 140 9 156 4"
                     fill="none"
-                    stroke="url(#heroChartGradient)"
-                    strokeWidth="5"
+                    stroke="var(--brand)"
+                    strokeWidth="4"
                     strokeLinecap="round"
+                    pathLength="1"
+                    className="[stroke-dasharray:1] [animation:draw_2.4s_1s_var(--ease-out)_both]"
                   />
-                  <defs>
-                    <linearGradient id="heroChartGradient" x1="0" x2="160" y1="0" y2="0">
-                      <stop stopColor="#4F7BFF" />
-                      <stop offset="0.55" stopColor="#7B4DFF" />
-                      <stop offset="1" stopColor="#D946EF" />
-                    </linearGradient>
-                  </defs>
+                  <circle cx="156" cy="4" r="5" fill="var(--brand)" />
                 </svg>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+
+            <div
+              data-hero
+              data-hero-widget
+              data-depth="3"
+              className="glass-strong absolute right-[6%] top-[6%] flex h-16 w-16 items-center justify-center rounded-2xl"
+            >
+              <FcMark height={26} />
+            </div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: "easeOut", delay: 0.25 }}
-          className="mt-12 rounded-[28px] border border-white/80 bg-white/85 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.10)] backdrop-blur-xl sm:p-6 lg:mt-14"
-        >
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-            {stats.map(({ label, value, description, icon: Icon }, index) => (
+        {/* Stats */}
+        <div data-hero data-hero-stats className="glass sheen mt-12 rounded-[28px] p-3 sm:p-4 lg:mt-16">
+          <dl className="relative grid grid-cols-2 gap-2 lg:grid-cols-4">
+            {stats.map(({ label, value, count, suffix, description, icon: Icon }, i) => (
               <div
                 key={label}
-                className={`flex items-center gap-4 rounded-2xl p-4 ${
-                  index > 0 ? "lg:border-l lg:border-[#E5E7EB]" : ""
-                }`}
+                className={`flex items-center gap-3.5 rounded-2xl p-3 sm:p-4 ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
               >
                 <dt className="sr-only">{label}</dt>
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EEF2FF] via-white to-[#FCE7F3] text-[#7B4DFF] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.9),0_12px_30px_rgba(123,77,255,0.14)]">
-                  <Icon aria-hidden="true" size={20} strokeWidth={2.25} />
-                </div>
-                <div>
-                  <dd className="text-2xl lg:text-[18px] font-extrabold leading-tight text-[#0F172A]">{value}</dd>
-                  <p className="mt-1 text-base lg:text-[15px] leading-tight text-[#475569]">{description}</p>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                  <Icon aria-hidden="true" size={19} strokeWidth={2.2} />
+                </span>
+                <div className="min-w-0">
+                  <dd
+                    className="font-display text-xl font-bold leading-tight text-ink sm:text-2xl"
+                    {...(count ? { "data-anim": "count", "data-value": count, "data-suffix": suffix } : {})}
+                  >
+                    {value}
+                  </dd>
+                  <p className="mt-0.5 truncate text-sm text-muted">{description}</p>
                 </div>
               </div>
             ))}
           </dl>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

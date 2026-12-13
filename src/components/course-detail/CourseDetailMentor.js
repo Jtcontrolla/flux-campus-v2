@@ -1,65 +1,55 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { Award, Calendar } from "lucide-react";
+import { FcMark } from "@/components/brand/BrandMark";
+import { useReveal } from "@/components/motion/useReveal";
 import { getCourseDetailContent } from "@/lib/courseDetail";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 }
-};
-
 export default function CourseDetailMentor({ course }) {
+  const root = useRef(null);
+  useReveal(root);
   const { mentor } = getCourseDetailContent(course);
 
   return (
-    <section id="mentors" className="scroll-mt-36 bg-[#f3f6fd] py-12 md:py-20">
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-          className="mx-auto w-full max-w-3xl lg:max-w-4xl"
+    <section ref={root} id="mentors" className="section-y scroll-mt-44">
+      <div className="container-x">
+        <p className="eyebrow" data-anim="fade-up">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
+          Your instructor
+        </p>
+        <article
+          className="glass-strong edge-glow relative mt-6 flex flex-col gap-8 overflow-hidden rounded-[32px] p-7 sm:flex-row sm:items-start md:p-10"
+          data-anim="scale"
         >
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#8B5CF6]">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#8B5CF6]" aria-hidden="true" />
-            Your instructor
-          </p>
-
-          <motion.article
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="mt-4 flex flex-col gap-6 rounded-3xl border border-[#E5E7EB] bg-[#ffffff] p-6 sm:flex-row sm:items-start sm:gap-8 md:mt-5 md:p-8"
-          >
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-10 opacity-[0.05]">
+            <FcMark height={260} />
+          </div>
+          <div className="relative shrink-0">
+            <span aria-hidden="true" className="absolute inset-0 animate-spin-slow rounded-[28px] border border-dashed border-brand/40" />
             <div
-              className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3B82F6] via-[#8B5CF6] to-[#EC4899] text-xl font-bold text-white sm:h-24 sm:w-24 sm:text-2xl"
+              className="relative m-2 flex h-24 w-24 items-center justify-center rounded-[22px] bg-brand font-display text-2xl font-bold text-white sm:h-28 sm:w-28"
               aria-hidden="true"
             >
               {mentor.initials}
             </div>
-
-            <div className="flex min-w-0 flex-1 flex-col items-start text-left">
-              <h3 className="text-xl font-bold text-[#111111] md:text-2xl">{mentor.name}</h3>
-              <p className="mt-1 text-sm font-semibold text-[#8B5CF6] md:text-base">{mentor.role}</p>
-              <p className="mt-4 text-sm leading-relaxed text-[#6B7280] md:text-base">{mentor.bio}</p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#6B7280]">
-                <span className="inline-flex items-center gap-2">
-                  <Calendar aria-hidden="true" size={16} className="text-[#8B5CF6]" />
-                  Live weekly sessions
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Award aria-hidden="true" size={16} className="text-[#8B5CF6]" />
-                  Verified certificate
-                </span>
-              </div>
+          </div>
+          <div className="relative min-w-0 flex-1">
+            <h3 className="font-display text-2xl font-bold text-ink md:text-3xl">{mentor.name}</h3>
+            <p className="mt-1 font-medium text-brand">{mentor.role}</p>
+            <p className="mt-5 max-w-3xl leading-relaxed text-muted">{mentor.bio}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-ink">
+              <span className="glass-soft inline-flex items-center gap-2 rounded-full px-4 py-2">
+                <Calendar aria-hidden="true" size={16} className="text-brand" />
+                Live weekly sessions
+              </span>
+              <span className="glass-soft inline-flex items-center gap-2 rounded-full px-4 py-2">
+                <Award aria-hidden="true" size={16} className="text-brand" />
+                Verified certificate
+              </span>
             </div>
-          </motion.article>
-        </motion.div>
+          </div>
+        </article>
       </div>
     </section>
   );

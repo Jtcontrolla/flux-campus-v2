@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
-import { FcMark } from "@/components/brand/BrandMark";
 import Magnetic from "@/components/motion/Magnetic";
 import { useReveal } from "@/components/motion/useReveal";
 
@@ -18,9 +17,6 @@ export default function BecomeInstructor() {
           className="glass-strong sheen edge-glow relative flex flex-col gap-8 overflow-hidden rounded-[36px] p-8 md:flex-row md:items-center md:justify-between md:p-12"
           data-anim="scale"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-10 opacity-[0.06]" data-anim="parallax" data-speed="-50">
-            <FcMark height={300} />
-          </div>
           <div className="relative">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
               <GraduationCap aria-hidden="true" size={22} />

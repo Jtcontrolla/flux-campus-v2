@@ -51,6 +51,8 @@ export default function LiveSessions() {
   return (
     <main className="overflow-x-clip">
       <PageHero
+        image="/images/heroes/live.webp"
+        imagePosition="50% 55%"
         eyebrow="Live Sessions"
         title={
           <>

@@ -133,7 +133,7 @@ export default function FeaturedCourses() {
             <li data-rail-card className="w-[82vw] max-w-[380px] shrink-0 snap-start sm:w-[360px]">
               <Link
                 href="/courses"
-                className="group flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] bg-brand p-8 text-white"
+                className="group flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] slab-ink p-8"
               >
                 <span className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/70">Full catalogue</span>
                 <span>

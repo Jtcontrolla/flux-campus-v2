@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
-import { FcMark } from "@/components/brand/BrandMark";
 import Magnetic from "@/components/motion/Magnetic";
 import { useReveal } from "@/components/motion/useReveal";
 import SocialIcon from "@/components/ui/SocialIcon";
@@ -42,13 +41,7 @@ export default function CTA() {
           <div className="absolute inset-0" data-anim="parallax" data-speed="-60">
             <Image src="/images/Flux2.png" alt="" fill sizes="(max-width: 1280px) 100vw, 1280px" className="scale-110 object-cover" />
           </div>
-          <div className="absolute inset-0 bg-[#5b2be0]/80 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0c0717]/30 to-[#0c0717]/70" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 opacity-15">
-            <div className="animate-spin-slow">
-              <FcMark height={300} tone="white" />
-            </div>
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/80" />
 
           <div className="relative">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-xl" data-anim="scale">

@@ -38,11 +38,6 @@ export default function Certification() {
     <section ref={root} className="section-y relative overflow-x-clip">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div data-flip-stage className="relative mx-auto w-full max-w-[520px] [perspective:1400px] lg:order-2">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-10 rounded-full blur-3xl"
-            style={{ background: "radial-gradient(closest-side, var(--brand-glow), transparent)" }}
-          />
           <div data-flip className="relative aspect-[4/3] [transform-style:preserve-3d]">
             {/* Front: credential face */}
             <div className="glass-strong sheen edge-glow absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] p-7 [backface-visibility:hidden] md:p-9">

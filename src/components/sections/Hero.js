@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, Play, Sparkles, Users } from "lucide-react";
-import { FcMark } from "@/components/brand/BrandMark";
 import Magnetic from "@/components/motion/Magnetic";
 import { useReveal } from "@/components/motion/useReveal";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
@@ -43,7 +42,6 @@ export default function Hero() {
           { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.6, ease: "expo.inOut", clearProps: "clipPath" }
         )
           .from(q("[data-media]"), { scale: 1.35, duration: 2.2, ease: "expo.out" }, 0.2)
-          .from(q("[data-tint]"), { autoAlpha: 0, duration: 1.4 }, 0.6)
           .from(q("[data-eyebrow]"), { y: 20, autoAlpha: 0, duration: 0.8 }, 1.0)
           .from(q("[data-line]"), { yPercent: 110, duration: 1.2, stagger: 0.1 }, 1.05)
           .from(q("[data-copy]"), { y: 24, autoAlpha: 0, duration: 0.9 }, 1.45)
@@ -59,7 +57,7 @@ export default function Hero() {
             const next = words[(i + 1) % words.length];
             rot
               .to(word, { yPercent: -110, duration: 0.7, ease: "expo.inOut" }, "+=1.6")
-              .fromTo(next, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "expo.inOut" }, "<");
+              .fromTo(next, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "expo.inOut", immediateRender: false }, "<");
           });
         }
 
@@ -79,7 +77,7 @@ export default function Hero() {
     <section ref={root} aria-labelledby="hero-title" className="relative px-2.5 pb-10 pt-[84px] sm:px-4 md:pt-[92px]">
       <div
         data-frame
-        className="relative isolate h-[calc(100svh-96px)] min-h-[640px] max-h-[980px] overflow-hidden rounded-[30px] bg-[#0c0717] text-white shadow-[0_40px_120px_-40px_rgba(42,14,140,0.55)] md:h-[calc(100svh-108px)] md:rounded-[44px]"
+        className="relative isolate h-[calc(100svh-96px)] min-h-[640px] max-h-[980px] overflow-hidden rounded-[30px] bg-[#0a0a0c] text-white shadow-[0_40px_100px_-50px_rgba(0,0,0,0.6)] md:h-[calc(100svh-108px)] md:rounded-[44px]"
       >
         {/* Photo */}
         <div data-media className="absolute inset-[-6%_0] will-change-transform">
@@ -93,14 +91,13 @@ export default function Hero() {
           />
         </div>
 
-        {/* Brand grade + legibility */}
-        <div data-tint aria-hidden="true" className="absolute inset-0 bg-[#5B2BE0] mix-blend-color opacity-60" />
+        {/* Legibility gradients (neutral) */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(12,7,23,0.55) 0%, rgba(12,7,23,0) 26%), linear-gradient(0deg, rgba(12,7,23,0.96) 0%, rgba(12,7,23,0.72) 34%, rgba(12,7,23,0) 70%)"
+              "linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0) 26%), linear-gradient(0deg, rgba(8,8,10,0.96) 0%, rgba(8,8,10,0.72) 34%, rgba(8,8,10,0) 70%)"
           }}
         />
         <div
@@ -108,16 +105,8 @@ export default function Hero() {
           className="absolute inset-0 hidden md:block"
           style={{
             background:
-              "linear-gradient(90deg, rgba(12,7,23,0.92) 0%, rgba(12,7,23,0.7) 34%, rgba(12,7,23,0) 62%)"
+              "linear-gradient(90deg, rgba(8,8,10,0.92) 0%, rgba(8,8,10,0.7) 34%, rgba(8,8,10,0) 62%)"
           }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(120%_80%_at_10%_100%,black,transparent_70%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-40 -left-32 h-[520px] w-[520px] rounded-full bg-[#5B2BE0] opacity-40 blur-[120px]"
         />
 
         {/* Content */}
@@ -129,7 +118,7 @@ export default function Hero() {
             data-eyebrow
             className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md"
           >
-            <Sparkles aria-hidden="true" size={12} className="text-[#b9a4ff]" />
+            <Sparkles aria-hidden="true" size={12} className="text-white" />
             Live cohorts · AI-era skills
           </p>
 
@@ -151,7 +140,7 @@ export default function Hero() {
                   <span
                     key={t}
                     data-word
-                    className={`absolute inset-0 bg-gradient-to-r from-[#c9b8ff] via-[#9b7bff] to-[#6c3cff] bg-clip-text text-transparent ${
+                    className={`absolute inset-0 text-[#b5a1ff] ${
                       i === 0 ? "" : "opacity-0"
                     }`}
                   >
@@ -209,7 +198,7 @@ export default function Hero() {
         {/* Floating glass widgets (desktop) */}
         <div
           data-widget
-          className="absolute right-6 top-6 z-10 hidden w-[230px] rounded-3xl border border-white/15 bg-[#0c0717]/45 p-4 backdrop-blur-xl lg:block xl:right-10 xl:top-8"
+          className="absolute right-6 top-6 z-10 hidden w-[230px] rounded-3xl border border-white/15 bg-[#0a0a0c]/45 p-4 backdrop-blur-xl lg:block xl:right-10 xl:top-8"
         >
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
@@ -220,8 +209,8 @@ export default function Hero() {
           </div>
           <div className="mt-3 flex items-center gap-3">
             <div className="flex -space-x-2">
-              <span className="h-9 w-9 rounded-full border-2 border-[#0c0717] bg-gradient-to-br from-[#2a1470] to-[#5B2BE0]" />
-              <span className="h-9 w-9 rounded-full border-2 border-[#0c0717] bg-gradient-to-br from-[#5B2BE0] to-[#b7a2ff]" />
+              <span className="h-9 w-9 rounded-full border-2 border-[#0a0a0c] bg-gradient-to-br from-zinc-500 to-zinc-800" />
+              <span className="h-9 w-9 rounded-full border-2 border-[#0a0a0c] bg-gradient-to-br from-zinc-300 to-zinc-500" />
             </div>
             <div>
               <p className="text-sm font-semibold">UI/UX Design</p>
@@ -232,35 +221,28 @@ export default function Hero() {
 
         <div
           data-widget
-          className="absolute bottom-8 right-6 z-10 hidden rounded-3xl border border-white/15 bg-[#0c0717]/45 p-4 backdrop-blur-xl xl:right-10 xl:block"
+          className="absolute bottom-8 right-6 z-10 hidden rounded-3xl border border-white/15 bg-[#0a0a0c]/45 p-4 backdrop-blur-xl xl:right-10 xl:block"
         >
           <div className="flex items-center justify-between gap-8">
             <p className="text-sm font-semibold">Project Growth</p>
-            <span className="text-sm font-semibold text-[#b9a4ff]">+68%</span>
+            <span className="text-sm font-semibold text-[#4ade80]">+68%</span>
           </div>
           <div className="mt-3 h-12 w-40">
             <svg viewBox="0 0 160 54" aria-hidden="true" className="h-full w-full overflow-visible">
               <path
                 d="M4 42 C22 32 29 36 43 27 C56 18 65 34 80 22 C95 10 103 22 116 14 C133 3 140 9 156 4"
                 fill="none"
-                stroke="#9b7bff"
+                stroke="#ffffff"
                 strokeWidth="4"
                 strokeLinecap="round"
                 pathLength="1"
                 className="[stroke-dasharray:1] [animation:draw_2.4s_2s_var(--ease-out)_both]"
               />
-              <circle cx="156" cy="4" r="5" fill="#b9a4ff" />
+              <circle cx="156" cy="4" r="5" fill="#ffffff" />
             </svg>
           </div>
         </div>
 
-        <div
-          data-widget
-          aria-hidden="true"
-          className="absolute right-[280px] top-6 z-10 hidden h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xl lg:flex xl:right-[300px] xl:top-8"
-        >
-          <FcMark height={22} tone="white" />
-        </div>
       </div>
 
       {/* Course ticker */}

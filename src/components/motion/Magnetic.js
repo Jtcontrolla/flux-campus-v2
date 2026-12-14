@@ -35,7 +35,7 @@ export default function Magnetic({ strength = 0.3, className = "", children }) {
   );
 
   return (
-    <span ref={ref} className={`inline-flex ${className}`}>
+    <span ref={ref} data-magnetic className={`inline-flex ${className}`}>
       {children}
     </span>
   );

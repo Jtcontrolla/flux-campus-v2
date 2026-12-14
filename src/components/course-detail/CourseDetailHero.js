@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Banknote, Clock, Gauge, Play, Radio, Users } from "lucide-react";
 import Magnetic from "@/components/motion/Magnetic";
 import TiltCard from "@/components/motion/TiltCard";
+import HeroFrame from "@/components/ui/HeroFrame";
 import { useReveal } from "@/components/motion/useReveal";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { getCourseDetailContent } from "@/lib/courseDetail";
@@ -28,8 +28,9 @@ export default function CourseDetailHero({ course }) {
   ];
 
   return (
-    <section ref={root} className="relative pb-14 pt-32 md:pb-20 md:pt-40">
-      <div className="container-x">
+    <section ref={root} className="relative">
+      <HeroFrame image={image} position="50% 40%" innerClassName="w-full">
+      <div className="container-x pb-10 pt-28 md:pb-16 md:pt-32">
         <div data-hero data-anim="fade" data-start="top bottom">
           <Link href="/courses" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-brand">
             <ArrowLeft aria-hidden="true" size={16} />
@@ -53,7 +54,7 @@ export default function CourseDetailHero({ course }) {
             </div>
 
             <h1
-              className="mt-6 font-display text-[2.5rem] font-bold leading-[1] text-ink sm:text-6xl lg:text-[4.4rem]"
+              className="mt-6 font-display text-[2.5rem] font-bold leading-[1] text-white sm:text-6xl lg:text-[4.4rem]"
               data-hero
               data-anim="lines"
               data-start="top bottom"
@@ -61,7 +62,7 @@ export default function CourseDetailHero({ course }) {
               {course.title}
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted" data-hero data-anim="fade-up" data-delay="0.2" data-start="top bottom">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75" data-hero data-anim="fade-up" data-delay="0.2" data-start="top bottom">
               {detail.longDescription}
             </p>
 
@@ -90,20 +91,8 @@ export default function CourseDetailHero({ course }) {
             </dl>
           </div>
 
-          <div className="relative lg:sticky lg:top-28" data-hero data-anim="scale" data-delay="0.2" data-start="top bottom">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 rounded-full blur-3xl"
-              style={{ background: "radial-gradient(closest-side, var(--brand-glow), transparent)" }}
-            />
+          <div className="relative" data-hero data-anim="scale" data-delay="0.2" data-start="top bottom">
             <TiltCard as="aside" max={5} className="glass-strong sheen relative overflow-hidden rounded-[30px] p-2.5" aria-label="Enrollment">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[24px]">
-                <Image src={image} alt={course.title} fill priority sizes="(max-width: 1024px) 100vw, 480px" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <span className="glass-strong absolute bottom-4 left-4 rounded-full px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink">
-                  {course.category}
-                </span>
-              </div>
               <div className="p-5 md:p-6">
                 <div className="flex items-end justify-between gap-4">
                   <div>
@@ -124,6 +113,7 @@ export default function CourseDetailHero({ course }) {
           </div>
         </div>
       </div>
+      </HeroFrame>
     </section>
   );
 }

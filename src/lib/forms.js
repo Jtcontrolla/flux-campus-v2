@@ -5,9 +5,7 @@ import { COURSES } from "@/lib/courses";
 
 export const FORM_TYPES = {
   STUDENT_INQUIRY: "Flux Campus student inquiry",
-  INSTRUCTOR: "Apply for instructor",
-  INQUIRY: "flux Campus inquiry",
-  COURSE_ENROLLMENT: "Flux campus Course enrollment"
+  INSTRUCTOR: "Apply for instructor"
 };
 
 export const COURSE_TITLES = COURSES.map((course) => course.title);
@@ -37,18 +35,6 @@ export const FORM_SCHEMAS = {
     reason: req("Reason for choosing this course", 2000, { multiline: true }),
     goals: req("What you want to learn", 2000, { multiline: true }),
     message: opt("Additional message", 3000, { multiline: true })
-  },
-  [FORM_TYPES.INQUIRY]: {
-    Name: req("Name", 100),
-    Email: req("Email", 200, { kind: "email" }),
-    Message: req("Message", 3000, { multiline: true })
-  },
-  [FORM_TYPES.COURSE_ENROLLMENT]: {
-    Name: req("Name", 100),
-    Email: req("Email", 200, { kind: "email" }),
-    CourseInterest: req("Course interest", 120, { kind: "course" }),
-    PreferredTime: opt("Preferred time", 40),
-    Reason: opt("Reason", 2000, { multiline: true })
   },
   [FORM_TYPES.INSTRUCTOR]: {
     FullName: req("Full name", 100),

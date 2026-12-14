@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Briefcase, MonitorPlay, UserCheck, Users } from "lucide-react";
-import { FcMark } from "@/components/brand/BrandMark";
 import TiltCard from "@/components/motion/TiltCard";
 import { useReveal } from "@/components/motion/useReveal";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -53,7 +52,6 @@ export default function About() {
                 aria-hidden={i >= ECOSYSTEM_ENTITIES.length}
                 className="flex items-center gap-3 font-display text-xl font-semibold text-ink/35 transition-colors hover:text-ink md:text-2xl"
               >
-                <FcMark height={18} tone="ink" className="opacity-40" />
                 {name}
               </li>
             ))}
@@ -112,7 +110,7 @@ export default function About() {
                   ? "glass sheen md:col-span-6"
                   : i === 1
                     ? "slab md:col-span-3"
-                    : "bg-brand text-white md:col-span-3"
+                    : "slab-ink md:col-span-3"
               }`}
               data-anim="fade-up"
               data-delay={0.08 * (i + 1)}

@@ -44,6 +44,8 @@ export default function FluxOpportunitesPage() {
   return (
     <main className="overflow-x-clip pb-24">
       <PageHero
+        image="/images/heroes/flux-jobs.webp"
+        imagePosition="50% 50%"
         eyebrow="Inside Flux"
         title={
           <>

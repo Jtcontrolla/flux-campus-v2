@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { MORE_LINKS, NAV_LINKS } from "@/lib/constants";
 import { SOCIAL_LINKS } from "@/lib/site";
-import BrandLockup from "@/components/brand/BrandMark";
+import { TextLogo } from "@/components/brand/BrandMark";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -122,11 +122,11 @@ export default function Navbar() {
       <nav
         aria-label="Main navigation"
         className={`pointer-events-auto glass-strong flex w-full items-center justify-between gap-3 rounded-full pl-4 pr-2 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:pl-5 ${
-          scrolled ? "h-14 max-w-[1040px] shadow-[0_18px_50px_-20px_rgba(42,20,110,0.35)]" : "h-16 max-w-[1240px]"
+          scrolled ? "h-14 max-w-[1040px] shadow-[0_18px_50px_-22px_rgba(0,0,0,0.3)]" : "h-16 max-w-[1240px]"
         }`}
       >
         <Link href="/" aria-label="Flux Campus home" className="flex shrink-0 items-center rounded-full">
-          <BrandLockup markHeight={scrolled ? 24 : 27} wordHeight={scrolled ? 14 : 16} className="transition-all duration-500" />
+          <TextLogo className={`transition-all duration-500 ${scrolled ? "text-[1.1rem]" : "text-[1.25rem]"}`} />
         </Link>
 
         <div ref={linksRef} className="relative hidden items-center lg:flex">

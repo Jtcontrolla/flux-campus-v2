@@ -22,8 +22,7 @@ export default function CourseDetailCTA({ course }) {
           <div className="absolute inset-0" data-anim="parallax" data-speed="-50">
             <Image src="/images/Flux2.png" alt="" fill sizes="(max-width: 1280px) 100vw, 1280px" className="scale-110 object-cover" />
           </div>
-          <div className="absolute inset-0 bg-[#5b2be0]/80 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0c0717]/20 to-[#0c0717]/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/80" />
           <div className="relative">
             <h2 className="mx-auto max-w-3xl font-display text-4xl font-bold leading-[1.02] text-white sm:text-5xl lg:text-6xl" data-anim="words">
               {cta.headline}

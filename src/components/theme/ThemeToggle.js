@@ -24,7 +24,7 @@ export function applyTheme(theme, persist = true) {
     } catch {}
   }
   const meta = document.querySelector('meta[name="theme-color"][data-dynamic]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#07050d" : "#f5f3fb");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#09090b" : "#ffffff");
   window.setTimeout(() => root.classList.remove("theme-transition"), 500);
 }
 

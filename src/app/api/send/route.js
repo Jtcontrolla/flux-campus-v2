@@ -65,8 +65,6 @@ function submittedAt() {
 
 const TITLES = {
   [FORM_TYPES.STUDENT_INQUIRY]: "New student inquiry",
-  [FORM_TYPES.INQUIRY]: "New general inquiry",
-  [FORM_TYPES.COURSE_ENROLLMENT]: "New session booking",
   [FORM_TYPES.INSTRUCTOR]: "New instructor application"
 };
 
@@ -74,10 +72,6 @@ function subjectFor(type, v) {
   switch (type) {
     case FORM_TYPES.STUDENT_INQUIRY:
       return `New Flux Campus Student Inquiry — ${v.course}`;
-    case FORM_TYPES.INQUIRY:
-      return `New General Inquiry: ${v.Name}`;
-    case FORM_TYPES.COURSE_ENROLLMENT:
-      return `New Course Session Booking: ${v.Name} — ${v.CourseInterest}`;
     case FORM_TYPES.INSTRUCTOR:
       return `New Instructor Application: ${v.FullName}`;
     default:

@@ -11,32 +11,29 @@
   --brand: #5b2be0;
   --brand-strong: #4a1fc7;
   --brand-ink: #ffffff;
-  --brand-soft: #ece6ff;
-  --brand-glow: rgba(91, 43, 224, 0.35);
+  --brand-soft: #f3f3f6;
+  --brand-glow: rgba(91, 43, 224, 0.22);
 
-  --bg: #f5f3fb;
+  --bg: #ffffff;
   --bg-elevated: #ffffff;
   --surface: #ffffff;
-  --surface-2: #efebf9;
+  --surface-2: #f6f6f8;
   --ink: #0c0717;
-  --ink-2: #2a2440;
-  --muted: #5c566f;
-  --subtle: #8a849c;
+  --ink-2: #26262e;
+  --muted: #5d5d68;
+  --subtle: #8a8a95;
   --line: rgba(12, 7, 23, 0.09);
   --line-strong: rgba(12, 7, 23, 0.16);
 
-  --glass: rgba(255, 255, 255, 0.58);
-  --glass-strong: rgba(255, 255, 255, 0.78);
-  --glass-soft: rgba(255, 255, 255, 0.32);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-edge: rgba(91, 43, 224, 0.1);
-  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 20px 50px -24px rgba(42, 20, 110, 0.28);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+  --glass-soft: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(12, 12, 20, 0.08);
+  --glass-edge: rgba(12, 12, 20, 0.06);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 40px -26px rgba(12, 12, 20, 0.22);
   --glass-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 45%);
 
-  --ambient-1: rgba(91, 43, 224, 0.18);
-  --ambient-2: rgba(139, 108, 255, 0.16);
-  --ambient-3: rgba(196, 181, 253, 0.35);
-  --grid-line: rgba(12, 7, 23, 0.045);
+  
 
   --success: #15803d;
   --danger: #c2223b;
@@ -47,6 +44,7 @@
   --radius-md: 14px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   color-scheme: light;
 }
 
@@ -54,32 +52,29 @@
   --brand: #7c55ff;
   --brand-strong: #6a3ff5;
   --brand-ink: #ffffff;
-  --brand-soft: rgba(124, 85, 255, 0.16);
-  --brand-glow: rgba(124, 85, 255, 0.45);
+  --brand-soft: rgba(255, 255, 255, 0.06);
+  --brand-glow: rgba(124, 85, 255, 0.3);
 
-  --bg: #07050d;
-  --bg-elevated: #0e0a19;
-  --surface: #110c1f;
-  --surface-2: #171129;
-  --ink: #f4f1ff;
-  --ink-2: #dcd5f5;
-  --muted: #a7a0be;
-  --subtle: #7b7493;
+  --bg: #09090b;
+  --bg-elevated: #111113;
+  --surface: #121215;
+  --surface-2: #19191d;
+  --ink: #f5f5f7;
+  --ink-2: #dedee4;
+  --muted: #a1a1aa;
+  --subtle: #74747e;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.15);
 
   --glass: rgba(255, 255, 255, 0.045);
-  --glass-strong: rgba(22, 16, 40, 0.72);
+  --glass-strong: rgba(24, 24, 28, 0.76);
   --glass-soft: rgba(255, 255, 255, 0.025);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-edge: rgba(124, 85, 255, 0.22);
+  --glass-edge: rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.8);
   --glass-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 40%);
 
-  --ambient-1: rgba(91, 43, 224, 0.34);
-  --ambient-2: rgba(124, 85, 255, 0.2);
-  --ambient-3: rgba(60, 30, 140, 0.4);
-  --grid-line: rgba(255, 255, 255, 0.04);
+  
   --brand-mark: #ffffff;
 
   --success: #4ade80;
@@ -208,6 +203,22 @@ p { text-wrap: pretty; }
   box-shadow: 0 1px 2px rgba(12, 7, 23, 0.04);
 }
 
+/* Solid neutral dark card (replaces full-brand fills) */
+@utility slab-ink {
+  position: relative;
+  background: #111114;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  --ink: #f5f5f7;
+  --muted: #a1a1aa;
+  --subtle: #74747e;
+  --brand-soft: rgba(255, 255, 255, 0.1);
+}
+[data-theme="dark"] .slab-ink { background: #1c1c21; }
+
+/* Headings: accent words are a quiet second tone, not brand purple. */
+:where(h1, h2) .text-brand { color: color-mix(in oklab, var(--ink) 42%, var(--bg)); }
+
 /* Light reflection sheen used on glass cards */
 @utility sheen {
   &::before {
@@ -274,6 +285,8 @@ p { text-wrap: pretty; }
 /* ------------------------------------------------------------------ */
 @utility btn {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -284,11 +297,49 @@ p { text-wrap: pretty; }
   font-size: 0.925rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out),
-    background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+  transition: translate 0.45s var(--ease-spring), scale 0.25s var(--ease-out), box-shadow 0.45s var(--ease-out),
+    background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, filter 0.3s ease;
   -webkit-tap-highlight-color: transparent;
-  &:active { transform: scale(0.97); }
-  &:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Fill wipe (rises from the bottom on hover) */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--btn-fill, rgba(255, 255, 255, 0.14));
+    transform: translateY(101%);
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  /* Light sweep across the face */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 45%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+    transform: skewX(-20deg) translateX(0);
+    opacity: 0;
+  }
+
+  & > svg { transition: translate 0.4s var(--ease-spring), rotate 0.4s var(--ease-spring); }
+
+  @media (hover: hover) {
+    &:hover { translate: 0 -3px; }
+    &:hover::before { transform: translateY(0); }
+    &:hover::after { animation: btn-sweep 0.85s var(--ease-out) forwards; }
+    &:hover > svg:last-child:not(:first-child) { translate: 3px 0; }
+  }
+  &:active { scale: 0.96; translate: 0 0; transition-duration: 0.12s; }
+  &:focus-visible { box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 25%, transparent); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; translate: 0 0; }
 }
 
 @utility btn-primary {
@@ -299,19 +350,21 @@ p { text-wrap: pretty; }
 }
 
 @utility btn-ink {
+  --btn-fill: color-mix(in oklab, var(--bg) 14%, transparent);
   background: var(--ink);
   color: var(--bg);
   &:hover { box-shadow: 0 16px 34px -16px rgba(12, 7, 23, 0.6); }
 }
 
 @utility btn-glass {
+  --btn-fill: color-mix(in oklab, var(--ink) 7%, transparent);
   background: var(--glass);
   color: var(--ink);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  &:hover { border-color: var(--brand); }
+  &:hover { border-color: var(--line-strong); }
 }
 
 @utility btn-whatsapp {
@@ -334,7 +387,8 @@ p { text-wrap: pretty; }
   transition: transform 0.35s var(--ease-out);
 }
 
-.btn:hover .btn-orb { transform: translateX(3px) rotate(-45deg); }
+.btn:hover .btn-orb { transform: translateX(4px) rotate(-45deg) scale(1.1); }
+.btn:active .btn-orb { transform: translateX(6px) rotate(-45deg) scale(0.92); }
 .btn-glass .btn-orb,
 .btn-ink .btn-orb { background: var(--brand); color: #fff; }
 
@@ -361,12 +415,6 @@ p { text-wrap: pretty; }
 /* ------------------------------------------------------------------ */
 /*  Decorative                                                         */
 /* ------------------------------------------------------------------ */
-@utility bg-grid {
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -391,6 +439,24 @@ p { text-wrap: pretty; }
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+@keyframes btn-sweep {
+  from { transform: skewX(-20deg) translateX(0); opacity: 1; }
+  to { transform: skewX(-20deg) translateX(420%); opacity: 1; }
+}
+
+/* Every other clickable control gets a tactile press + hover lift. */
+button:not(.btn):not(:disabled),
+[role="tab"],
+[aria-pressed] {
+  transition: translate 0.35s var(--ease-spring), scale 0.2s var(--ease-out), background-color 0.3s ease,
+    border-color 0.3s ease, color 0.3s ease, box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  [aria-pressed]:hover,
+  nav[aria-label*="agination"] button:not(:disabled):hover { translate: 0 -2px; }
+}
+button:not(.btn):not(:disabled):active { scale: 0.95; }
 
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 

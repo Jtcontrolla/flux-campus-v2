@@ -32,13 +32,14 @@ export const SCHOLARSHIP_FORM_URL =
 
 export const MEDIUM_URL = "https://medium.com/@fluxcreativetech";
 
-// Official profiles. Set these in Vercel (Project → Settings → Environment
-// Variables). A platform without a URL is simply not rendered.
+// Official profiles (@fluxcampus). Each can be overridden in Vercel with the
+// matching NEXT_PUBLIC_* variable. A platform without a URL is not rendered.
 export const SOCIAL_LINKS = [
-  { id: "instagram", label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "" },
+  { id: "instagram", label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/fluxcampus" },
+  { id: "x", label: "X", href: process.env.NEXT_PUBLIC_X_URL || "https://x.com/fluxcampus" },
+  { id: "tiktok", label: "TikTok", href: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@fluxcampus" },
+  { id: "facebook", label: "Facebook", href: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/fluxcampus" },
   { id: "linkedin", label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL || "" },
-  { id: "tiktok", label: "TikTok", href: process.env.NEXT_PUBLIC_TIKTOK_URL || "" },
-  { id: "facebook", label: "Facebook", href: process.env.NEXT_PUBLIC_FACEBOOK_URL || "" },
   { id: "medium", label: "Medium", href: MEDIUM_URL },
   { id: "whatsapp", label: "WhatsApp community", href: WHATSAPP_COMMUNITY_URL }
 ].filter((link) => link.href);

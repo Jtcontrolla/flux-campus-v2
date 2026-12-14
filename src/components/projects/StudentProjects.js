@@ -33,6 +33,8 @@ export default function StudentProjects() {
   return (
     <main className="overflow-x-clip pb-24">
       <PageHero
+        image="/images/heroes/projects.webp"
+        imagePosition="50% 50%"
         eyebrow="Student Projects"
         title={
           <>

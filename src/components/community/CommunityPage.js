@@ -33,6 +33,8 @@ export default function CommunityPage() {
   return (
     <main className="overflow-x-clip">
       <PageHero
+        image="/images/heroes/community.webp"
+        imagePosition="50% 50%"
         eyebrow="Community"
         title={
           <>

@@ -89,11 +89,6 @@ export default function Problem() {
             data-new
             className="glass-strong sheen edge-glow relative overflow-hidden rounded-[32px] p-7 md:p-10 [transform-style:preserve-3d]"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full"
-              style={{ background: "radial-gradient(closest-side, var(--brand-glow), transparent)" }}
-            />
             <p className="relative font-mono text-[0.7rem] uppercase tracking-[0.16em] text-brand">After</p>
             <h3 className="relative mt-3 font-display text-2xl font-bold text-ink md:text-3xl">
               The <span className="text-brand">Flux Campus</span> way

@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Briefcase, Calendar, ChevronLeft, ChevronRight, Code, ExternalLink, User } from "lucide-react";
 import { useReveal } from "@/components/motion/useReveal";
+import HeroFrame from "@/components/ui/HeroFrame";
 
 export default function ProjectDetails({ project }) {
   const root = useRef(null);
@@ -18,23 +19,29 @@ export default function ProjectDetails({ project }) {
   const live = (project.livelink || project.live || "").trim();
 
   return (
-    <main ref={root} className="overflow-x-clip pb-24 pt-32 md:pt-40">
-      <div className="container-x">
+    <main ref={root} className="overflow-x-clip pb-24">
+      <HeroFrame
+        image={slides[0] || project.image}
+        remote
+        className="flex min-h-[500px] items-end md:min-h-[580px]"
+        innerClassName="w-full"
+      >
+      <div className="container-x pb-10 pt-28 md:pb-14">
         <div data-hero data-anim="fade" data-start="top bottom">
           <Link href="/student-projects" className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-brand">
             <ArrowLeft aria-hidden="true" size={16} className="transition-transform group-hover:-translate-x-1" />
             Back to Projects
           </Link>
         </div>
-        <h1 className="mt-6 max-w-4xl font-display text-[2.4rem] font-bold leading-[1.02] text-ink sm:text-6xl" data-hero data-anim="lines" data-start="top bottom">
+        <h1 className="mt-6 max-w-4xl font-display text-[2.4rem] font-bold leading-[1.02] text-white sm:text-6xl" data-hero data-anim="lines" data-start="top bottom">
           {project.title}
         </h1>
-        <p className="mt-5 max-w-3xl text-lg text-muted" data-hero data-anim="fade-up" data-delay="0.2" data-start="top bottom">
+        <p className="mt-5 max-w-3xl text-lg text-white/75" data-hero data-anim="fade-up" data-delay="0.2" data-start="top bottom">
           {project.description}
         </p>
         <ul className="mt-6 flex flex-wrap gap-2" data-hero data-anim="fade-up" data-delay="0.3" data-start="top bottom">
           {project.tags.map((tag) => (
-            <li key={tag} className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+            <li key={tag} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
               {tag}
             </li>
           ))}
@@ -55,7 +62,10 @@ export default function ProjectDetails({ project }) {
             ) : null}
           </div>
         ) : null}
+      </div>
+      </HeroFrame>
 
+      <div className="container-x">
         {count ? (
           <section className="mt-12" aria-roledescription="carousel" aria-label={`${project.title} screenshots`} data-anim="mask">
             <div className="glass-strong relative overflow-hidden rounded-[32px] p-2.5">

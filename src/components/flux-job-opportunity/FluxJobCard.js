@@ -12,7 +12,7 @@ export function FluxJobCard({ type, title, description, location, postedAt, appl
   return (
     <TiltCard as="article" max={5} className="glass sheen flex h-full flex-col justify-between rounded-[26px] p-7">
       <div>
-        <span className="rounded-full bg-brand px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-white">{type}</span>
+        <span className="rounded-full bg-brand-soft px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink">{type}</span>
         <h3 className="mt-6 font-display text-xl font-bold leading-snug text-ink">{title}</h3>
         <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-subtle">
           <span className="inline-flex items-center gap-1">
@@ -30,7 +30,7 @@ export function FluxJobCard({ type, title, description, location, postedAt, appl
         </p>
         <p className="mt-4 leading-relaxed text-muted">{description}</p>
       </div>
-      <a href={applyHref} className="btn btn-primary mt-7 w-full" aria-label={`Apply for ${title}`}>
+      <a href={applyHref} className="btn btn-ink mt-7 w-full" aria-label={`Apply for ${title}`}>
         <Mail aria-hidden="true" size={16} />
         Apply
       </a>

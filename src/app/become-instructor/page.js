@@ -21,6 +21,8 @@ export default function BecomeInstructorPage() {
   return (
     <main className="overflow-x-clip">
       <PageHero
+        image="/images/heroes/instructor.webp"
+        imagePosition="50% 40%"
         eyebrow="Teach at Flux"
         title={
           <>

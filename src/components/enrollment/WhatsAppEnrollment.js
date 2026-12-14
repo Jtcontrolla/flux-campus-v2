@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Clock3, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import Magnetic from "@/components/motion/Magnetic";
 import { useReveal } from "@/components/motion/useReveal";
+import HeroFrame from "@/components/ui/HeroFrame";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { WHATSAPP_COMMUNITY_URL, whatsappLink } from "@/lib/site";
 
@@ -57,21 +58,31 @@ export default function WhatsAppEnrollment() {
 
   return (
     <main ref={root} className="overflow-x-clip">
-      <section className="relative pb-24 pt-32 md:pt-40">
-        <div className="container-x text-center">
+      <HeroFrame
+        image="/images/heroes/enrollment.webp"
+        position="50% 50%"
+        className="flex min-h-[520px] items-end md:min-h-[600px]"
+        innerClassName="w-full"
+      >
+        <div className="container-x pb-12 pt-28 text-center md:pb-16">
           <p className="eyebrow mx-auto" data-hero data-anim="scale" data-start="top bottom">
             <MessageCircle aria-hidden="true" size={14} className="text-brand" />
             Manual onboarding
           </p>
-          <h1 className="mx-auto mt-6 max-w-4xl font-display text-[2.8rem] font-bold leading-[1] text-ink sm:text-7xl lg:text-[5.5rem]" data-hero data-anim="chars" data-start="top bottom">
+          <h1 className="mx-auto mt-6 max-w-4xl font-display text-[2.8rem] font-bold leading-[1] text-white sm:text-7xl lg:text-[5.5rem]" data-hero data-anim="chars" data-start="top bottom">
             Continue on <span className="text-brand">WhatsApp.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted" data-hero data-anim="fade-up" data-delay="0.3" data-start="top bottom">
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/75" data-hero data-anim="fade-up" data-delay="0.3" data-start="top bottom">
             Enrollment is handled by our admin team to ensure proper onboarding. No spam, no checkout — just a real human walking you through it.
           </p>
+        </div>
+      </HeroFrame>
+
+      <section className="relative pb-24 pt-14 md:pt-20">
+        <div className="container-x text-center">
 
           {/* Steps */}
-          <div className="relative mx-auto mt-16 max-w-5xl">
+          <div className="relative mx-auto max-w-5xl">
             <span aria-hidden="true" className="absolute left-[12%] right-[12%] top-[38px] hidden h-px bg-line lg:block" />
             <span
               aria-hidden="true"

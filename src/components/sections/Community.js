@@ -70,17 +70,12 @@ export default function Community() {
         </div>
 
         <ul data-cluster className="relative grid grid-cols-2 gap-4 p-2 sm:gap-6">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{ background: "radial-gradient(closest-side, var(--brand-glow), transparent)" }}
-          />
           {COMMUNITY_GROUPS.map((group, i) => (
             <li
               key={group.title}
               data-group
               className={`relative rounded-[28px] p-5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_var(--brand-glow)] sm:p-7 ${
-                i === 1 ? "bg-brand text-white" : "glass-strong sheen"
+                i === 1 ? "slab-ink" : "glass-strong sheen"
               }`}
             >
               <span

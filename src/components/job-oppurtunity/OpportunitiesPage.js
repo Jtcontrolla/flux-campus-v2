@@ -45,6 +45,8 @@ export default function OpportunitesPage() {
   return (
     <main className="overflow-x-clip pb-24">
       <PageHero
+        image="/images/heroes/jobs.webp"
+        imagePosition="50% 50%"
         eyebrow="Opportunities"
         title={
           <>

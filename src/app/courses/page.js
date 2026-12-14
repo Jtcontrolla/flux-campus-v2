@@ -96,6 +96,8 @@ export default function CoursesPage() {
   return (
     <main>
       <PageHero
+        image="/images/heroes/courses.webp"
+        imagePosition="50% 45%"
         eyebrow="Live Cohorts"
         title={
           <>

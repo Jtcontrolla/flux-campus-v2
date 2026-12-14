@@ -58,6 +58,8 @@ export default function BlogPage() {
   return (
     <main className="overflow-x-clip">
       <PageHero
+        image="/images/heroes/blog.webp"
+        imagePosition="50% 60%"
         eyebrow="Blog"
         title={
           <>

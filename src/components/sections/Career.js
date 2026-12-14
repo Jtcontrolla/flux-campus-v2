@@ -23,7 +23,7 @@ export default function Career() {
               className="scale-110 object-cover"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0c0717]/90 via-[#0c0717]/60 to-[#5b2be0]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0c0717]/90 via-[#0c0717]/60 to-black/20" />
           <div className="relative grid gap-10 p-7 md:p-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:p-16">
             <div>
               <span className="glass flex h-14 w-14 items-center justify-center rounded-2xl text-white" data-anim="scale">
@@ -47,13 +47,13 @@ export default function Career() {
                   <span className="block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/60">Global roles</span>
                   <span className="mt-1 block font-display text-xl font-semibold">Explore Opportunities</span>
                 </span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#5b2be0] transition-transform duration-500 group-hover:rotate-45">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#111114] transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight aria-hidden="true" size={18} />
                 </span>
               </Link>
               <Link
                 href="/flux-jobs"
-                className="group flex items-center justify-between rounded-3xl bg-[#5b2be0] p-5 text-white transition-colors hover:bg-[#4a1fc7]"
+                className="group flex items-center justify-between rounded-3xl bg-white/10 p-5 text-white ring-1 ring-white/20 backdrop-blur-xl transition-colors hover:bg-white/20"
               >
                 <span>
                   <span className="block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/60">Inside Flux</span>

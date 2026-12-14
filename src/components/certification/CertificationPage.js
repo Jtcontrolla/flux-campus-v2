@@ -63,6 +63,8 @@ export default function CertificationPage() {
   return (
     <main className="overflow-x-clip">
       <PageHero
+        image="/images/heroes/certification.webp"
+        imagePosition="50% 50%"
         eyebrow="Certification"
         title={
           <>
@@ -76,15 +78,10 @@ export default function CertificationPage() {
         <section className="section-y">
           <div className="container-x grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
             <div data-cert-stage className="relative [perspective:1400px]">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-10 rounded-full blur-3xl"
-                style={{ background: "radial-gradient(closest-side, var(--brand-glow), transparent)" }}
-              />
               <div data-cert className="relative">
                 <TiltCard max={6} className="glass-strong sheen edge-glow relative overflow-hidden rounded-[32px] p-7 md:p-10">
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-8 opacity-10">
-                    <FcMark height={220} />
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-8 opacity-[0.05]">
+                    <FcMark height={220} tone="ink" />
                   </div>
                   <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
                     <BadgeCheck aria-hidden="true" size={24} />
@@ -100,7 +97,7 @@ export default function CertificationPage() {
                     <span className="font-mono text-xs text-subtle">FLUX-CAMPUS</span>
                   </div>
                 </TiltCard>
-                <div className="glass relative mx-auto -mt-6 w-[88%] overflow-hidden rounded-[24px] p-2 md:-mt-10" data-anim="fade-up">
+                <div className="glass relative mx-auto mt-6 w-[92%] overflow-hidden rounded-[24px] p-2 md:mt-8" data-anim="fade-up">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[18px]">
                     <Image
                       src="/images/homepage/homepage-certificate.png"
@@ -155,7 +152,7 @@ export default function CertificationPage() {
         <section className="pb-16 md:pb-24" aria-label="Certification in numbers">
           <dl className="container-x grid grid-cols-1 gap-4 sm:grid-cols-3" data-anim="stagger">
             {STATS.map((stat, i) => (
-              <div key={stat.label} className={`rounded-[28px] p-8 text-center ${i === 1 ? "bg-brand text-white" : "glass-strong"}`}>
+              <div key={stat.label} className={`rounded-[28px] p-8 text-center ${i === 1 ? "slab-ink" : "glass-strong"}`}>
                 <dd
                   className={`font-display text-5xl font-bold tabular-nums ${i === 1 ? "text-white" : "text-ink"}`}
                   data-anim="count"

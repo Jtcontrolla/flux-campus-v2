@@ -1,6 +1,4 @@
-import { Calendar, Mail, MessageCircle, Sparkles } from "lucide-react";
-import BookSessionForm from "@/components/forms/BookSessionForm";
-import MessageForm from "@/components/forms/MessageForm";
+import { Mail, MessageCircle, Sparkles } from "lucide-react";
 import StudentInquiryForm from "@/components/forms/StudentInquiryForm";
 import RevealScope from "@/components/motion/RevealScope";
 import PageHero from "@/components/ui/PageHero";
@@ -11,7 +9,7 @@ import { CONTACT_EMAIL, SOCIAL_LINKS, whatsappLink } from "@/lib/site";
 export const metadata = {
   title: "Contact",
   description:
-    "Talk to Flux Campus admissions: send a student inquiry, book a session, or reach the admin team on WhatsApp.",
+    "Talk to Flux Campus admissions: send a student inquiry or reach the admin team on WhatsApp.",
   alternates: { canonical: "/contact" }
 };
 
@@ -22,13 +20,15 @@ export default async function ContactPage({ searchParams }) {
   return (
     <main className="overflow-x-clip">
       <PageHero
+        image="/images/heroes/contact.webp"
+        imagePosition="50% 40%"
         eyebrow="Contact"
         title={
           <>
             Let&apos;s <span className="text-brand">talk.</span>
           </>
         }
-        description="Send a message, book a session, or hit us up on WhatsApp."
+        description="Send a student inquiry or chat with our admin team on WhatsApp."
       />
 
       {/* Student inquiry */}
@@ -105,32 +105,11 @@ export default async function ContactPage({ searchParams }) {
         </div>
       </RevealScope>
 
-      {/* Message + Book a session */}
-      <RevealScope as="section" className="pb-10 md:pb-16" aria-label="Other ways to reach us">
-        <div className="container-x grid grid-cols-1 gap-6 lg:grid-cols-2" data-anim="stagger">
-          <div className="glass rounded-[32px] p-6 sm:p-8">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-              <Mail aria-hidden="true" size={22} />
-            </span>
-            <h2 className="mb-8 mt-5 font-display text-3xl font-bold text-ink">Send a message</h2>
-            <MessageForm />
-          </div>
-          <div id="book" className="glass scroll-mt-28 rounded-[32px] p-6 sm:p-8">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-              <Calendar aria-hidden="true" size={22} />
-            </span>
-            <h2 className="mb-8 mt-5 font-display text-3xl font-bold text-ink">Book a session</h2>
-            <BookSessionForm />
-          </div>
-        </div>
-      </RevealScope>
-
       {/* WhatsApp CTA */}
       <RevealScope as="section" className="py-12 md:py-16">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-[36px] bg-brand px-6 py-14 text-center text-white md:py-20" data-anim="mask">
-            <span aria-hidden="true" className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
-            <span aria-hidden="true" className="absolute -bottom-24 -right-10 h-80 w-80 rounded-full bg-[#0c0717]/30 blur-2xl" />
+          <div className="relative overflow-hidden rounded-[36px] bg-[#111114] px-6 py-14 text-center text-white md:py-20" data-anim="mask">
+            <span aria-hidden="true" className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#25d366]/15 blur-3xl" />
             <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-white/15 backdrop-blur-xl" data-anim="scale">
               <MessageCircle aria-hidden="true" size={30} />
             </span>
@@ -141,7 +120,7 @@ export default async function ContactPage({ searchParams }) {
               Get instant answers from our admin team.
             </p>
             <div className="relative mt-8" data-anim="fade-up" data-delay="0.1">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn bg-white text-[#0c0717] hover:bg-white/90">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn bg-white text-[#111114] hover:bg-white/90">
                 <SocialIcon id="whatsapp" size={18} className="text-[var(--whatsapp)]" />
                 Open WhatsApp
               </a>

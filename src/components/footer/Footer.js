@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
-import BrandLockup, { FcMark } from "@/components/brand/BrandMark";
+import { TextLogo } from "@/components/brand/BrandMark";
 import RevealScope from "@/components/motion/RevealScope";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { CONTACT_EMAIL, SOCIAL_LINKS, whatsappLink } from "@/lib/site";
@@ -44,20 +44,11 @@ export default function Footer() {
   return (
     <footer className="relative mt-10 px-3 pb-3 md:px-4 md:pb-4">
       <RevealScope className="glass relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] md:rounded-[40px]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 opacity-[0.035] dark:opacity-[0.06]"
-          data-anim="parallax"
-          data-speed="-90"
-        >
-          <FcMark height={420} tone="ink" />
-        </div>
-
         <div className="container-x relative pb-8 pt-14 md:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))] lg:gap-10">
             <section className="max-w-sm" data-anim="fade-up">
               <Link href="/" aria-label="Flux Campus home" className="inline-flex rounded-full">
-                <BrandLockup markHeight={34} wordHeight={19} />
+                <TextLogo className="text-[1.7rem]" />
               </Link>
               <p className="mt-6 text-[0.95rem] leading-relaxed text-muted">
                 Build Skills. Build Things. Build the Future. An online-first skills academy under Flux Creative
@@ -76,7 +67,7 @@ export default function Footer() {
                   className="inline-flex items-center gap-2.5 text-ink-2 hover:text-brand"
                 >
                   <MessageCircle aria-hidden="true" size={16} className="text-brand" />
-                  Chat with admissions on WhatsApp
+                  Chat with an admin on WhatsApp
                 </a>
               </div>
 

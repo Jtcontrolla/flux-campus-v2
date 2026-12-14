@@ -50,3 +50,12 @@ export default function BrandLockup({ markHeight = 30, wordHeight = 17, classNam
     </span>
   );
 }
+
+// Text-only logo used in the navbar and footer.
+export function TextLogo({ className = "" }) {
+  return (
+    <span className={`font-display font-bold tracking-[-0.03em] text-ink ${className}`}>
+      Flux Campus
+    </span>
+  );
+}

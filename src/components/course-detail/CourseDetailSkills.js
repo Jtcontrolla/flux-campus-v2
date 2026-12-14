@@ -15,7 +15,7 @@ export default function CourseDetailSkills({ course }) {
     <section ref={root} id="overview" className="section-y scroll-mt-44">
       <div className="container-x">
         <SectionHeader eyebrow="What you'll learn" title="Skills you'll walk away with" />
-        <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4" data-anim="stagger">
+        <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4" data-anim="cards">
           {skills.map((skill) => (
             <li
               key={skill}

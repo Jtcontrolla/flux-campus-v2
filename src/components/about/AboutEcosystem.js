@@ -66,8 +66,8 @@ export function AboutEcosystem() {
                   data-eco-card
                   className={`group relative rounded-[26px] p-7 transition-shadow duration-500 ${
                     isCampus
-                      ? "bg-brand text-white shadow-[0_40px_80px_-40px_var(--brand-glow)]"
-                      : "glass-strong hover:shadow-[0_30px_60px_-36px_var(--brand-glow)]"
+                      ? "slab-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.5)]"
+                      : "glass-strong hover:shadow-[0_30px_60px_-36px_rgba(0,0,0,0.35)]"
                   }`}
                 >
                   <span

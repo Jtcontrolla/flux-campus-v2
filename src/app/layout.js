@@ -3,6 +3,7 @@ import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
 import AmbientBackground from "@/components/ui/AmbientBackground";
+import CursorFollower from "@/components/motion/CursorFollower";
 import GsapBoot from "@/components/motion/GsapBoot";
 import { themeScript } from "@/components/theme/themeScript";
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
@@ -92,6 +93,7 @@ export default function RootLayout({ children }) {
         </a>
         <AmbientBackground />
         <GsapBoot />
+        <CursorFollower />
         <Navbar />
         <div id="main" className="relative">
           {children}

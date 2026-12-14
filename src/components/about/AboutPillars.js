@@ -11,7 +11,7 @@ export function AboutPillars() {
 
   return (
     <section ref={root} className="py-10 md:py-16" aria-label="Mission, vision and values">
-      <ul className="container-x grid grid-cols-1 gap-6 md:grid-cols-3" data-anim="stagger">
+      <ul className="container-x grid grid-cols-1 gap-6 md:grid-cols-3" data-anim="cards">
         {pillars.map((pillar, i) => {
           const Icon = pillar.icon;
           const featured = i === 1;

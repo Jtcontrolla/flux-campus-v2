@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { JOB_DATA } from "@/data/siteData";
+import { cardMotion } from "@/lib/cardMotion";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { JobCard } from "./JobCard";
 
@@ -23,11 +24,7 @@ export default function OpportunitesPage() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.fromTo(
-          gsap.utils.toArray("[data-job]", gridRef.current),
-          { y: 36, autoAlpha: 0, scale: 0.96 },
-          { y: 0, autoAlpha: 1, scale: 1, duration: 0.6, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity,visibility" }
-        );
+        return cardMotion(gsap.utils.toArray("[data-job]", gridRef.current));
       });
       return () => mm.revert();
     },

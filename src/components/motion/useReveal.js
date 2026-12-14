@@ -1,5 +1,6 @@
 "use client";
 
+import { cardMotion } from "@/lib/cardMotion";
 import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
 
 /*
@@ -7,7 +8,9 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
  *
  * Mark elements inside `scopeRef` with data-anim="<type>":
  *   fade-up | fade | scale | slide-left | slide-right | mask | clip-x |
- *   lines | words | chars | stagger | parallax | rotate-in | count
+ *   lines | words | chars | stagger | cards | parallax | rotate-in | count
+ * `cards`: each direct child swipes in by column and slides out on leave
+ * (see lib/cardMotion).
  * Optional: data-delay="0.2", data-speed="-80" (parallax px), data-start="top 80%".
  *
  * Every reveal plays on the way down and reverses when the visitor scrolls back
@@ -40,8 +43,13 @@ function trigger(el, extra = {}) {
   };
 }
 
-export function animateElement(el) {
+export function animateElement(el, cleanups = []) {
   const type = el.dataset.anim;
+
+  if (type === "cards") {
+    cleanups.push(cardMotion(el.querySelectorAll(":scope > *"), { start: el.dataset.start || "top 92%" }));
+    return null;
+  }
   const delay = parseFloat(el.dataset.delay || "0");
 
   if (FROM[type]) {
@@ -133,7 +141,9 @@ export function useReveal(scopeRef, { dependencies = [] } = {}) {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const nodes = scopeRef.current?.querySelectorAll("[data-anim]") ?? [];
-        nodes.forEach((el) => animateElement(el));
+        const cleanups = [];
+        nodes.forEach((el) => animateElement(el, cleanups));
+        return () => cleanups.forEach((fn) => fn && fn());
       });
       return () => mm.revert();
     },

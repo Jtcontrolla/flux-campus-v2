@@ -28,9 +28,15 @@ export default function GsapBoot() {
         release(active);
         active = null;
       }
+      if (btn) {
+        const b = btn.getBoundingClientRect();
+        btn.style.setProperty("--bx", `${e.clientX - b.left}px`);
+        btn.style.setProperty("--by", `${e.clientY - b.top}px`);
+      }
       if (!btn || btn.closest("[data-magnetic]") || btn.disabled) return;
       active = btn;
       const r = btn.getBoundingClientRect();
+
       gsap.to(btn, {
         x: (e.clientX - (r.left + r.width / 2)) * 0.18,
         y: (e.clientY - (r.top + r.height / 2)) * 0.28 - 3,

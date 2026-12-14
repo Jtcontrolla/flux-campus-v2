@@ -22,7 +22,7 @@ export default function CourseDetailJobs({ course }) {
           title="Jobs you'll be ready for"
           description="This cohort is designed around real roles. Here's where graduates take their new skills."
         />
-        <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4" data-anim="stagger">
+        <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4" data-anim="cards">
           {jobs.map((job, i) => (
             <li key={job}>
               <TiltCard className={`h-full rounded-[24px] p-6 ${i === 0 ? "bg-brand text-white" : "glass"}`}>

@@ -5,6 +5,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CourseCard from "@/components/ui/CourseCard";
 import { CATEGORIES, COURSES, filterCourses, LEVELS } from "@/lib/courses";
+import { cardMotion } from "@/lib/cardMotion";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const COURSES_PER_PAGE = 9;
@@ -73,24 +74,20 @@ export default function CoursesPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Cards that just appeared (new filter, or "load more") rise in with a stagger.
+  // Course cards swipe in by column (and out on leave); re-dealt on filter or "load more".
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const cards = gsap.utils.toArray("[data-course]", gridRef.current).slice(prevCount.current);
+        const cards = gsap.utils.toArray("[data-course]", gridRef.current);
         if (cards.length) {
-          gsap.fromTo(
-            cards,
-            { y: 40, autoAlpha: 0, rotateX: -12, transformPerspective: 900 },
-            { y: 0, autoAlpha: 1, rotateX: 0, duration: 0.8, stagger: 0.06, ease: "power3.out", clearProps: "transform,opacity,visibility" }
-          );
+          return cardMotion(cards);
         }
       });
       prevCount.current = displayedCourses.length;
       return () => mm.revert();
     },
-    { scope: gridRef, dependencies: [filterKey, visibleCount], revertOnUpdate: false }
+    { scope: gridRef, dependencies: [filterKey, visibleCount], revertOnUpdate: true }
   );
 
   return (
@@ -107,7 +104,7 @@ export default function CoursesPage() {
         description="Find the cohort built for where you are and where you want to go."
       />
 
-      <section className="container-x pb-24 pt-12 md:pb-32" aria-label="Course listings">
+      <section className="container-x overflow-x-clip pb-24 pt-12 md:pb-32" aria-label="Course listings">
         {/* Search & filters */}
         <div className="glass-strong relative z-10 rounded-[28px] p-3 md:p-4">
           <div className="flex items-center gap-3">

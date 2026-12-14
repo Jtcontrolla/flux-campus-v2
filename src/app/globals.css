@@ -114,7 +114,7 @@ html {
   scroll-padding-top: 110px;
 }
 
-body {
+html, body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--ff-inter), ui-sans-serif, system-ui, sans-serif;
@@ -309,7 +309,9 @@ p { text-wrap: pretty; }
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: var(--btn-fill, rgba(255, 255, 255, 0.14));
+    background:
+      radial-gradient(140px circle at var(--bx, 50%) var(--by, 50%), rgba(255, 255, 255, 0.32), transparent 60%),
+      var(--btn-fill, rgba(255, 255, 255, 0.14));
     transform: translateY(101%);
     transition: transform 0.5s var(--ease-out);
   }
@@ -336,6 +338,7 @@ p { text-wrap: pretty; }
     &:hover::before { transform: translateY(0); }
     &:hover::after { animation: btn-sweep 0.85s var(--ease-out) forwards; }
     &:hover > svg:last-child:not(:first-child) { translate: 3px 0; }
+    &:hover > svg:first-child:not(:last-child) { rotate: -12deg; }
   }
   &:active { scale: 0.96; translate: 0 0; transition-duration: 0.12s; }
   &:focus-visible { box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 25%, transparent); }
@@ -443,6 +446,43 @@ p { text-wrap: pretty; }
 @keyframes btn-sweep {
   from { transform: skewX(-20deg) translateX(0); opacity: 1; }
   to { transform: skewX(-20deg) translateX(420%); opacity: 1; }
+}
+
+/* Cursor follower (see CursorFollower.js) */
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 999px;
+  visibility: hidden;
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #fff;
+  mix-blend-mode: difference;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+.cursor-ring[data-mode="link"] {
+  mix-blend-mode: normal;
+  border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+  background: color-mix(in oklab, var(--brand) 16%, transparent);
+}
+.cursor-ring[data-mode="card"] {
+  mix-blend-mode: normal;
+  border-color: color-mix(in oklab, var(--ink) 30%, transparent);
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--brand);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-ring, .cursor-dot { display: none; }
 }
 
 /* Every other clickable control gets a tactile press + hover lift. */

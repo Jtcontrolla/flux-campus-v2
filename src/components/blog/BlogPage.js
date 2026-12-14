@@ -9,6 +9,7 @@ import TiltCard from "@/components/motion/TiltCard";
 import { useReveal } from "@/components/motion/useReveal";
 import PageHero from "@/components/ui/PageHero";
 import { BLOG_CATEGORIES, BLOG_POSTS, FEATURED_POST_ID } from "@/data/blogData";
+import { cardMotion } from "@/lib/cardMotion";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const ITEMS_PER_PAGE = 6;
@@ -36,11 +37,7 @@ export default function BlogPage() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.fromTo(
-          gsap.utils.toArray("[data-post]", gridRef.current),
-          { y: 40, autoAlpha: 0, rotate: (i) => (i % 2 ? 2 : -2) },
-          { y: 0, autoAlpha: 1, rotate: 0, duration: 0.7, stagger: 0.06, ease: "power3.out", clearProps: "transform,opacity,visibility" }
-        );
+        return cardMotion(gsap.utils.toArray("[data-post]", gridRef.current));
       });
       return () => mm.revert();
     },

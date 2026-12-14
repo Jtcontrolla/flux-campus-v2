@@ -46,7 +46,7 @@ export default function BlogPreview() {
           </div>
         </div>
 
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-anim="stagger">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-anim="cards">
           {POSTS.map((post, i) => (
             <li key={post.slug} className={i === 1 ? "lg:translate-y-10" : ""}>
               <TiltCard className="glass group/post relative h-full overflow-hidden rounded-[28px]">

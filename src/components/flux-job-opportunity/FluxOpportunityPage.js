@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import PageHero from "@/components/ui/PageHero";
 import { FLUX_JOB_DATA } from "@/data/siteData";
+import { cardMotion } from "@/lib/cardMotion";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { FluxJobCard } from "./FluxJobCard";
@@ -28,17 +29,13 @@ export default function FluxOpportunitesPage() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const fresh = gsap.utils.toArray("[data-job]", gridRef.current).slice(shown.current);
-        gsap.fromTo(
-          fresh,
-          { y: 40, autoAlpha: 0, rotateX: -10, transformPerspective: 900 },
-          { y: 0, autoAlpha: 1, rotateX: 0, duration: 0.7, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity,visibility" }
-        );
+        const fresh = gsap.utils.toArray("[data-job]", gridRef.current);
+        return cardMotion(fresh);
       });
       shown.current = Math.min(visibleCount, FLUX_JOB_DATA.length);
       return () => mm.revert();
     },
-    { scope: gridRef, dependencies: [visibleCount], revertOnUpdate: false }
+    { scope: gridRef, dependencies: [visibleCount], revertOnUpdate: true }
   );
 
   return (

@@ -89,7 +89,7 @@ export default function WhatsAppEnrollment() {
               className="absolute left-[12%] top-[38px] hidden h-px origin-left bg-brand transition-transform duration-500 lg:block"
               style={{ right: "12%", transform: `scaleX(${Math.max(0, activeStep) / (steps.length - 1)})` }}
             />
-            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-anim="stagger">
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-anim="cards">
               {steps.map((step, index) => {
                 const isActive = activeStep === index;
                 const isDone = activeStep > index;

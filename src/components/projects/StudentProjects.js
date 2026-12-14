@@ -8,6 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 import TiltCard from "@/components/motion/TiltCard";
 import PageHero from "@/components/ui/PageHero";
 import { CATEGORIES, PROJECTS_DATA } from "@/app/student-projects/projectdata";
+import { cardMotion } from "@/lib/cardMotion";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 export default function StudentProjects() {
@@ -19,11 +20,7 @@ export default function StudentProjects() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.fromTo(
-          gsap.utils.toArray("[data-project]", gridRef.current),
-          { y: 50, autoAlpha: 0, rotateY: -14, transformPerspective: 1000 },
-          { y: 0, autoAlpha: 1, rotateY: 0, duration: 0.8, stagger: 0.07, ease: "power3.out", clearProps: "transform,opacity,visibility" }
-        );
+        return cardMotion(gsap.utils.toArray("[data-project]", gridRef.current));
       });
       return () => mm.revert();
     },

@@ -150,7 +150,7 @@ export default function CertificationPage() {
         </section>
 
         <section className="pb-16 md:pb-24" aria-label="Certification in numbers">
-          <dl className="container-x grid grid-cols-1 gap-4 sm:grid-cols-3" data-anim="stagger">
+          <dl className="container-x grid grid-cols-1 gap-4 sm:grid-cols-3" data-anim="cards">
             {STATS.map((stat, i) => (
               <div key={stat.label} className={`rounded-[28px] p-8 text-center ${i === 1 ? "slab-ink" : "glass-strong"}`}>
                 <dd

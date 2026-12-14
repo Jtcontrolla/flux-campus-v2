@@ -73,11 +73,10 @@ export default function About() {
         </div>
 
         {/* Bento */}
-        <div className="mt-14 grid gap-4 md:grid-cols-12 lg:gap-5">
+        <div className="mt-14 grid gap-4 md:grid-cols-12 lg:gap-5" data-anim="cards">
           <TiltCard
             max={5}
             className="glass sheen overflow-hidden rounded-[32px] md:col-span-6 md:row-span-2"
-            data-anim="scale"
           >
             <div className="relative h-64 overflow-hidden md:h-[340px]">
               <Image
@@ -112,8 +111,6 @@ export default function About() {
                     ? "slab md:col-span-3"
                     : "slab-ink md:col-span-3"
               }`}
-              data-anim="fade-up"
-              data-delay={0.08 * (i + 1)}
             >
               <span
                 className={`flex h-11 w-11 items-center justify-center rounded-2xl ${

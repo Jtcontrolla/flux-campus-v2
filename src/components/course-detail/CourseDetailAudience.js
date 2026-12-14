@@ -16,7 +16,7 @@ export default function CourseDetailAudience({ course }) {
         <h2 className="font-display text-4xl font-bold text-ink sm:text-5xl" data-anim="words">
           Who is this for?
         </h2>
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3" data-anim="stagger">
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3" data-anim="cards">
           {audience.map((item, i) => (
             <li
               key={item}

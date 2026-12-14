@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
 import AmbientBackground from "@/components/ui/AmbientBackground";
@@ -8,15 +8,27 @@ import GsapBoot from "@/components/motion/GsapBoot";
 import { themeScript } from "@/components/theme/themeScript";
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--ff-inter", display: "swap" });
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--ff-display",
-  weight: ["500", "600", "700", "800"],
+// Self-hosted variable fonts (SIL OFL, Latin subset). Avoids fetching
+// Google Fonts at build time, which intermittently failed the build.
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  variable: "--ff-inter",
+  weight: "100 900",
   display: "swap"
 });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--ff-mono", weight: ["400", "500"], display: "swap",
-  preload: false });
+const interTight = localFont({
+  src: "./fonts/inter-tight.woff2",
+  variable: "--ff-display",
+  weight: "100 900",
+  display: "swap"
+});
+const mono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  variable: "--ff-mono",
+  weight: "100 800",
+  display: "swap",
+  preload: false
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

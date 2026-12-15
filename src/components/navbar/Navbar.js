@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { MORE_LINKS, NAV_LINKS } from "@/lib/constants";
 import { SOCIAL_LINKS } from "@/lib/site";
-import { TextLogo } from "@/components/brand/BrandMark";
+import { Logo } from "@/components/brand/BrandMark";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -126,7 +126,7 @@ export default function Navbar() {
         }`}
       >
         <Link href="/" aria-label="Flux Campus home" className="flex shrink-0 items-center rounded-full">
-          <TextLogo className={`transition-all duration-500 ${scrolled ? "text-[1.1rem]" : "text-[1.25rem]"}`} />
+          <Logo className={`transition-all duration-500 ${scrolled ? "text-[1.1rem]" : "text-[1.25rem]"}`} />
         </Link>
 
         <div ref={linksRef} className="relative hidden items-center lg:flex">

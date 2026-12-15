@@ -20,7 +20,7 @@ export default function CourseDetailCTA({ course }) {
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[36px] px-6 py-16 text-center md:px-12 md:py-24" data-anim="mask">
           <div className="absolute inset-0" data-anim="parallax" data-speed="-50">
-            <Image src="/images/Flux2.png" alt="" fill sizes="(max-width: 1280px) 100vw, 1280px" className="scale-110 object-cover" />
+            <Image src="/images/brand/desk-laptop.webp" alt="" fill sizes="(max-width: 1280px) 100vw, 1280px" className="scale-110 object-cover" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/80" />
           <div className="relative">

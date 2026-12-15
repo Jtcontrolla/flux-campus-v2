@@ -80,7 +80,7 @@ export default function About() {
           >
             <div className="relative h-64 overflow-hidden md:h-[340px]">
               <Image
-                src="/images/fluxBanner.png"
+                src="/images/brand/students-purple-neon.webp"
                 alt="Flux Campus learners collaborating around a laptop during a live session"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

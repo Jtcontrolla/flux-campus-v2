@@ -16,7 +16,7 @@ export default function Career() {
         <div className="relative overflow-hidden rounded-[36px]" data-anim="mask">
           <div className="absolute inset-0" data-anim="parallax" data-speed="-70">
             <Image
-              src="/images/fluxBanner.png"
+              src="/images/brand/students-purple-neon.webp"
               alt=""
               fill
               sizes="(max-width: 1280px) 100vw, 1280px"

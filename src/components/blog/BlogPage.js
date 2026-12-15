@@ -72,7 +72,7 @@ export default function BlogPage() {
             <div className="grid items-center gap-8 md:grid-cols-[1.15fr_1fr]">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[24px]">
                 <Image
-                  src="/images/head.png"
+                  src="/images/head-v2.png"
                   alt="Featured AI Graphical Model"
                   fill
                   priority

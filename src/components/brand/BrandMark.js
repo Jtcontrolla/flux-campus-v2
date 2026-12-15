@@ -1,9 +1,9 @@
-// The Fc mark and "Flux Campus" wordmark, rendered from the official brand
-// artwork as CSS masks so they recolor with the theme (violet on light,
-// white on dark) while staying pixel-faithful to the supplied logo.
+// The Flux Campus mark (F + graduation cap with tassel) and wordmark, rendered
+// from the official brand artwork as CSS masks so they recolor with the theme
+// (violet mark on light, white on dark) while staying faithful to the logo.
 
-const MARK_RATIO = 679 / 512;
-const WORD_RATIO = 1030 / 160;
+const MARK_RATIO = 843 / 817;
+const WORD_RATIO = 1026 / 159;
 
 export function FcMark({ height = 28, className = "", tone = "brand", title }) {
   const color = tone === "brand" ? "var(--brand-mark, var(--brand))" : tone === "ink" ? "var(--ink)" : "#fff";
@@ -51,11 +51,22 @@ export default function BrandLockup({ markHeight = 30, wordHeight = 17, classNam
   );
 }
 
-// Text-only logo used in the navbar and footer.
-export function TextLogo({ className = "" }) {
+// Full logo (mark + wordmark) used in the navbar and footer. Sized in em, so
+// the caller's font-size sets the scale (e.g. text-[1.25rem]).
+export function Logo({ className = "" }) {
+  const mask = (url) => ({ WebkitMask: `url(${url}) center / contain no-repeat`, mask: `url(${url}) center / contain no-repeat` });
   return (
-    <span className={`font-display font-bold tracking-[-0.03em] text-ink ${className}`}>
-      Flux Campus
+    <span role="img" aria-label="Flux Campus" className={`inline-flex items-center gap-[0.45em] ${className}`}>
+      <span
+        aria-hidden="true"
+        className="inline-block shrink-0"
+        style={{ height: "1.5em", width: `${1.5 * MARK_RATIO}em`, backgroundColor: "var(--brand-mark, var(--brand))", ...mask("/brand/fc-mark-mask.png") }}
+      />
+      <span
+        aria-hidden="true"
+        className="inline-block shrink-0"
+        style={{ height: "0.95em", width: `${0.95 * WORD_RATIO}em`, backgroundColor: "var(--ink)", ...mask("/brand/wordmark-mask.png") }}
+      />
     </span>
   );
 }

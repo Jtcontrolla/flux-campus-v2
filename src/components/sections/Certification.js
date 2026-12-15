@@ -57,7 +57,7 @@ export default function Certification() {
             {/* Back: the actual certificate */}
             <div className="absolute inset-0 overflow-hidden rounded-[28px] shadow-[0_40px_80px_-40px_var(--brand-glow)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <Image
-                src="/images/homepage/homepage-certificate.png"
+                src="/images/homepage/homepage-certificate-v2.png"
                 alt="Flux Campus certificate of completion"
                 fill
                 sizes="(max-width: 1024px) 100vw, 520px"

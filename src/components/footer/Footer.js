@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
-import { TextLogo } from "@/components/brand/BrandMark";
+import { Logo } from "@/components/brand/BrandMark";
 import RevealScope from "@/components/motion/RevealScope";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { CONTACT_EMAIL, SOCIAL_LINKS, whatsappLink } from "@/lib/site";
@@ -48,7 +48,7 @@ export default function Footer() {
           <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))] lg:gap-10">
             <section className="max-w-sm" data-anim="fade-up">
               <Link href="/" aria-label="Flux Campus home" className="inline-flex rounded-full">
-                <TextLogo className="text-[1.7rem]" />
+                <Logo className="text-[1.7rem]" />
               </Link>
               <p className="mt-6 text-[0.95rem] leading-relaxed text-muted">
                 Build Skills. Build Things. Build the Future. An online-first skills academy under Flux Creative

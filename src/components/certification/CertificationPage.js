@@ -100,7 +100,7 @@ export default function CertificationPage() {
                 <div className="glass relative mx-auto mt-6 w-[92%] overflow-hidden rounded-[24px] p-2 md:mt-8" data-anim="fade-up">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[18px]">
                     <Image
-                      src="/images/homepage/homepage-certificate.png"
+                      src="/images/homepage/homepage-certificate-v2.png"
                       alt="Flux Campus certificate of completion"
                       fill
                       sizes="(max-width: 1024px) 90vw, 560px"
